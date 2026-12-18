@@ -56,11 +56,16 @@ def exercises():
 
 
 @pytest.fixture
+def glossary():
+    return _load(FIXTURES / "glossary_valid.json")
+
+
+@pytest.fixture
 def progress():
     return _load(FIXTURES / "progress_valid.json")
 
 
-def bundle(rule, words, exercises):
+def bundle(rule, words, exercises, glossary=()):
     valid_only = []
     for ex in exercises:
         if ex["status"] == "valide":
@@ -70,11 +75,13 @@ def bundle(rule, words, exercises):
     return {
         "format": "freelingo-content",
         "schema_version": 1,
+        "language": "ro",
         "content_version": "test",
         "generated_at": "2026-12-18T10:00:00Z",
         "rules": [rule],
         "words": words,
         "exercises": valid_only,
+        "glossary": list(glossary),
     }
 
 
@@ -103,8 +110,13 @@ def test_valid_exercises(exercises):
         assert errors("exercise", ex) == [], ex["id"]
 
 
-def test_valid_bundle(rule, words, exercises):
-    assert errors("content-bundle", bundle(rule, words, exercises)) == []
+def test_valid_bundle(rule, words, exercises, glossary):
+    assert errors("content-bundle", bundle(rule, words, exercises, glossary)) == []
+
+
+def test_valid_glossary(glossary):
+    for entry in glossary:
+        assert errors("glossary", entry) == [], entry["id"]
 
 
 def test_valid_progress(progress):
@@ -198,3 +210,31 @@ def test_progress_rejects_bad_date(progress):
 def test_progress_requires_format_marker(progress):
     progress["format"] = "autre-appli"
     assert errors("progress-export", progress)
+
+
+def test_bundle_requires_language(rule, words, exercises):
+    b = bundle(rule, words, exercises)
+    del b["language"]
+    assert errors("content-bundle", b)
+    b["language"] = "Roumain"
+    assert errors("content-bundle", b)
+
+
+def test_answer_requires_language(progress):
+    del progress["answers"][0]["language"]
+    assert errors("progress-export", progress)
+
+
+def test_card_requires_language(progress):
+    del progress["cards"][0]["language"]
+    assert errors("progress-export", progress)
+
+
+def test_unknown_register_rejected(exercises):
+    exercises[0]["register"] = "argot"
+    assert errors("exercise", exercises[0])
+
+
+def test_pronunciation_needs_all_fields(rule):
+    del rule["pronunciation"][0]["ipa"]
+    assert errors("rule", rule)

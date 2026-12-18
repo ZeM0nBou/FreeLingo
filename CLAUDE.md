@@ -4,10 +4,20 @@ PWA personnelle, de type Duolingo, pour apprendre la **grammaire roumaine** quan
 
 Le plan détaillé, l'arborescence et les décisions techniques sont dans `docs/architecture.md`. Le cahier des charges d'origine est dans `docs/cahier-des-charges.md`.
 
+## Public et usage
+
+- Les apprenants sont des **adultes**, de niveau visé A1 à A2, qui veulent **parler avec leur famille**. On enseigne le roumain standard, en registre courant, avec quelques phrases d'autres registres signalées comme telles (`register`).
+- Usage surtout sur un **téléphone Android**, parfois sur PC. Chacun a son appareil ; pas de synchronisation.
+- **Séances courtes** de 5 à 10 minutes, qu'on peut enchaîner.
+- **D'autres langues** viendront plus tard. Chaque bundle de contenu porte sa langue (`language`), et toute la progression est indexée par langue. Les ids sont uniques à l'intérieur d'une langue.
+- À terme, l'appli sera partagée dans un cercle privé. Le dépôt est **public** : n'y committer aucune donnée personnelle.
+
 ## Méthode de travail
 
 - Avancer **étape par étape** (liste en bas de ce fichier). À la fin de chaque étape : lancer les tests, résumer ce qui marche et ce qui ne marche pas, puis **attendre la validation** de l'utilisateur avant l'étape suivante.
-- **Ne jamais inventer un résultat de vérification.** Si une source (lexique, API, relecteur) est indisponible, le dire et marquer les phrases concernées `a_relire`. Un contrôle non fait s'écrit `non_fait`, jamais `ok`.
+- L'utilisateur **teste l'appli** plutôt que de lire le code. Chaque étape livre une version qu'il peut ouvrir sur son téléphone, et un résumé sans jargon.
+- Pousser sur la branche de travail sans demander. Demander seulement en cas d'hésitation sur une fonctionnalité.
+- **Ne jamais inventer un résultat de vérification.** Si une source (lexique, traducteur, relecteur) est indisponible, le dire et marquer les phrases concernées `a_relire`. Un contrôle non fait s'écrit `non_fait`, jamais `ok`.
 - Répondre et documenter en français.
 
 ## Architecture : deux parties séparées
@@ -29,29 +39,33 @@ Le plan détaillé, l'arborescence et les décisions techniques sont dans `docs/
 
 Mieux vaut 100 phrases sûres que 1 000 douteuses.
 
-1. Les fiches de règles sont écrites en premier et **relues par l'utilisateur** (`review_status: valide`) avant toute génération de phrases pour cette règle.
+1. Les fiches de règles sont écrites en premier et **relues par l'utilisateur** (`review_status: valide`) avant toute génération de phrases pour cette règle. L'utilisateur ne parle pas roumain : il juge la clarté de la fiche, et le roumain repose sur les contrôles automatiques et le relecteur.
 2. Écrire la phrase **roumaine d'abord**, puis la traduire en français naturel.
-3. N'utiliser que des mots (`available_from_rule`) et des règles déjà introduits. Varier les thèmes, les personnes et les structures.
+3. N'utiliser que des mots (`available_from_rule`) et des règles déjà introduits. Varier les thèmes, les personnes et les structures. Thèmes privilégiés : la vie de famille et le quotidien.
 4. Validation automatique (`pipeline/validate.py`) :
    - mots et formes présents dans le vocabulaire autorisé **et** dans un lexique de référence (Wiktionnaire via kaikki.org ; RoMorphoDict ou dexonline si disponibles) ;
    - genre, accord et conjugaison cohérents ;
    - règle visée réellement présente dans la phrase ;
    - ș et ț à virgule partout, jamais ş/ţ à cédille ; pas de doublons.
-5. Contre-traduction roumain → français avec Google Cloud Translation, **sans lui montrer notre traduction**. En cas d'écart de sens, statut `a_relire`. Cette étape est **facultative** : sans clé, le pipeline fonctionne et indique `back_translation: non_fait`. Les résultats sont mis en cache (`pipeline/cache/`). Le script s'arrête avant **400 000 caractères par mois**.
+5. **Contre-traduction** roumain → français, sans montrer notre traduction au traducteur. En cas d'écart de sens, statut `a_relire`. Cette étape est **facultative** et le fournisseur est interchangeable. Google Cloud est écarté (pas de carte bancaire) ; une instance LibreTranslate sur le serveur de l'utilisateur est envisagée. Sans fournisseur, le pipeline fonctionne et indique `back_translation: non_fait`. Les résultats sont mis en cache (`pipeline/cache/`), et un plafond mensuel de caractères est configurable.
 6. Relecture par le sous-agent `relecteur-roumain` (`.claude/agents/`), qui démarre avec un contexte vierge. Le moindre doute donne `a_relire`.
-7. **Seuls les exercices `valide` entrent dans l'appli.**
-8. Le pipeline produit une page de relecture simple (roumain, français, règle, remarques) à montrer à un roumanophone.
+7. **Seuls les exercices `valide` entrent dans l'appli.** Un exercice devient `valide` quand tous les contrôles disponibles passent et que le relecteur ne signale aucun doute.
+8. **Relecture humaine, occasionnelle et non bloquante** : le pipeline produit une page web de relecture (roumain, français, règle, remarques). Le relecteur roumanophone la remplit directement, et ses retours sont exportés dans un fichier que le pipeline relit. Un retour négatif fait repasser l'exercice en `a_relire`. Pas de version papier.
 
 ## Secrets
 
-- La clé API est dans `.env`, qui n'est **jamais commité** et que Claude ne lit pas. Un hook bloque `.env` ; `.env.example` documente les variables.
+- Les clés éventuelles sont dans `.env`, qui n'est **jamais commité** et que Claude ne lit pas. Un hook bloque `.env` ; `.env.example` documente les variables.
 
-## Exercices et correction des réponses
+## Leçons, exercices et correction
 
 Types d'exercice : choix multiple, phrase à trou, mots à remettre dans l'ordre, transformation, traduction roumain → français, traduction français → roumain au clavier.
 
 - Chaque leçon commence par la fiche de la règle, qui reste consultable pendant les exercices.
-- Après une erreur, expliquer **pourquoi** en renvoyant à la règle, pas seulement donner la bonne réponse.
+- Dans les fiches, les termes techniques (« enclitique », « neutre »…) sont gardés, avec une **explication simple à portée de main** (glossaire).
+- Chaque fiche indique, pour les sons nouveaux, une comparaison simple avec le français et la transcription phonétique.
+- Les pluriels et les déclinaisons sont un point faible signalé par l'utilisateur : les expliquer avec beaucoup d'exemples et de tableaux.
+- Pas de traduction des mots par défaut. Un bouton « Aide » permet de voir la traduction d'un mot ; la réponse compte alors comme aidée (`hint_used`).
+- Après une erreur, expliquer **pourquoi** en renvoyant à la règle, et montrer **précisément la partie fausse** de la réponse.
 - Avant de comparer une réponse :
   - ignorer la casse, la ponctuation finale et les espaces en trop ;
   - normaliser ş/ţ (cédille) en ș/ț (virgule).
@@ -63,15 +77,22 @@ Types d'exercice : choix multiple, phrase à trou, mots à remettre dans l'ordre
 ## Progression
 
 - Sauvegarde locale automatique après chaque réponse, et demande de stockage persistant (`navigator.storage.persist()`).
-- Export et import de la progression en un fichier JSON (`schemas/progress-export.schema.json`), avec confirmation avant d'écraser des données.
+- Export et import de la progression en un fichier JSON (`schemas/progress-export.schema.json`), avec une simple confirmation avant d'écraser des données ou de supprimer un profil.
 - Rappel discret si le dernier export date de plus de 30 jours.
 - Plusieurs profils locaux, sans mot de passe.
-- FSRS planifie les révisions. Les règles au taux d'erreur élevé reviennent plus souvent.
-- Écran de statistiques : réussite par règle, exercices à revoir aujourd'hui.
+- Toutes les règles sont accessibles. Une règle dont les prérequis ne sont pas acquis est signalée comme « pas encore de ton niveau », sans être bloquée.
+- Une règle est **acquise** à 80 % de réussite sur ses 20 dernières réponses. Une règle acquise depuis longtemps est revérifiée de temps en temps par quelques exercices rapides.
+- FSRS planifie les révisions. Une révision sert **un autre exercice de la même règle**, pour éviter l'apprentissage par cœur. Les règles au taux d'erreur élevé reviennent plus souvent. Pas de plafond quotidien.
+- Écran de statistiques : réussite par règle, exercices à revoir aujourd'hui, et une **progression globale rapportée aux niveaux européens** (A1, A2…). Elle indique la part du programme de grammaire couverte à chaque niveau, sans prétendre certifier un niveau.
+
+## Mise en ligne
+
+- Hébergement sur **GitHub Pages**, déployé par GitHub Actions. Site discret : `noindex`, pas de lien public.
 
 ## Hors périmètre (pour l'instant)
 
-Notifications, comptes, synchronisation, audio, classements, publication sur un store.
+Notifications, comptes, synchronisation, classements, publication sur un store, audio enregistré.
+Plus tard, en option : écoute d'un mot ou d'une phrase grâce à la synthèse vocale du téléphone (sans API externe), et sauvegarde automatique vers le serveur de l'utilisateur.
 
 ## Commandes
 
@@ -81,9 +102,9 @@ Notifications, comptes, synchronisation, audio, classements, publication sur un 
 ## Étapes
 
 1. Plan, arborescence, schémas JSON et `CLAUDE.md`
-2. Appli minimale avec la règle 2 et 10 exercices écrits à la main : leçon, correction, sauvegarde
+2. Appli minimale avec la règle 2 et 10 exercices écrits à la main : leçon, correction, sauvegarde, et première mise en ligne de test sur GitHub Pages
 3. Pipeline de validation, testé avec des phrases volontairement fausses
 4. Les 5 fiches de règles, pour relecture
 5. Génération et validation d'environ 40 exercices par règle
 6. Révisions FSRS, profils, statistiques, export et import
-7. Mode hors ligne, installation sur mobile, déploiement
+7. Mode hors ligne, installation sur mobile, déploiement définitif

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://freelingo.local/schemas/glossary.schema.json",
+  "title": "Entrée du glossaire (terme technique et explication simple)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "term",
+    "simple"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "term": {
+      "$ref": "common.schema.json#/$defs/nonempty_text",
+      "description": "Le terme, ex. « article enclitique »."
+    },
+    "simple": {
+      "$ref": "common.schema.json#/$defs/nonempty_text",
+      "description": "Explication en une ou deux phrases simples."
+    },
+    "example": {
+      "type": "string"
+    }
+  }
+}

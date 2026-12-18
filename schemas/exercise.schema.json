@@ -4,22 +4,55 @@
   "title": "Exercice (format source, dans content/)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "rule_id", "word_ids", "type", "instruction", "ro", "fr", "accepted_answers", "explanation", "status"],
+  "required": [
+    "id",
+    "rule_id",
+    "word_ids",
+    "type",
+    "instruction",
+    "ro",
+    "fr",
+    "accepted_answers",
+    "explanation",
+    "status"
+  ],
   "properties": {
-    "id": { "$ref": "common.schema.json#/$defs/exercise_id" },
-    "rule_id": { "$ref": "common.schema.json#/$defs/rule_id" },
+    "id": {
+      "$ref": "common.schema.json#/$defs/exercise_id"
+    },
+    "rule_id": {
+      "$ref": "common.schema.json#/$defs/rule_id"
+    },
     "word_ids": {
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": { "$ref": "common.schema.json#/$defs/word_id" }
+      "items": {
+        "$ref": "common.schema.json#/$defs/word_id"
+      }
     },
     "type": {
-      "enum": ["choix_multiple", "phrase_a_trou", "remise_en_ordre", "transformation", "traduction_ro_fr", "traduction_fr_ro"]
+      "enum": [
+        "choix_multiple",
+        "phrase_a_trou",
+        "remise_en_ordre",
+        "transformation",
+        "traduction_ro_fr",
+        "traduction_fr_ro"
+      ]
     },
-    "instruction": { "$ref": "common.schema.json#/$defs/nonempty_text", "description": "Consigne affichée, en français." },
-    "ro": { "$ref": "common.schema.json#/$defs/nonempty_text", "description": "Phrase roumaine complète et correcte (écrite en premier)." },
-    "fr": { "$ref": "common.schema.json#/$defs/nonempty_text", "description": "Traduction française naturelle." },
+    "instruction": {
+      "$ref": "common.schema.json#/$defs/nonempty_text",
+      "description": "Consigne affichée, en français."
+    },
+    "ro": {
+      "$ref": "common.schema.json#/$defs/nonempty_text",
+      "description": "Phrase roumaine complète et correcte (écrite en premier)."
+    },
+    "fr": {
+      "$ref": "common.schema.json#/$defs/nonempty_text",
+      "description": "Traduction française naturelle."
+    },
     "prompt": {
       "$ref": "common.schema.json#/$defs/nonempty_text",
       "description": "Texte présenté à l'élève quand il diffère de ro/fr : phrase à trou (avec ___), forme à transformer."
@@ -29,19 +62,25 @@
       "minItems": 2,
       "maxItems": 6,
       "uniqueItems": true,
-      "items": { "$ref": "common.schema.json#/$defs/nonempty_text" }
+      "items": {
+        "$ref": "common.schema.json#/$defs/nonempty_text"
+      }
     },
     "tokens": {
       "type": "array",
       "minItems": 2,
-      "items": { "$ref": "common.schema.json#/$defs/nonempty_text" },
+      "items": {
+        "$ref": "common.schema.json#/$defs/nonempty_text"
+      },
       "description": "Mots à remettre dans l'ordre (l'appli les mélange)."
     },
     "accepted_answers": {
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": { "$ref": "common.schema.json#/$defs/nonempty_text" },
+      "items": {
+        "$ref": "common.schema.json#/$defs/nonempty_text"
+      },
       "description": "Toutes les réponses justes ; la première est la réponse de référence."
     },
     "diacritics_strict": {
@@ -53,36 +92,126 @@
       "$ref": "common.schema.json#/$defs/nonempty_text",
       "description": "Explication montrée après une erreur, qui renvoie à la règle."
     },
-    "status": { "enum": ["valide", "a_relire", "rejete"] },
+    "status": {
+      "enum": [
+        "valide",
+        "a_relire",
+        "rejete"
+      ]
+    },
     "review": {
       "type": "object",
       "additionalProperties": false,
       "description": "Résultats des contrôles (source uniquement, retirés du bundle).",
       "properties": {
-        "lexicon": { "enum": ["ok", "echec", "non_fait"] },
-        "back_translation": { "enum": ["ok", "ecart", "non_fait"] },
-        "reviewer": { "enum": ["ok", "doute", "non_fait"] },
-        "human": { "enum": ["ok", "a_corriger", "non_fait"] },
-        "notes": { "type": "array", "items": { "type": "string" } }
+        "lexicon": {
+          "enum": [
+            "ok",
+            "echec",
+            "non_fait"
+          ]
+        },
+        "back_translation": {
+          "enum": [
+            "ok",
+            "ecart",
+            "non_fait"
+          ]
+        },
+        "reviewer": {
+          "enum": [
+            "ok",
+            "doute",
+            "non_fait"
+          ]
+        },
+        "human": {
+          "enum": [
+            "ok",
+            "a_corriger",
+            "non_fait"
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
+    },
+    "register": {
+      "enum": [
+        "courant",
+        "familier",
+        "soutenu"
+      ],
+      "default": "courant",
+      "description": "Registre de langue de la phrase."
     }
   },
   "allOf": [
     {
-      "if": { "properties": { "type": { "const": "choix_multiple" } } },
-      "then": { "required": ["choices", "prompt"] }
+      "if": {
+        "properties": {
+          "type": {
+            "const": "choix_multiple"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "choices",
+          "prompt"
+        ]
+      }
     },
     {
-      "if": { "properties": { "type": { "const": "phrase_a_trou" } } },
-      "then": { "required": ["prompt"], "properties": { "prompt": { "pattern": "___" } } }
+      "if": {
+        "properties": {
+          "type": {
+            "const": "phrase_a_trou"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "prompt": {
+            "pattern": "___"
+          }
+        }
+      }
     },
     {
-      "if": { "properties": { "type": { "const": "remise_en_ordre" } } },
-      "then": { "required": ["tokens"] }
+      "if": {
+        "properties": {
+          "type": {
+            "const": "remise_en_ordre"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "tokens"
+        ]
+      }
     },
     {
-      "if": { "properties": { "type": { "const": "transformation" } } },
-      "then": { "required": ["prompt"] }
+      "if": {
+        "properties": {
+          "type": {
+            "const": "transformation"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "prompt"
+        ]
+      }
     }
   ]
 }

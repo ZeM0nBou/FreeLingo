@@ -4,22 +4,67 @@
   "title": "Bundle de contenu lu par l'appli (produit par le pipeline)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["format", "schema_version", "content_version", "generated_at", "rules", "words", "exercises"],
+  "required": [
+    "format",
+    "schema_version",
+    "language",
+    "content_version",
+    "generated_at",
+    "rules",
+    "words",
+    "exercises",
+    "glossary"
+  ],
   "properties": {
-    "format": { "const": "freelingo-content" },
-    "schema_version": { "type": "integer", "minimum": 1, "description": "Version du format du bundle." },
-    "content_version": { "type": "string", "minLength": 1, "description": "Empreinte du contenu (change à chaque mise à jour)." },
-    "generated_at": { "$ref": "common.schema.json#/$defs/iso_datetime" },
-    "rules": { "type": "array", "items": { "$ref": "rule.schema.json" } },
-    "words": { "type": "array", "items": { "$ref": "word.schema.json" } },
+    "format": {
+      "const": "freelingo-content"
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Version du format du bundle."
+    },
+    "language": {
+      "$ref": "common.schema.json#/$defs/language"
+    },
+    "content_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Empreinte du contenu (change à chaque mise à jour)."
+    },
+    "generated_at": {
+      "$ref": "common.schema.json#/$defs/iso_datetime"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "rule.schema.json"
+      }
+    },
+    "words": {
+      "type": "array",
+      "items": {
+        "$ref": "word.schema.json"
+      }
+    },
     "exercises": {
       "type": "array",
       "items": {
         "allOf": [
-          { "$ref": "exercise.schema.json" },
           {
-            "properties": { "status": { "const": "valide" } },
-            "not": { "required": ["review"] }
+            "$ref": "exercise.schema.json"
+          },
+          {
+            "properties": {
+              "status": {
+                "const": "valide"
+              }
+            },
+            "not": {
+              "required": [
+                "review"
+              ]
+            }
           }
         ]
       }
@@ -27,8 +72,16 @@
     "retired_exercise_ids": {
       "type": "array",
       "uniqueItems": true,
-      "items": { "$ref": "common.schema.json#/$defs/exercise_id" },
+      "items": {
+        "$ref": "common.schema.json#/$defs/exercise_id"
+      },
       "description": "Exercices retirés : la progression associée est conservée mais plus proposée."
+    },
+    "glossary": {
+      "type": "array",
+      "items": {
+        "$ref": "glossary.schema.json"
+      }
     }
   }
 }

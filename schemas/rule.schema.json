@@ -4,44 +4,107 @@
   "title": "Règle de grammaire (fiche)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "title", "level", "order", "prerequisites", "explanation", "forms_table", "exceptions", "typical_errors", "examples", "review_status"],
+  "required": [
+    "id",
+    "title",
+    "level",
+    "order",
+    "prerequisites",
+    "explanation",
+    "forms_table",
+    "exceptions",
+    "typical_errors",
+    "examples",
+    "review_status"
+  ],
   "properties": {
-    "id": { "$ref": "common.schema.json#/$defs/rule_id" },
-    "title": { "$ref": "common.schema.json#/$defs/nonempty_text" },
-    "level": { "enum": ["A1", "A2", "B1"] },
-    "order": { "type": "integer", "minimum": 1, "description": "Ordre d'introduction dans le programme." },
+    "id": {
+      "$ref": "common.schema.json#/$defs/rule_id"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/nonempty_text"
+    },
+    "level": {
+      "enum": [
+        "A1",
+        "A2",
+        "B1"
+      ]
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Ordre d'introduction dans le programme."
+    },
     "prerequisites": {
       "type": "array",
       "uniqueItems": true,
-      "items": { "$ref": "common.schema.json#/$defs/rule_id" }
+      "items": {
+        "$ref": "common.schema.json#/$defs/rule_id"
+      }
     },
-    "explanation": { "$ref": "common.schema.json#/$defs/nonempty_text", "description": "Explication en français (Markdown simple)." },
+    "explanation": {
+      "$ref": "common.schema.json#/$defs/nonempty_text",
+      "description": "Explication en français (Markdown simple)."
+    },
     "forms_table": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["headers", "rows"],
+      "required": [
+        "headers",
+        "rows"
+      ],
       "properties": {
-        "caption": { "type": "string" },
-        "headers": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "caption": {
+          "type": "string"
+        },
+        "headers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
         "rows": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
         }
       }
     },
-    "exceptions": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/nonempty_text" } },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/nonempty_text"
+      }
+    },
     "typical_errors": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["wrong", "right", "why"],
+        "required": [
+          "wrong",
+          "right",
+          "why"
+        ],
         "properties": {
-          "wrong": { "$ref": "common.schema.json#/$defs/nonempty_text" },
-          "right": { "$ref": "common.schema.json#/$defs/nonempty_text" },
-          "why": { "$ref": "common.schema.json#/$defs/nonempty_text" }
+          "wrong": {
+            "$ref": "common.schema.json#/$defs/nonempty_text"
+          },
+          "right": {
+            "$ref": "common.schema.json#/$defs/nonempty_text"
+          },
+          "why": {
+            "$ref": "common.schema.json#/$defs/nonempty_text"
+          }
         }
       }
     },
@@ -52,18 +115,75 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["ro", "fr"],
+        "required": [
+          "ro",
+          "fr"
+        ],
         "properties": {
-          "ro": { "$ref": "common.schema.json#/$defs/nonempty_text" },
-          "fr": { "$ref": "common.schema.json#/$defs/nonempty_text" },
-          "note": { "type": "string" }
+          "ro": {
+            "$ref": "common.schema.json#/$defs/nonempty_text"
+          },
+          "fr": {
+            "$ref": "common.schema.json#/$defs/nonempty_text"
+          },
+          "note": {
+            "type": "string"
+          }
         }
       }
     },
     "review_status": {
-      "enum": ["brouillon", "a_relire", "valide"],
+      "enum": [
+        "brouillon",
+        "a_relire",
+        "valide"
+      ],
       "description": "Une fiche n'est utilisée pour générer des phrases qu'une fois « valide » (relue par l'utilisateur)."
     },
-    "review_notes": { "type": "array", "items": { "type": "string" } }
+    "review_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pronunciation": {
+      "type": "array",
+      "description": "Sons nouveaux introduits par la règle : une ligne simple et une description phonétique.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "grapheme",
+          "simple",
+          "ipa",
+          "example"
+        ],
+        "properties": {
+          "grapheme": {
+            "$ref": "common.schema.json#/$defs/nonempty_text"
+          },
+          "simple": {
+            "$ref": "common.schema.json#/$defs/nonempty_text",
+            "description": "Comparaison avec un son français."
+          },
+          "ipa": {
+            "$ref": "common.schema.json#/$defs/nonempty_text",
+            "description": "Transcription API (alphabet phonétique international)."
+          },
+          "example": {
+            "$ref": "common.schema.json#/$defs/nonempty_text"
+          }
+        }
+      }
+    },
+    "glossary_terms": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Termes techniques de la fiche ; l'appli affiche leur explication simple (glossaire).",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      }
+    }
   }
 }

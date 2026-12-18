@@ -3,22 +3,66 @@
   "title": "L'article défini enclitique",
   "level": "A1",
   "order": 2,
-  "prerequisites": ["R01"],
+  "prerequisites": [
+    "R01"
+  ],
   "explanation": "Données de test uniquement : la vraie fiche sera rédigée à l'étape 4.",
   "forms_table": {
-    "headers": ["indéfini", "défini"],
-    "rows": [["un băiat", "băiatul"], ["o casă", "casa"]]
+    "headers": [
+      "indéfini",
+      "défini"
+    ],
+    "rows": [
+      [
+        "un băiat",
+        "băiatul"
+      ],
+      [
+        "o casă",
+        "casa"
+      ]
+    ]
   },
   "exceptions": [],
   "typical_errors": [
-    { "wrong": "Casă este mare.", "right": "Casa este mare.", "why": "Le sujet déterminé prend l'article défini collé au nom." }
+    {
+      "wrong": "Casă este mare.",
+      "right": "Casa este mare.",
+      "why": "Le sujet déterminé prend l'article défini collé au nom."
+    }
   ],
   "examples": [
-    { "ro": "Băiatul citește.", "fr": "Le garçon lit." },
-    { "ro": "Casa este mare.", "fr": "La maison est grande." },
-    { "ro": "Cartea este nouă.", "fr": "Le livre est neuf." },
-    { "ro": "Profesorul este aici.", "fr": "Le professeur est ici." },
-    { "ro": "Am un câine. Câinele doarme.", "fr": "J'ai un chien. Le chien dort." }
+    {
+      "ro": "Băiatul citește.",
+      "fr": "Le garçon lit."
+    },
+    {
+      "ro": "Casa este mare.",
+      "fr": "La maison est grande."
+    },
+    {
+      "ro": "Cartea este nouă.",
+      "fr": "Le livre est neuf."
+    },
+    {
+      "ro": "Profesorul este aici.",
+      "fr": "Le professeur est ici."
+    },
+    {
+      "ro": "Am un câine. Câinele doarme.",
+      "fr": "J'ai un chien. Le chien dort."
+    }
   ],
-  "review_status": "brouillon"
+  "review_status": "brouillon",
+  "pronunciation": [
+    {
+      "grapheme": "ă",
+      "simple": "comme le e de « petit »",
+      "ipa": "ə",
+      "example": "casă"
+    }
+  ],
+  "glossary_terms": [
+    "article_enclitique"
+  ]
 }

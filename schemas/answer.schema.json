@@ -4,20 +4,74 @@
   "title": "Réponse (historique)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "profile_id", "date", "exercise_id", "rule_id", "answer", "correct", "error_type", "duration_ms"],
+  "required": [
+    "id",
+    "profile_id",
+    "language",
+    "date",
+    "exercise_id",
+    "rule_id",
+    "answer",
+    "correct",
+    "error_type",
+    "duration_ms"
+  ],
   "properties": {
-    "id": { "type": "string", "minLength": 1 },
-    "profile_id": { "type": "string", "minLength": 1 },
-    "date": { "$ref": "common.schema.json#/$defs/iso_datetime" },
-    "exercise_id": { "$ref": "common.schema.json#/$defs/exercise_id" },
-    "rule_id": { "$ref": "common.schema.json#/$defs/rule_id" },
-    "answer": { "type": "string" },
-    "correct": { "type": "boolean" },
-    "error_type": {
-      "enum": ["aucune", "diacritiques", "article", "genre_accord", "conjugaison", "pluriel", "ordre_des_mots", "vocabulaire", "orthographe", "autre"]
+    "id": {
+      "type": "string",
+      "minLength": 1
     },
-    "diacritics_warning": { "type": "boolean", "description": "Réponse acceptée malgré des diacritiques oubliés." },
-    "overridden": { "type": "boolean", "description": "L'élève a cliqué « Ma réponse était correcte »." },
-    "duration_ms": { "type": "integer", "minimum": 0 }
+    "profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "$ref": "common.schema.json#/$defs/language"
+    },
+    "date": {
+      "$ref": "common.schema.json#/$defs/iso_datetime"
+    },
+    "exercise_id": {
+      "$ref": "common.schema.json#/$defs/exercise_id"
+    },
+    "rule_id": {
+      "$ref": "common.schema.json#/$defs/rule_id"
+    },
+    "answer": {
+      "type": "string"
+    },
+    "correct": {
+      "type": "boolean"
+    },
+    "error_type": {
+      "enum": [
+        "aucune",
+        "diacritiques",
+        "article",
+        "genre_accord",
+        "conjugaison",
+        "pluriel",
+        "ordre_des_mots",
+        "vocabulaire",
+        "orthographe",
+        "autre"
+      ]
+    },
+    "diacritics_warning": {
+      "type": "boolean",
+      "description": "Réponse acceptée malgré des diacritiques oubliés."
+    },
+    "overridden": {
+      "type": "boolean",
+      "description": "L'élève a cliqué « Ma réponse était correcte »."
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "hint_used": {
+      "type": "boolean",
+      "description": "L'élève a affiché une aide (traduction d'un mot) : compte comme réponse aidée."
+    }
   }
 }

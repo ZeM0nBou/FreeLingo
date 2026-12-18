@@ -5,8 +5,8 @@
 | Étape | Livrable | Vérification |
 |---|---|---|
 | 1 | Schémas JSON, `CLAUDE.md`, hooks, relecteur, ce document | `pytest` : schémas, cas faux rejetés, hooks |
-| 2 | Appli Svelte minimale : fiche R02, 10 exercices écrits à la main, correction, sauvegarde Dexie | Vitest (normalisation, diacritiques, variantes, stockage), essai dans un navigateur |
-| 3 | `validate.py` + `build.py` + contre-traduction facultative + page de relecture | `pytest` avec des phrases volontairement fausses |
+| 2 | Appli Svelte minimale : fiche R02, 10 exercices écrits à la main, correction, sauvegarde Dexie, mise en ligne de test sur GitHub Pages | Vitest (normalisation, diacritiques, variantes, stockage), essai sur téléphone |
+| 3 | `validate.py` + `build.py` + contre-traduction facultative + page de relecture remplissable | `pytest` avec des phrases volontairement fausses |
 | 4 | Fiches R01 à R05 en `brouillon` | Relecture par l'utilisateur |
 | 5 | Environ 40 exercices par règle validée | Pipeline + relecteur + page de relecture |
 | 6 | FSRS, profils, statistiques, export et import | Vitest (planification, migrations, aller-retour export/import) |
@@ -21,6 +21,7 @@ FreeLingo/
 ├── CLAUDE.md                     ✅ règles durables
 ├── README.md                     ✅
 ├── .env.example                  ✅ (le vrai .env n'est jamais commité)
+├── .github/workflows/deploy.yml  (ét. 2) publication sur GitHub Pages
 ├── .claude/
 │   ├── settings.json             ✅ hooks
 │   ├── hooks/                    ✅ protect_env.py, check_content.py
@@ -28,6 +29,7 @@ FreeLingo/
 ├── schemas/                      ✅ contrat pipeline ↔ appli (JSON Schema 2020-12)
 │   ├── common / rule / word / exercise
 │   ├── content-bundle            ce que l'appli lit
+│   ├── glossary                  termes techniques expliqués simplement
 │   └── answer / progress-export  historique et sauvegarde
 ├── docs/
 │   ├── architecture.md           ✅ ce document
@@ -37,6 +39,7 @@ FreeLingo/
 │   ├── README.md                 ✅
 │   ├── rules/R01.yaml … R05.yaml (ét. 2 pour R02, ét. 4 pour les autres)
 │   ├── words.yaml                (ét. 2) vocabulaire autorisé, environ 200 mots
+│   ├── glossaire.yaml            (ét. 2) termes techniques et explications simples
 │   ├── exercises/R02.yaml …      (ét. 2 puis 5)
 │   └── registre_ids.json         (ét. 3) tous les ids jamais émis
 ├── pipeline/
@@ -45,7 +48,7 @@ FreeLingo/
 │   ├── validate.py               (ét. 3) schémas, lexique, accords, règle visée, ș/ț, doublons
 │   ├── back_translate.py         (ét. 3) Google Translation : facultatif, cache, plafond mensuel
 │   ├── build.py                  (ét. 3) → app/public/content/content.json, exercices `valide` seulement
-│   ├── review_page.py            (ét. 3) → docs/relecture/*.html
+│   ├── review_page.py            (ét. 3) → page de relecture remplissable, retours exportés en JSON
 │   ├── lexicon/                  (ét. 3) extrait du lexique de référence, avec la date et la source
 │   └── cache/                    ignoré par git
 └── app/                          (ét. 2)
@@ -95,10 +98,47 @@ Les clés sont en minuscules et séparées par des points :
    Le pipeline met `diacritics_strict` à `true` automatiquement quand une réponse sans diacritiques se confond avec une autre forme des mots de l'exercice (*casă* / *casa*).
 4. Type d'erreur : détection simple (diacritiques, ordre des mots, terminaison d'article ou de pluriel), sinon `autre`.
 
-### Contre-traduction (facultative)
-- La clé est lue dans `.env` par `back_translate.py`. Sans clé, le statut est `back_translation: non_fait` et le rapport le signale.
-- Le cache est indexé par l'empreinte de la phrase roumaine, et un compteur mensuel est persisté. Le script s'arrête avant 400 000 caractères par mois.
+### Contre-traduction (facultative, fournisseur interchangeable)
+- `back_translate.py` passe par une petite interface. Fournisseurs prévus :
+  - `aucun` : c'est le défaut. Le statut est `back_translation: non_fait` et le rapport le signale ;
+  - `libretranslate` : une instance auto-hébergée sur le serveur de l'utilisateur, gratuite et sans carte bancaire. La qualité roumain → français y est moyenne, souvent avec un passage par l'anglais. Elle sert à repérer de gros écarts de sens, pas à juger la finesse d'une phrase ;
+  - `google` : écarté pour l'instant, car il exige une carte bancaire.
+- L'adresse et la clé éventuelle sont lues dans `.env`.
+- Le cache est indexé par l'empreinte de la phrase roumaine, et un compteur mensuel est persisté, avec un plafond configurable.
 - Seule la phrase roumaine est envoyée, jamais notre traduction.
 
+### Plusieurs langues (prévu, pas encore développé)
+- Un bundle par langue (`content/ro/…`, puis `content/xx/…`), chacun avec son champ `language`.
+- Les ids `R01`, `W0001` et `E00001` sont uniques dans une langue. Les réponses, cartes FSRS et signalements portent tous `language`, donc deux langues ne se mélangent jamais.
+- Un profil peut apprendre plusieurs langues.
+- Tant qu'il n'y a que le roumain, le contenu reste à plat dans `content/`. On le déplacera dans `content/ro/` quand une deuxième langue arrivera. Les ids ne changeront pas.
+
+### Maîtrise d'une règle et niveaux européens
+- Une règle est **acquise** à au moins 80 % de réussite sur ses 20 dernières réponses, dont au moins 10 sans aide.
+- **Fraîcheur** : la mémoire FSRS des exercices de la règle sert d'indicateur. Quand la probabilité moyenne de rappel passe sous 85 %, la règle est marquée « à rafraîchir » et 2 ou 3 exercices rapides sont glissés dans la séance suivante.
+- **Niveau d'une règle** : `level` (A1, A2…). Si les prérequis ne sont pas acquis, l'appli l'indique sans bloquer.
+- **Progression globale** : pour chaque niveau, le nombre de règles acquises sur le nombre de règles de ce niveau dans le programme. C'est une mesure de la grammaire couverte, pas un niveau officiel, et l'écran le dit.
+
+### Séances
+- Une séance dure environ 5 minutes, soit 8 exercices, mélange de nouveautés et de révisions. À la fin, l'appli propose « Encore une ».
+- Une révision sert un autre exercice de la même règle que celui qui est dû, de préférence d'un autre type.
+
+### Aide et glossaire
+- Bouton « Aide » sur un exercice : il affiche la traduction des mots déjà introduits. La réponse est enregistrée avec `hint_used` ; FSRS la note au plus « difficile ».
+- Le glossaire (`content/glossaire.yaml`) donne une explication simple de chaque terme technique. Dans une fiche, un terme souligné ouvre son explication.
+
+### Sauvegarde de la progression
+- Un navigateur ne peut pas enregistrer un fichier sur le téléphone sans une action de l'utilisateur. Un « export automatique après chaque exercice » sous forme de fichier n'est donc pas possible.
+- Ce qui protège réellement les données :
+  1. la sauvegarde dans IndexedDB après chaque réponse ;
+  2. `navigator.storage.persist()`, que Chrome accorde en général à une PWA installée sur Android, ce qui la protège du nettoyage automatique ;
+  3. l'export manuel, avec un rappel au-delà de 30 jours.
+- Plus tard, en option : un envoi automatique vers le serveur de l'utilisateur, branché sur l'interface `ProgressStore`. Il est hors périmètre pour l'instant.
+
+### Mise en ligne de test
+- Un workflow GitHub Actions construit l'appli et la publie sur GitHub Pages. Le dépôt étant public, Pages est gratuit.
+- Une action unique est nécessaire de la part de l'utilisateur : dans le dépôt, *Settings → Pages → Source : GitHub Actions*.
+- `noindex` dans les pages et un `robots.txt` qui refuse l'indexation.
+
 ### Réseau (environnement cloud de Claude Code)
-`kaikki.org` et `dexonline.ro` ne sont pas autorisés par défaut dans la session cloud. `translation.googleapis.com` l'est. À l'étape 3, il faudra soit autoriser ces hôtes, soit déposer l'extrait de lexique dans `pipeline/lexicon/`. En attendant, aucun mot n'est considéré comme vérifié dans le lexique.
+`kaikki.org` et `dexonline.ro` ne sont pas autorisés par défaut dans la session cloud. À l'étape 3, Claude proposera de les autoriser : une demande de validation s'affiche, et l'utilisateur accepte ou refuse. Sinon, il faudra déposer l'extrait de lexique dans `pipeline/lexicon/`. En attendant, aucun mot n'est considéré comme vérifié dans le lexique.
