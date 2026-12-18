@@ -149,6 +149,18 @@ Les clés sont en minuscules et séparées par des points :
 
 `pipeline/lexicon.py --fetch` les télécharge dans `pipeline/cache/lexicon/` en vérifiant leur empreinte SHA-256, et note la date et la source. Rien n'est commité (licences et taille). Limites connues : rospell ne connaît pas certains mots familiers (*tati*), et la table de lemmes se trompe sur quelques mots courts ambigus (*o*, *să*). On ne vérifie donc le rattachement que pour les noms, verbes et adjectifs. Une forme absente donne `lexicon: echec`, et l'exercice part en relecture.
 
+La table de lemmes ne garde qu'un mot de base par forme : *fete* (filles) y est rattaché à *a făta*, *mâncați* (vous mangez) au participe *mâncat*. Ces homographes sont listés, avec leur justification, dans `content/lexique_homographes.yaml`, relu par le sous-agent. L'exception ne vaut que si la table donne exactement le mot noté : si elle change, la forme repart en relecture.
+
+### Ordre des formes et diacritiques (étape 5)
+
+Un nom est disponible dès R01 sous sa forme simple ; l'article défini n'est permis qu'à partir de R02, le pluriel à partir de R03, le subjonctif à partir de R05 (`FORM_MIN_RULE`). `diacritics_strict` n'est exigé que si l'oubli d'un signe donne une autre forme **déjà enseignée** à cette règle (en R01, *masina* pour *mașină* reste toléré, car *mașina* n'est vue qu'en R02).
+
+### Écrire des exercices (étape 5)
+
+`python3 pipeline/add_exercises.py brouillon.yaml` développe un brouillon compact (type, roumain, français, trou, mauvais choix, variantes, explication) en exercices complets : ids suivants du registre, mots utilisés, trou, étiquettes, réponses acceptées. Pour une traduction vers le roumain, il ajoute les variantes toujours justes (pronom sujet omis, *e* pour *este*). Les nouveaux exercices sont `a_relire` jusqu'au passage de `validate.py --write` et du relecteur.
+
+Dans l'appli, les phrases à trou et les choix multiples affichent leur sens en français : sans lui, *Vreau să ___* accepterait plusieurs personnes.
+
 ### Ce que vérifie `validate.py`
 Structure (schémas, ids, registre, ș/ț), vocabulaire autorisé et disponible à la règle, cohérence de l'exercice (trou, étiquettes, bon choix unique), règle visée présente, accords simples (*un*/*o* et genre, adjectif et nom, sujet et verbe, verbe après *să*), doublons, `diacritics_strict`, lexique, contre-traduction. Les accords sont contrôlés par des règles simples : ils repèrent les erreurs grossières, pas toutes les fautes. La relecture (sous-agent puis humaine) reste nécessaire.
 

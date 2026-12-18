@@ -99,6 +99,7 @@ Plus tard, en option : sauvegarde automatique vers le serveur de l'utilisateur.
 
 - Tests du pipeline : `python3 -m pytest pipeline/tests -q`
 - Validation du contenu : `python3 pipeline/validate.py` (`--write` pour enregistrer les résultats et les statuts)
+- Ajout d'exercices depuis un brouillon : `python3 pipeline/add_exercises.py brouillon.yaml`
 - Retours du relecteur humain : `python3 pipeline/apply_review.py retours.json`
 - Tests de l'appli (à partir de l'étape 2) : `cd app && npm test`
 

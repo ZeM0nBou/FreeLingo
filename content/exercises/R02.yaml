@@ -660,13 +660,13 @@
   ro: Tata lucrează la birou.
   fr: Papa travaille au bureau.
   tokens: [Tata, lucrează, la, birou]
-  accepted_answers: [Tata lucrează la birou., La birou lucrează tata.]
+  accepted_answers: [Tata lucrează la birou., La birou lucrează tata., Lucrează tata la birou.]
   explanation: Tată est masculin, bien qu'il finisse par -ă. Avec l'article, on dit tata (papa, familier et très courant) ; tatăl (le père) est plus soigné.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00086
   rule_id: R02

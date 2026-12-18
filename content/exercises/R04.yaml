@@ -23,11 +23,11 @@
   fr: Les filles sont à l'école.
   accepted_answers: [Fetele sunt la școală.]
   explanation: Fată fait fete au pluriel (a devient e), et « les filles » se dit fetele (-le).
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
   diacritics_strict: true
 - id: E00131

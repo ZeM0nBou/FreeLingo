@@ -37,13 +37,13 @@
   ro: Trebuie să lucrez azi.
   fr: Je dois travailler aujourd'hui.
   accepted_answers: [Trebuie să lucrez azi., Azi trebuie să lucrez., Trebuie să lucrez astăzi., Astăzi trebuie să lucrez., Trebuie să muncesc azi., Azi trebuie să muncesc., Eu trebuie să lucrez azi., Eu
-      trebuie să lucrez astăzi., Trebuie să muncesc astăzi., Astăzi trebuie să muncesc.]
+      trebuie să lucrez astăzi., Trebuie să muncesc astăzi., Astăzi trebuie să muncesc., Eu trebuie să muncesc azi., Eu trebuie să muncesc astăzi.]
   explanation: 'Trebuie ne change pas ; c''est le verbe après să qui dit qui doit : să lucrez (je).'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00173
   rule_id: R05
@@ -69,11 +69,11 @@
   fr: Nous pouvons aller au magasin.
   accepted_answers: [Putem să mergem la magazin., Noi putem să mergem la magazin., Putem merge la magazin., Noi putem merge la magazin.]
   explanation: 'A putea avec noi : putem, puis să mergem (même forme qu''au présent).'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00175
   rule_id: R05
@@ -250,11 +250,11 @@
   prompt: Mama vrea să ___ o carte.
   accepted_answers: [citească]
   explanation: À la 3e personne, citește devient să citească.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00187
   rule_id: R05
@@ -282,11 +282,11 @@
   prompt: Vreau să ___ acasă.
   accepted_answers: [merg]
   explanation: 'Pour eu, la forme après să est celle du présent : să merg.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00189
   rule_id: R05
@@ -308,17 +308,17 @@
   rule_id: R05
   word_ids: [W0032, W0073, W0129, W0010, W0022, W0005]
   type: phrase_a_trou
-  instruction: 'Complète avec le verbe a avea (avoir) : ce sont les enfants qui auront le chien.'
+  instruction: 'Complète avec le verbe a avea (avoir) : ce sont les enfants qui veulent avoir un chien.'
   ro: Copiii vor să aibă un câine.
   fr: Les enfants veulent avoir un chien.
   prompt: Copiii vor să ___ un câine.
   accepted_answers: [aibă]
   explanation: 'A avea est irrégulier après să : să aibă à la 3e personne.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00191
   rule_id: R05
@@ -330,11 +330,11 @@
   prompt: Tu trebuie să ___ acasă.
   accepted_answers: [fii]
   explanation: 'A fi après să, avec tu : să fii (et non ești). Trebuie ne change pas.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00192
   rule_id: R05
@@ -346,11 +346,11 @@
   prompt: Bunica vrea să ___ mâine.
   accepted_answers: [vină]
   explanation: À la 3e personne, vine devient să vină.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00193
   rule_id: R05
@@ -397,11 +397,11 @@
   choices: [sunt, fiu, ești]
   accepted_answers: [fiu]
   explanation: 'A fi est irrégulier après să : să fiu avec eu, et non sunt (le présent).'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00196
   rule_id: R05
@@ -414,11 +414,11 @@
   choices: [vorbi, vorbească, vorbește]
   accepted_answers: [vorbească]
   explanation: À la 3e personne, vorbește devient să vorbească, au singulier comme au pluriel. L'infinitif vorbi ne s'emploie pas après să.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00197
   rule_id: R05
@@ -465,11 +465,11 @@
   choices: [merge, mergeți, a merge]
   accepted_answers: [mergeți]
   explanation: 'Avec voi, la forme après să est celle du présent : să mergeți. Să merge n''existe à aucune personne.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00200
   rule_id: R05
@@ -545,11 +545,11 @@
   prompt: Ea face o supă.
   accepted_answers: [Ea vrea să facă o supă.]
   explanation: À la 3e personne, face devient să facă.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
   diacritics_strict: true
 - id: E00205

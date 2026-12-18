@@ -51,13 +51,13 @@
   instruction: Traduis en roumain.
   ro: Voi aveți un câine?
   fr: Vous avez un chien ?
-  accepted_answers: ['Voi aveți un câine?', 'Aveți un câine?', 'Dumneavoastră aveți un câine?', 'Aveți câine?', 'Voi aveți câine?', 'Dumneavoastră aveți câine?']
+  accepted_answers: ['Voi aveți un câine?', 'Aveți un câine?', 'Dumneavoastră aveți un câine?', 'Aveți câine?', 'Voi aveți câine?', 'Dumneavoastră aveți câine?', 'Aveți voi un câine?', 'Aveți voi câine?']
   explanation: 'A avea avec voi : aveți. La question garde l''ordre des mots ; seule l''intonation monte.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00015
   rule_id: R01
@@ -67,13 +67,13 @@
   ro: Eu lucrez azi.
   fr: Je travaille aujourd'hui.
   accepted_answers: [Eu lucrez azi., Lucrez azi., Azi lucrez., Eu muncesc azi., Muncesc azi., Azi muncesc., Eu azi lucrez., Eu lucrez astăzi., Lucrez astăzi., Astăzi lucrez., Eu muncesc astăzi., Muncesc
-      astăzi., Astăzi muncesc., Eu astăzi lucrez., Eu azi muncesc., Eu astăzi muncesc.]
+      astăzi., Astăzi muncesc., Eu astăzi lucrez., Eu azi muncesc., Eu astăzi muncesc., Azi eu lucrez., Astăzi eu lucrez., Azi eu muncesc., Astăzi eu muncesc.]
   explanation: 'A lucra prend -ez : lucrez (je travaille). A munci se dit aussi.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00016
   rule_id: R01
@@ -130,11 +130,11 @@
   accepted_answers: [Mâine mergem la școală., Noi mergem mâine la școală., Mergem mâine la școală., Mâine noi mergem la școală., Mergem la școală mâine., Noi mâine mergem la școală., Noi mergem la școală
       mâine.]
   explanation: 'A merge avec noi : mergem. La terminaison -em suffit à dire « nous ».'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00020
   rule_id: R01
@@ -174,13 +174,14 @@
   ro: Ea gătește o supă.
   fr: Elle cuisine une soupe.
   accepted_answers: [Elle cuisine une soupe., Elle fait une soupe., Elle prépare une soupe., Elle fait de la soupe., Elle cuisine de la soupe., Elle est en train de cuisiner une soupe., Elle est en train
-      de faire une soupe., Elle est en train de préparer une soupe., Elle prépare de la soupe.]
+      de faire une soupe., Elle est en train de préparer une soupe., Elle prépare de la soupe., Elle est en train de cuisiner de la soupe., Elle est en train de faire de la soupe., Elle est en train de
+      préparer de la soupe.]
   explanation: 'Gătește : a găti avec ea (elle cuisine).'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00023
   rule_id: R01
@@ -222,11 +223,11 @@
   accepted_answers: ['Vous mangez maintenant ?', 'Est-ce que vous mangez maintenant ?', 'Mangez-vous maintenant ?', 'Vous êtes en train de manger ?', 'Vous êtes en train de manger maintenant ?', 'Est-ce
       que vous êtes en train de manger ?', 'Est-ce que vous êtes en train de manger maintenant ?']
   explanation: 'Mâncați : a mânca avec voi (vous mangez). A mânca est irrégulier : mănânc (je mange), mais mâncați (vous mangez).'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00026
   rule_id: R01
@@ -282,11 +283,11 @@
   fr: Qu'est-ce que tu fais ?
   accepted_answers: ['Qu''est-ce que tu fais ?', 'Que fais-tu ?', 'Tu fais quoi ?', 'Comment ça va ?', 'Ça va ?', 'Comment vas-tu ?', 'Qu''est-ce que tu es en train de faire ?', 'Comment tu vas ?']
   explanation: 'Faci : a face (faire) avec tu. Ce faci? se dit aussi pour demander « ça va ? ».'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00030
   rule_id: R01
