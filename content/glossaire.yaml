@@ -18,3 +18,39 @@
   term: neutre
   simple: "Un troisième genre qui n'existe pas en français : au singulier, le nom se comporte comme un masculin ; au pluriel, comme un féminin."
   example: "un scaun, scaunul (une chaise, la chaise)"
+- id: infinitif
+  term: infinitif
+  simple: "La forme « de base » d'un verbe, celle du dictionnaire : « travailler », « lire ». En roumain, elle est précédée de a : a lucra, a citi."
+  example: "a merge (aller), a fi (être)"
+- id: conjugaison
+  term: conjugaison
+  simple: "Les différentes formes d'un verbe selon la personne (je, tu, il…) et le temps. Conjuguer, c'est choisir la bonne terminaison."
+  example: "lucrez (je travaille), lucrezi (tu travailles)"
+- id: personne
+  term: personne
+  simple: "Qui fait l'action : 1re personne (je, nous), 2e (tu, vous), 3e (il, elle, ils, elles). La terminaison du verbe change avec la personne."
+  example: "eu citesc (1re), tu citești (2e), el citește (3e)"
+- id: pronom_sujet
+  term: pronom sujet
+  simple: "Le petit mot qui remplace la personne qui agit : je, tu, il… En roumain (eu, tu, el…), on l'omet souvent, car la terminaison du verbe suffit."
+  example: "(Eu) lucrez = je travaille"
+- id: pluriel
+  term: pluriel
+  simple: "La forme d'un mot quand il y en a plusieurs. En roumain, le pluriel change souvent la fin du mot, et parfois une lettre au milieu."
+  example: "o carte → două cărți (un livre → deux livres)"
+- id: accord
+  term: accord
+  simple: "Le fait qu'un mot change de forme pour aller avec un autre : l'adjectif prend le genre et le nombre du nom, le verbe prend la personne du sujet."
+  example: "un scaun frumos, două scaune frumoase"
+- id: alternance
+  term: alternance
+  simple: "Un changement de lettre à l'intérieur du mot, en plus de la terminaison, par exemple au pluriel. Il faut l'apprendre avec le mot."
+  example: "fată → fete (a devient e), student → studenți (t devient ț)"
+- id: terminaison
+  term: terminaison
+  simple: "La fin d'un mot, qui change pour marquer le pluriel, la personne ou l'article."
+  example: "băiat-ul, cas-e, lucr-ez"
+- id: subjonctif
+  term: subjonctif
+  simple: "Une forme du verbe introduite par să. Elle traduit souvent un infinitif français après un autre verbe : « je veux aller » se dit « je veux que j'aille »."
+  example: "Vreau să merg. (Je veux aller.)"

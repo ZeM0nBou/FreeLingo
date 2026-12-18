@@ -1,0 +1,134 @@
+id: R04
+title: Les pluriels et leurs alternances
+level: A1
+order: 4
+prerequisites: [R03]
+review_status: a_relire
+glossary_terms: [pluriel, genre, terminaison, alternance, neutre]
+explanation: |
+  En français, le pluriel s'entend rarement (*maison*, *maisons*). En roumain, il change presque toujours la **fin du mot**, et parfois une lettre **au milieu** : *carte* → *cărți* (livre → livres). Voici une méthode en trois questions.
+
+  **1. Quel est le genre du nom ?** La terminaison du pluriel en dépend :
+
+  - **masculin** → **-i** : *pom* → *pomi* (arbre fruitier), *câine* → *câini* (chien) ;
+  - **féminin en -ă** → **-e** le plus souvent : *casă* → *case* ; parfois **-i** : *țară* → *țări* (pays) ;
+  - **féminin en -e** → **-i** : *carte* → *cărți*, *floare* → *flori* (fleur) ;
+  - **féminin en -ea** → **-ele** : *cafea* → *cafele* ;
+  - **féminin en -ie après une consonne** (*fa-mi-li-e*) → **-ii** : *familie* → *familii*. Mais *femeie* → *femei* (femme), *baie* → *băi* (salle de bains) ;
+  - **neutre** → **-e** ou **-uri** : *scaun* → *scaune*, *tren* → *trenuri* (voir la règle sur le neutre).
+
+  **2. Une consonne change-t-elle devant -i ?** Devant le -i du pluriel, certaines consonnes s'adoucissent : **t → ț**, **d → z**, **s → ș**, **st → șt**. *Student* → *studenți*, *urs* → *urși* (ours).
+
+  Attention aussi à **c** et **g** : ils s'écrivent pareil, mais devant -i ils se prononcent « tch » et « dj » : *pisică* → *pisici* (« pisitch' »), *coleg* → *colegi* (« colédj' »).
+
+  **3. Une voyelle change-t-elle au milieu ?** C'est ce qu'on appelle une **alternance** : *fată* → *fete* (a devient e), *școală* → *școli* (oa devient o). Elle n'est pas toujours prévisible : le plus sûr est d'**apprendre chaque nom avec son pluriel**, comme on apprend un verbe avec sa forme « je ».
+
+  **« Les » au pluriel** : on ajoute l'article à la forme du pluriel.
+
+  - masculin : **-i** de plus → *băieți* → *băieții* (les garçons) ;
+  - féminin et neutre : **-le** → *case* → *casele*, *cărți* → *cărțile*, *scaune* → *scaunele*.
+forms_table:
+  caption: Les terminaisons du pluriel
+  headers: [Genre et fin du mot, Singulier, Pluriel, « Les… »]
+  rows:
+    - [masculin (consonne), pom, pom**i**, pomi**i**]
+    - [masculin (consonne), băiat, băieț**i**, băieți**i**]
+    - [masculin (-e), câine, câin**i**, câini**i**]
+    - [masculin (-e), frate, frați, frații]
+    - [féminin (-ă), casă, cas**e**, case**le**]
+    - [féminin (-ă), țară, țăr**i**, țări**le**]
+    - [féminin (-e), carte, cărț**i**, cărți**le**]
+    - [féminin (-ea), cafea, cafe**le**, cafele**le**]
+    - [féminin (-ie), familie, famili**i**, familii**le**]
+    - [neutre, scaun, scaun**e**, scaune**le**]
+    - [neutre, tren, tren**uri**, trenuri**le**]
+more_tables:
+  - caption: Les consonnes qui changent devant -i
+    headers: [Avant, Devient, Exemples]
+    rows:
+      - [t, ț, "student → studenți ; carte → cărți"]
+      - [d, z, "brad → brazi (sapin)"]
+      - [s, ș, "urs → urși (ours)"]
+      - [st, șt, "artist → artiști"]
+      - [c (son « k »), "c (son « tch »)", "pisică → pisici (chat)"]
+      - [g (son « g »), "g (son « dj »)", "coleg → colegi (collègue)"]
+  - caption: Les voyelles qui changent (alternances)
+    headers: [Changement, Singulier, Pluriel, Traduction]
+    rows:
+      - [ia → ie, băiat, băieți, garçon]
+      - [a → e, fată, fete, fille]
+      - [a → e, masă, mese, table]
+      - [a → ă, carte, cărți, livre]
+      - [a → ă, țară, țări, pays]
+      - [ea → e, seară, seri, soir]
+      - [oa → o, școală, școli, école]
+      - [oa → o, floare, flori, fleur]
+      - [o → oa, telefon, telefoane, téléphone]
+  - caption: Pluriels irréguliers à apprendre par cœur
+    headers: [Singulier, Pluriel, « Les… », Traduction]
+    rows:
+      - [om, oameni, oamenii, "homme, personne"]
+      - [copil, copii, copiii, enfant]
+      - [soră, surori, surorile, sœur]
+      - [zi, zile, zilele, jour]
+      - [mână, mâini, mâinile, main]
+      - [ochi, ochi, ochii, œil]
+exceptions:
+  - "Certains masculins ne changent pas au pluriel : *un ochi*, *doi ochi* (un œil, deux yeux) ; *un unchi*, *doi unchi* (un oncle, deux oncles). L'article, lui, s'entend : *ochii* (les yeux)."
+  - "*Femeie* (femme) fait *femei*, sans double i : le i de *femeie* n'est pas une vraie voyelle. De même *baie* → *băi*, *cheie* → *chei* (clé)."
+  - "*Copil* (enfant) perd son l : *copii* (des enfants), et *copiii* (les enfants) s'écrit avec trois i."
+  - "Pour les féminins en -ă, rien n'indique à coup sûr si le pluriel est en -e (*casă* → *case*) ou en -i (*țară* → *țări*). Il faut l'apprendre avec le mot."
+  - "Rappel : « deux » se dit *doi* devant un masculin et *două* devant un féminin ou un neutre : *doi băieți*, *două fete*, *două scaune*."
+typical_errors:
+  - wrong: doi studenti
+    right: doi studenți
+    why: "Devant le -i du pluriel, t devient ț."
+  - wrong: două carti
+    right: două cărți
+    why: "Deux changements : a devient ă et t devient ț. Il faut apprendre carte avec son pluriel cărți."
+  - wrong: băiatele
+    right: băieții
+    why: "Băiat est masculin : « les garçons » se forme avec -i (băieți → băieții), pas avec -le."
+  - wrong: familiele
+    right: familiile
+    why: "Le pluriel est familii ; « les familles » ajoute -le à ce pluriel : familiile."
+examples:
+  - ro: Băieții citesc.
+    fr: Les garçons lisent.
+  - ro: Am două cărți noi.
+    fr: J'ai deux livres neufs.
+  - ro: Fetele sunt acasă.
+    fr: Les filles sont à la maison.
+  - ro: Copiii dorm.
+    fr: Les enfants dorment.
+  - ro: Avem doi câini și două pisici.
+    fr: Nous avons deux chiens et deux chats.
+pronunciation:
+  - grapheme: -i final
+    simple: "après une consonne, presque muet : il adoucit juste la consonne. C'est ainsi qu'on entend le pluriel."
+    ipa: ʲ
+    example: pomi, băieți
+  - grapheme: -ii
+    simple: "« ii » de l'article : un vrai « i » suivi d'un « y » léger"
+    ipa: ij
+    example: pomii, băieții
+  - grapheme: ț
+    simple: comme « ts » dans « tsar »
+    ipa: t͡s
+    example: cărți
+  - grapheme: ci / gi
+    simple: "c et g devant i se disent « tch » et « dj » : c'est ce qui s'entend au pluriel"
+    ipa: t͡ʃ / d͡ʒ
+    example: pisici, colegi
+  - grapheme: â / î
+    simple: "pas d'équivalent en français : un « i » prononcé avec la langue tirée vers l'arrière"
+    ipa: ɨ
+    example: câini, mâini
+  - grapheme: ă
+    simple: comme le « e » de « petit »
+    ipa: ə
+    example: cărți
+  - grapheme: oa
+    simple: "« oua » glissé en une seule syllabe"
+    ipa: o̯a
+    example: școală

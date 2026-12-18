@@ -1,0 +1,146 @@
+id: R01
+title: Être, avoir et le présent des verbes courants
+level: A1
+order: 1
+prerequisites: []
+review_status: a_relire
+glossary_terms: [infinitif, conjugaison, personne, pronom_sujet, terminaison]
+explanation: |
+  En roumain, la **terminaison** du verbe dit qui fait l'action. Le **pronom sujet** (*eu*, *tu*, *el*…) est donc souvent omis : *lucrez* suffit pour dire « je travaille ». On le garde pour insister : *Eu lucrez, tu dormi.* (Moi je travaille, toi tu dors.)
+
+  Les pronoms sujets : *eu* (je), *tu* (tu), *el* (il), *ea* (elle), *noi* (nous), *voi* (vous), *ei* (ils), *ele* (elles).
+
+  À l'**infinitif**, le verbe est précédé de **a** : *a lucra* (travailler), *a citi* (lire). Ce *a* disparaît quand on conjugue.
+
+  **A fi** (être) et **a avea** (avoir) sont irréguliers : il faut les apprendre par cœur (tableau ci-dessous). Ce sont les deux verbes les plus utiles.
+
+  Pour les autres verbes, on retire la fin de l'infinitif et on ajoute une terminaison. Mais beaucoup de verbes en **-a** et en **-i** glissent en plus une syllabe au singulier et à la 3e personne du pluriel :
+
+  - **-ez** pour une partie des verbes en -a : *a lucra* → *lucrez* (je travaille) ;
+  - **-esc** pour une partie des verbes en -i : *a citi* → *citesc* (je lis).
+
+  L'infinitif ne dit pas si le verbe prend -ez ou -esc. Le plus simple : **apprendre chaque verbe avec sa forme « je »** (*a lucra, lucrez* ; *a cânta, cânt*).
+
+  La négation, c'est **nu** devant le verbe, sans second mot comme « pas » : *nu lucrez* (je ne travaille pas). Le plus souvent, une question garde le même ordre des mots : seule l'intonation monte. *Lucrezi azi?* (Tu travailles aujourd'hui ?)
+
+  Le présent roumain traduit aussi « être en train de » : *Citesc.* (Je lis, je suis en train de lire.)
+forms_table:
+  caption: Les deux verbes irréguliers les plus utiles
+  headers: [Personne, a fi (être), a avea (avoir)]
+  rows:
+    - [eu (je), sunt, am]
+    - [tu (tu), ești, ai]
+    - ["el, ea (il, elle)", este (ou e), are]
+    - [noi (nous), suntem, avem]
+    - [voi (vous), sunteți, aveți]
+    - ["ei, ele (ils, elles)", sunt, au]
+more_tables:
+  - caption: Verbes en -a (avec ou sans -ez)
+    headers: [Personne, a lucra (travailler), a cânta (chanter)]
+    rows:
+      - [eu, lucr**ez**, cânt]
+      - [tu, lucr**ezi**, cânți]
+      - ["el, ea", lucr**ează**, cântă]
+      - [noi, lucrăm, cântăm]
+      - [voi, lucrați, cântați]
+      - ["ei, ele", lucr**ează**, cântă]
+  - caption: Verbes en -i (avec ou sans -esc)
+    headers: [Personne, a citi (lire), a dormi (dormir)]
+    rows:
+      - [eu, cit**esc**, dorm]
+      - [tu, cit**ești**, dormi]
+      - ["el, ea", cit**ește**, doarme]
+      - [noi, citim, dormim]
+      - [voi, citiți, dormiți]
+      - ["ei, ele", cit**esc**, dorm]
+  - caption: Verbes en -e et en -ea
+    headers: [Personne, a merge (aller), a vedea (voir)]
+    rows:
+      - [eu, merg, văd]
+      - [tu, mergi, vezi]
+      - ["el, ea", merge, vede]
+      - [noi, mergem, vedem]
+      - [voi, mergeți, vedeți]
+      - ["ei, ele", merg, văd]
+exceptions:
+  - "Plusieurs formes se ressemblent : souvent, la 3e personne du singulier et celle du pluriel sont identiques (*el lucrează*, *ei lucrează*), ou bien c'est la forme « je » et celle de « ils » (*eu citesc*, *ei citesc* ; *eu sunt*, *ei sunt*). Le sujet ou le contexte lève le doute."
+  - "*E* est la forme courte de *este*. Elle est très courante à l'oral et admise à l'écrit : *Mama e acasă.* (Maman est à la maison.)"
+  - "Devant le -i de la 2e personne, certaines consonnes changent : t devient ț (*cânt* → *cânți*), d devient z (*văd* → *vezi*)."
+  - "Dans certains verbes, la voyelle du milieu change selon la personne : *dorm* (je dors) → *doarme* (il dort), *văd* (je vois) → *vezi* (tu vois)."
+  - "Le « vous » de politesse se dit *dumneavoastră*, avec le verbe au pluriel : *Dumneavoastră sunteți acasă?* (Vous êtes chez vous ?) Entre proches, on se dit *tu*."
+  - "Quelques verbes très courants sont irréguliers : *a bea* (boire) : *beau, bei, bea, bem, beți, beau* ; *a mânca* (manger) : *mănânc, mănânci, mănâncă, mâncăm, mâncați, mănâncă*."
+typical_errors:
+  - wrong: Ea lucrez.
+    right: Ea lucrează.
+    why: "La terminaison doit aller avec la personne : lucrez veut dire « je travaille ». Avec ea (elle), c'est lucrează."
+  - wrong: Ei este acasă.
+    right: Ei sunt acasă.
+    why: "Este est la forme de « il est ». Pour « ils sont », on dit sunt."
+  - wrong: Lucrez nu.
+    right: Nu lucrez.
+    why: "La négation nu se place devant le verbe, et il n'y a pas de deuxième mot comme « pas »."
+  - wrong: Dormesc.
+    right: Dorm.
+    why: "A dormi ne prend pas -esc : je dors se dit dorm. L'infinitif ne permet pas de le deviner : d'où l'intérêt d'apprendre chaque verbe avec sa forme « je »."
+examples:
+  - ro: Eu sunt acasă.
+    fr: Moi, je suis à la maison.
+    note: "Avec eu, on insiste sur la personne : « moi, je… »."
+  - ro: Am o carte.
+    fr: J'ai un livre.
+    note: "Le pronom eu est omis : am suffit pour dire « j'ai »."
+  - ro: Tu citești, eu dorm.
+    fr: Toi, tu lis ; moi, je dors.
+  - ro: Lucrăm azi.
+    fr: Nous travaillons aujourd'hui.
+  - ro: Nu merg acasă.
+    fr: Je ne vais pas à la maison.
+pronunciation:
+  - grapheme: u
+    simple: comme « ou » dans « loup »
+    ipa: u
+    example: sunt
+  - grapheme: ă
+    simple: comme le « e » de « petit »
+    ipa: ə
+    example: lucrăm
+  - grapheme: ș
+    simple: comme « ch » dans « chat »
+    ipa: ʃ
+    example: ești
+  - grapheme: ț
+    simple: comme « ts » dans « tsar »
+    ipa: t͡s
+    example: sunteți
+  - grapheme: e au début de este, ești, el, ei, ele
+    simple: "un « i » glissé devant : « ieste », « iel ». Seulement dans ces mots (et e, forme courte de este)."
+    ipa: je
+    example: este, el
+  - grapheme: ea (elle)
+    simple: "se dit « ia »"
+    ipa: ja
+    example: ea
+  - grapheme: â / î
+    simple: "pas d'équivalent en français : un « i » prononcé avec la langue tirée vers l'arrière"
+    ipa: ɨ
+    example: a cânta
+  - grapheme: ce / ci
+    simple: "c devant e ou i se dit « tch », jamais « k » ni « s »"
+    ipa: t͡ʃ
+    example: citesc
+  - grapheme: ge / gi
+    simple: "g devant e ou i se dit « dj », comme dans « jean » en anglais"
+    ipa: d͡ʒ
+    example: merge
+  - grapheme: eu
+    simple: "« iéou » en une syllabe, avec un « i » glissé au début"
+    ipa: jew
+    example: eu
+  - grapheme: oa
+    simple: "« oua » glissé en une seule syllabe"
+    ipa: o̯a
+    example: doarme
+  - grapheme: -i final
+    simple: "après une consonne, presque muet : il adoucit juste la consonne"
+    ipa: ʲ
+    example: dormi, cânți

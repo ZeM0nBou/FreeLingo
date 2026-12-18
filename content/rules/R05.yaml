@@ -1,0 +1,123 @@
+id: R05
+title: "Le subjonctif avec să : vreau să merg"
+level: A2
+order: 5
+prerequisites: [R01]
+review_status: a_relire
+glossary_terms: [subjonctif, infinitif, conjugaison, personne]
+explanation: |
+  En français, après « vouloir », « pouvoir », « devoir »…, le second verbe est à l'**infinitif** : « je veux **aller** ». En roumain, on ne dit pas l'infinitif : on **conjugue** le second verbe et on le relie par **să**. Mot à mot, *Vreau să merg* veut dire « je veux que j'aille ».
+
+  - Même personne pour les deux verbes : *vreau să merg* (je veux aller), *vrei să mergi* (tu veux aller), *vrem să mergem* (nous voulons aller).
+  - Personne différente : la même construction suffit. *Vreau să mergi.* (Je veux que tu ailles.)
+
+  **Bonne nouvelle : en général, seule la 3e personne change.** Pour *eu*, *tu*, *noi* et *voi*, la forme après *să* est celle du présent (sauf pour *a fi*, voir plus bas). Pour *el, ea, ei, ele*, elle change, et c'est la même forme au singulier et au pluriel. On part toujours de la forme « il/elle » du présent (pas de celle de « ils ») :
+
+  - si le présent finit par **-ă** ou **-ează**, la finale devient **-e** : *lucrează* → *să lucreze*, *cântă* → *să cânte* ;
+  - si le présent finit par **-e** ou **-ește**, la finale devient **-ă** ou **-ească** : *merge* → *să meargă*, *doarme* → *să doarmă*, *citește* → *să citească*. La voyelle du milieu change parfois aussi : *merge* → *meargă*, *vede* → *vadă*.
+
+  Quelques verbes très courants ne suivent pas cette règle : *știe* → *să știe* (savoir), *scrie* → *să scrie* (écrire), *ia* → *să ia* (prendre), *bea* → *să bea* (boire), *dă* → *să dea* (donner), *stă* → *să stea* (rester).
+
+  Deux verbes sont irréguliers : **a fi**, qui change à **toutes** les personnes (*sunt* → *să fiu*, *ești* → *să fii*…), et **a avea** (*să aibă*). Voir les tableaux.
+
+  Les verbes les plus courants suivis de *să* : *a vrea* (vouloir), *a putea* (pouvoir), *trebuie* (il faut, devoir), *a începe* (commencer à), *a încerca* (essayer de).
+
+  La négation se place en général sur le premier verbe : *Nu vreau să merg.* (Je ne veux pas y aller.)
+forms_table:
+  caption: Après să, seule la 3e personne change (sauf pour a fi)
+  headers: [Personne, a lucra (travailler), a merge (aller), a citi (lire)]
+  rows:
+    - [eu, să lucrez, să merg, să citesc]
+    - [tu, să lucrezi, să mergi, să citești]
+    - ["**el, ea**", "**să lucreze**", "**să meargă**", "**să citească**"]
+    - [noi, să lucrăm, să mergem, să citim]
+    - [voi, să lucrați, să mergeți, să citiți]
+    - ["**ei, ele**", "**să lucreze**", "**să meargă**", "**să citească**"]
+more_tables:
+  - caption: "3e personne : du présent au subjonctif"
+    headers: [Infinitif, Il/elle (présent), Qu'il/elle (après să)]
+    rows:
+      - [a lucra, lucrează, să lucreze]
+      - [a cânta, cântă, să cânte]
+      - [a mânca, mănâncă, să mănânce]
+      - [a merge, merge, să meargă]
+      - [a vedea, vede, să vadă]
+      - [a dormi, doarme, să doarmă]
+      - [a citi, citește, să citească]
+      - [a face, face, să facă]
+      - [a veni, vine, să vină]
+  - caption: Les deux irréguliers
+    headers: [Personne, a fi (être), a avea (avoir)]
+    rows:
+      - [eu, să fiu, să am]
+      - [tu, să fii, să ai]
+      - ["el, ea", să fie, să aibă]
+      - [noi, să fim, să avem]
+      - [voi, să fiți, să aveți]
+      - ["ei, ele", să fie, să aibă]
+  - caption: Verbes suivis de să
+    headers: [Roumain, Français, Exemple]
+    rows:
+      - ["a vrea : vreau, vrei, vrea, vrem, vreți, vor", vouloir, Vreau să dorm. (Je veux dormir.)]
+      - ["a putea : pot, poți, poate, putem, puteți, pot", pouvoir, Pot să vin mâine. (Je peux venir demain.)]
+      - [trebuie (ne change pas), "il faut, devoir", Trebuie să lucrez. (Je dois travailler.)]
+      - [a începe, commencer à, Încep să înțeleg. (Je commence à comprendre.)]
+      - [a încerca, essayer de, Încerc să citesc. (J'essaie de lire.)]
+exceptions:
+  - "*Trebuie* ne change jamais : c'est le verbe après *să* qui dit qui doit : *trebuie să lucrez* (je dois travailler), *trebuie să lucrăm* (nous devons travailler)."
+  - "Après *a putea*, on trouve aussi l'infinitif sans *a* : *pot merge* = *pot să merg*. Les deux sont corrects."
+  - "*Să* tout seul sert à proposer ou conseiller : *Să mergem!* (Allons-y !), *Să nu uiți!* (N'oublie pas !)"
+  - "À l'oral, *o să* + la même forme sert de futur, et c'est le plus courant : *O să lucrez mâine.* (Je travaillerai demain.)"
+typical_errors:
+  - wrong: Vreau a merge.
+    right: Vreau să merg.
+    why: "Après vouloir, pouvoir, devoir…, le roumain n'utilise pas l'infinitif : on conjugue le second verbe, introduit par să."
+  - wrong: Vreau să merge.
+    right: Vreau să merg.
+    why: "Ici, c'est moi qui veux aller : să merg. Să merge n'existe à aucune personne (à la 3e, c'est să meargă)."
+  - wrong: El vrea să merge.
+    right: El vrea să meargă.
+    why: "À la 3e personne, la forme après să change : merge devient meargă."
+  - wrong: Ea trebuie să lucrează.
+    right: Ea trebuie să lucreze.
+    why: "Après să, lucrează devient lucreze à la 3e personne."
+examples:
+  - ro: Vreau să merg acasă.
+    fr: Je veux aller à la maison.
+  - ro: Pot să citesc cartea?
+    fr: Est-ce que je peux lire le livre ?
+  - ro: Mama vrea să dormim.
+    fr: Maman veut que nous dormions.
+  - ro: Trebuie să lucrez azi.
+    fr: Je dois travailler aujourd'hui.
+  - ro: Copilul vrea să mănânce.
+    fr: L'enfant veut manger.
+pronunciation:
+  - grapheme: să
+    simple: "« se » avec le e de « petit »"
+    ipa: sə
+    example: să merg
+  - grapheme: ea
+    simple: "« éa » glissé en une seule syllabe, proche de « ya »"
+    ipa: e̯a
+    example: meargă
+  - grapheme: -ească
+    simple: "« éa-skë » : le éa en une seule syllabe, et le ă final comme le « e » de « petit »"
+    ipa: ˈe̯askə
+    example: citească
+  - grapheme: fii / fie
+    simple: "fii : « fi » avec un i long ; fie : « fi-é » en deux temps"
+    ipa: fij / ˈfi.e
+    example: să fie
+  - grapheme: ce / ci
+    simple: "c devant e ou i se dit « tch », jamais « k » ni « s »"
+    ipa: t͡ʃ
+    example: citesc
+  - grapheme: ge / gi
+    simple: "g devant e ou i se dit « dj », comme dans « jean » en anglais"
+    ipa: d͡ʒ
+    example: merge
+  - grapheme: î
+    simple: "pas d'équivalent en français : un « i » prononcé avec la langue tirée vers l'arrière"
+    ipa: ɨ
+    example: încep

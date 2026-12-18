@@ -536,7 +536,11 @@ def main() -> int:
         lexicon = Lexicon.load()
         back = BackTranslator.from_env()
 
-    problems, reports, content = validate(args.content, lexicon, back)
+    try:
+        problems, reports, content = validate(args.content, lexicon, back)
+    except yaml.YAMLError as e:
+        print(f"YAML illisible : {e}", file=sys.stderr)
+        return 1
 
     if args.quick is not None:
         # Le hook ne bloque que sur les erreurs franches (structure, mots inconnus, accords…).

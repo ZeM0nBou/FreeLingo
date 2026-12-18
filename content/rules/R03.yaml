@@ -1,0 +1,103 @@
+id: R03
+title: "Le neutre : un scaun, două scaune"
+level: A1
+order: 3
+prerequisites: [R02]
+review_status: a_relire
+glossary_terms: [genre, neutre, pluriel, accord]
+explanation: |
+  Le roumain a **trois genres** : masculin, féminin et **neutre**. Le neutre n'existe pas en français, mais il est simple à retenir :
+
+  - au **singulier**, un nom neutre se comporte comme un **masculin** : *un scaun* (une chaise), *scaunul* (la chaise), *un scaun frumos* (une belle chaise) ;
+  - au **pluriel**, il se comporte comme un **féminin** : *două scaune* (deux chaises), *scaunele* (les chaises), *două scaune frumoase* (deux belles chaises).
+
+  On le repère avec le test « un… / două… » : si l'on dit **un** au singulier et **două** au pluriel, le nom est neutre. Les masculins disent *un… / doi…*, les féminins *o… / două…*
+
+  La plupart des neutres sont des **objets** ou des **idées**, et beaucoup se terminent par une consonne : *scaun* (chaise), *tren* (train), *oraș* (ville), *pat* (lit), *telefon* (téléphone). Les personnes et les animaux ne sont presque jamais neutres.
+
+  Au pluriel, les neutres se terminent surtout par :
+
+  - **-e** : *scaun* → *scaune*, *oraș* → *orașe* ;
+  - **-uri** : *tren* → *trenuri*, *pat* → *paturi*.
+
+  Comme pour le genre en général, le français ne permet pas de deviner : *une chaise* est féminin en français, mais *scaun* est neutre.
+forms_table:
+  caption: Les trois genres côte à côte
+  headers: [Genre, Un / Une, Le / La, Deux, Les]
+  rows:
+    - [masculin, un băiat, băiatul, doi băieți, băieții]
+    - [féminin, o casă, casa, două case, casele]
+    - ["**neutre**", "**un** scaun", "scaun**ul**", "**două** scaun**e**", "scaun**ele**"]
+    - ["**neutre**", "**un** tren", "tren**ul**", "**două** tren**uri**", "tren**urile**"]
+more_tables:
+  - caption: L'adjectif suit le même mouvement
+    headers: [Genre, Singulier, Pluriel]
+    rows:
+      - [masculin, un băiat frumos, doi băieți frumoși]
+      - [féminin, o casă frumoasă, două case frumoase]
+      - ["**neutre**", un scaun frumos (comme le masculin), două scaune frumoase (comme le féminin)]
+  - caption: Noms neutres fréquents
+    headers: [Singulier, Pluriel, Traduction]
+    rows:
+      - [un scaun, două scaune, chaise]
+      - [un oraș, două orașe, ville]
+      - [un măr, două mere, pomme]
+      - [un tren, două trenuri, train]
+      - [un pat, două paturi, lit]
+      - [un lucru, două lucruri, chose]
+      - [un telefon, două telefoane, téléphone]
+      - [un ou, două ouă, œuf]
+exceptions:
+  - "« Deux » a deux formes : *doi* devant un masculin (*doi băieți*), *două* devant un féminin ou un neutre (*două case*, *două scaune*)."
+  - "Certains neutres changent aussi une voyelle au pluriel : *telefon* → *telefoane*, *măr* → *mere*. La règle sur les pluriels donne plus d'exemples."
+  - "*Măr* veut dire « pomme » (neutre : *două mere*) mais aussi « pommier » ; dans ce sens il est masculin : *doi meri*."
+  - "Quelques neutres ne finissent pas par une consonne : *lucru* (chose), *ou* (œuf), *taxi* (*un taxi*, *două taxiuri*)."
+typical_errors:
+  - wrong: doi scaune
+    right: două scaune
+    why: "Au pluriel, un neutre se comporte comme un féminin : on dit două, pas doi."
+  - wrong: o scaun
+    right: un scaun
+    why: "Au singulier, un neutre se comporte comme un masculin : on dit un."
+  - wrong: două scaune frumoși
+    right: două scaune frumoase
+    why: "L'adjectif prend la forme du féminin pluriel, comme le nom neutre au pluriel."
+  - wrong: scaunii
+    right: scaunele
+    why: "« Les chaises » prend l'article du féminin pluriel : -le."
+examples:
+  - ro: Am un scaun nou.
+    fr: J'ai une chaise neuve.
+  - ro: Avem două scaune frumoase.
+    fr: Nous avons deux belles chaises.
+  - ro: Trenul este mare.
+    fr: Le train est grand.
+  - ro: Orașele sunt frumoase.
+    fr: Les villes sont belles.
+  - ro: Copilul are două mere.
+    fr: L'enfant a deux pommes.
+pronunciation:
+  - grapheme: ou
+    simple: "« o » suivi d'un « ou » glissé, comme dans « show » en anglais"
+    ipa: ow
+    example: ou (œuf)
+  - grapheme: au dans scaun
+    simple: "dans scaun, a et u se disent séparément : « sca-oun », jamais « scône ». (Dans au, « ils ont », c'est une seule syllabe : « aou ».)"
+    ipa: ˈska.un
+    example: scaun
+  - grapheme: ia
+    simple: "« ya », comme dans « yaourt »"
+    ipa: ja
+    example: băiat
+  - grapheme: oa
+    simple: "« oua » glissé en une seule syllabe"
+    ipa: o̯a
+    example: frumoase
+  - grapheme: -uri
+    simple: "« ouri » avec le i presque muet : « our' »"
+    ipa: urʲ
+    example: trenuri
+  - grapheme: ș
+    simple: comme « ch » dans « chat »
+    ipa: ʃ
+    example: oraș

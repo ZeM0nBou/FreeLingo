@@ -2,7 +2,11 @@
   "_note": "Tous les ids jamais émis, par langue. On ajoute, on ne retire jamais.",
   "ro": {
     "rules": [
-      "R02"
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05"
     ],
     "words": [
       "W0001",
