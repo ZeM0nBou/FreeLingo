@@ -54,6 +54,8 @@
     <p class="phrase ro" lang="ro">
       {gapParts[0]}<span class="trou">{exercise.type === 'choix_multiple' ? (chosen ?? '…') : text || '…'}</span>{gapParts.slice(1).join('___')}
     </p>
+    <!-- le sens en français lève l'ambiguïté (« Vreau să ___ » : qui fait l'action ?) -->
+    <p class="sens muted">{exercise.fr}</p>
   {:else if exercise.type === 'transformation'}
     <p class="phrase ro" lang="ro">{exercise.prompt}<Speak text={exercise.prompt ?? ''} /> <span class="fleche">→</span> …</p>
   {:else if exercise.type === 'traduction_ro_fr'}
@@ -155,6 +157,7 @@
     padding: 0 4px;
   }
   .fleche { color: var(--discret); }
+  .sens { margin: -10px 0 18px; font-style: italic; }
   .choix {
     background: var(--bleu-clair);
     color: var(--texte);

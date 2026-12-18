@@ -8,11 +8,11 @@
   fr: J'ai deux frères.
   accepted_answers: [Am doi frați., Eu am doi frați.]
   explanation: 'Frate est masculin : pluriel en -i, frați (le t devient ț devant -i). Doi va avec un masculin.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00130
   rule_id: R04
@@ -29,8 +29,6 @@
     back_translation: non_fait
     reviewer: non_fait
     human: non_fait
-    notes:
-    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
   diacritics_strict: true
 - id: E00131
   rule_id: R04
@@ -41,11 +39,11 @@
   fr: Les garçons mangent des pommes.
   accepted_answers: [Băieții mănâncă mere., Băieții mănâncă niște mere.]
   explanation: 'Băiat fait băieți au pluriel (t devient ț, ia devient ie) ; « les garçons » : băieții.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00132
   rule_id: R04
@@ -56,11 +54,11 @@
   fr: Nous avons deux chats.
   accepted_answers: [Avem două pisici., Noi avem două pisici.]
   explanation: Pisică fait pisici au pluriel ; le c se prononce alors « tch ».
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00133
   rule_id: R04
@@ -71,11 +69,11 @@
   fr: Les enfants dorment maintenant.
   accepted_answers: [Copiii dorm acum., Acum copiii dorm., Acum dorm copiii.]
   explanation: 'Copil fait copii au pluriel (irrégulier) ; « les enfants » : copiii, avec trois i.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00134
   rule_id: R04
@@ -86,11 +84,11 @@
   fr: Grand-mère a trois sœurs.
   accepted_answers: [Bunica are trei surori.]
   explanation: 'Soră fait surori au pluriel : un pluriel irrégulier, à apprendre par cœur.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00135
   rule_id: R04
@@ -101,11 +99,11 @@
   fr: Les fleurs sont belles.
   accepted_answers: [Florile sunt frumoase.]
   explanation: 'Floare fait flori au pluriel (oa devient o) ; « les fleurs » : florile.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00136
   rule_id: R04
@@ -116,11 +114,11 @@
   fr: J'achète des livres.
   accepted_answers: [Cumpăr niște cărți., Eu cumpăr niște cărți., Cumpăr cărți., Eu cumpăr cărți.]
   explanation: Carte fait cărți au pluriel (a devient ă, t devient ț). Niște veut dire « des ».
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00137
   rule_id: R04
@@ -131,11 +129,11 @@
   fr: Les tables sont propres.
   accepted_answers: [Les tables sont propres.]
   explanation: 'Mesele : pluriel de masă (mese, a devient e), avec -le pour « les ».'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00138
   rule_id: R04
@@ -146,11 +144,11 @@
   fr: Les gens attendent le train.
   accepted_answers: [Les gens attendent le train., Les personnes attendent le train., Les hommes attendent le train., Les gens sont en train d'attendre le train.]
   explanation: Oameni est le pluriel irrégulier de om (homme, personne) ; oamenii, « les gens ».
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00139
   rule_id: R04
@@ -161,11 +159,11 @@
   fr: J'ai deux chiens et trois chats.
   accepted_answers: [J'ai deux chiens et trois chats.]
   explanation: Câine fait câini au pluriel ; pisică fait pisici.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00140
   rule_id: R04
@@ -176,11 +174,11 @@
   fr: Les étudiants apprennent.
   accepted_answers: [Les étudiants apprennent., Les étudiants étudient., Les étudiants sont en train d'apprendre., Les étudiants sont en train d'étudier.]
   explanation: 'Student fait studenți au pluriel (t devient ț) ; « les étudiants » : studenții.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00141
   rule_id: R04
@@ -191,11 +189,11 @@
   fr: Les voitures sont neuves.
   accepted_answers: [Les voitures sont neuves., Les voitures sont nouvelles.]
   explanation: 'Mașină fait mașini au pluriel ; « les voitures » : mașinile.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00142
   rule_id: R04
@@ -206,11 +204,11 @@
   fr: Les journées sont belles.
   accepted_answers: [Les journées sont belles., Les jours sont beaux.]
   explanation: 'Zi fait zile au pluriel (irrégulier) ; « les jours » : zilele.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00143
   rule_id: R04
@@ -221,11 +219,11 @@
   fr: Les amis viennent demain.
   accepted_answers: [Les amis viennent demain., Les copains viennent demain.]
   explanation: 'Prieten fait prieteni au pluriel ; « les amis » : prietenii.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00144
   rule_id: R04
@@ -236,11 +234,11 @@
   fr: Les fenêtres sont grandes.
   accepted_answers: [Les fenêtres sont grandes.]
   explanation: 'Fereastră fait ferestre au pluriel (ea devient e) ; « les fenêtres » : ferestrele.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00145
   rule_id: R04
@@ -252,11 +250,11 @@
   prompt: Ei au două ___.
   accepted_answers: [case]
   explanation: 'Casă est féminin en -ă : pluriel en -e, case.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00146
   rule_id: R04
@@ -268,11 +266,11 @@
   prompt: ___ citesc.
   accepted_answers: [Băieții]
   explanation: 'Băiat fait băieți au pluriel ; pour dire « les », on ajoute -i : băieții.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00147
   rule_id: R04
@@ -284,11 +282,11 @@
   prompt: Avem trei ___.
   accepted_answers: [cărți]
   explanation: 'Carte fait cărți : a devient ă, et t devient ț devant -i.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00148
   rule_id: R04
@@ -300,11 +298,11 @@
   prompt: ___ sunt acasă.
   accepted_answers: [Bunicii]
   explanation: Bunic fait bunici au pluriel ; bunicii veut dire « les grands-pères » ou « les grands-parents ».
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00149
   rule_id: R04
@@ -316,11 +314,11 @@
   prompt: ___ sunt reci.
   accepted_answers: [Serile]
   explanation: 'Seară fait seri au pluriel (ea devient e) ; « les soirées » : serile.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00150
   rule_id: R04
@@ -332,11 +330,11 @@
   prompt: Mama cumpără două ___.
   accepted_answers: [pâini]
   explanation: 'Pâine est féminin en -e : pluriel en -i, pâini.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00151
   rule_id: R04
@@ -349,11 +347,11 @@
   choices: [frate, frați, frații]
   accepted_answers: [frați]
   explanation: 'Après doi, le nom est au pluriel sans article : frați. Frații veut dire « les frères ».'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00152
   rule_id: R04
@@ -366,11 +364,11 @@
   choices: [Copiluri, Copilii, Copiii]
   accepted_answers: [Copiii]
   explanation: 'Copil a un pluriel irrégulier : copii, et « les enfants » : copiii.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00153
   rule_id: R04
@@ -383,11 +381,11 @@
   choices: [sore, sori, surori]
   accepted_answers: [surori]
   explanation: 'Soră fait surori : un pluriel irrégulier.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00154
   rule_id: R04
@@ -400,11 +398,11 @@
   choices: [Femeiile, Femeile, Femeiele]
   accepted_answers: [Femeile]
   explanation: 'Femeie fait femei au pluriel (exception aux mots en -ie) ; « les femmes » : femeile.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00155
   rule_id: R04
@@ -417,11 +415,11 @@
   choices: [mașine, mașinuri, mașini]
   accepted_answers: [mașini]
   explanation: 'Mașină fait son pluriel en -i : mașini.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00156
   rule_id: R04
@@ -434,11 +432,11 @@
   choices: [Cafelile, Cafeaele, Cafelele]
   accepted_answers: [Cafelele]
   explanation: 'Cafea est féminin en -ea : pluriel cafele, « les cafés » : cafelele.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00157
   rule_id: R04
@@ -451,11 +449,11 @@
   choices: [Ușele, Ușii, Ușile]
   accepted_answers: [Ușile]
   explanation: 'Ușă fait uși au pluriel ; « les portes » : ușile.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00158
   rule_id: R04
@@ -467,11 +465,11 @@
   prompt: o fată
   accepted_answers: [două fete]
   explanation: 'Fată fait fete : a devient e.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00159
   rule_id: R04
@@ -483,11 +481,11 @@
   prompt: un student
   accepted_answers: [doi studenți]
   explanation: 'Student est masculin : doi, et pluriel en -i avec t qui devient ț.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00160
   rule_id: R04
@@ -499,11 +497,11 @@
   prompt: o carte
   accepted_answers: [două cărți]
   explanation: 'Carte fait cărți : a devient ă, t devient ț.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00161
   rule_id: R04
@@ -515,11 +513,11 @@
   prompt: o familie
   accepted_answers: [două familii]
   explanation: 'Familie finit par -ie après une consonne : pluriel en -ii.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00162
   rule_id: R04
@@ -531,11 +529,11 @@
   prompt: un om
   accepted_answers: [doi oameni]
   explanation: 'Om a un pluriel irrégulier : oameni.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00163
   rule_id: R04
@@ -547,11 +545,11 @@
   prompt: o școală
   accepted_answers: [două școli]
   explanation: 'Școală fait școli : oa devient o.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00164
   rule_id: R04
@@ -563,11 +561,11 @@
   prompt: casa
   accepted_answers: [casele]
   explanation: 'Casă fait case ; pour « les », on ajoute -le : casele.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00165
   rule_id: R04
@@ -579,11 +577,11 @@
   prompt: băiatul
   accepted_answers: [băieții]
   explanation: 'Băiat fait băieți ; pour « les », on ajoute -i : băieții.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00166
   rule_id: R04
@@ -595,11 +593,11 @@
   tokens: [Bunica, are, niște, flori, frumoase]
   accepted_answers: [Bunica are niște flori frumoase.]
   explanation: 'Flori est le pluriel de floare ; l''adjectif au féminin pluriel : frumoase.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00167
   rule_id: R04
@@ -611,11 +609,11 @@
   tokens: [Vecinii, au, doi, câini, mari]
   accepted_answers: [Vecinii au doi câini mari.]
   explanation: 'Vecin fait vecini, « les voisins » : vecinii. Câine fait câini.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00168
   rule_id: R04
@@ -627,14 +625,12 @@
   tokens: [Fetele, cântă, în, bucătărie]
   accepted_answers: [Fetele cântă în bucătărie., În bucătărie fetele cântă., În bucătărie cântă fetele.]
   explanation: 'Fetele : « les filles », pluriel de fată.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
-    notes:
-    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
   diacritics_strict: true
 - id: E00169
   rule_id: R04
@@ -646,9 +642,9 @@
   tokens: [Mătușile, vin, mâine]
   accepted_answers: [Mătușile vin mâine., Mâine vin mătușile., Mâine mătușile vin.]
   explanation: 'Mătușă fait mătuși au pluriel ; « les tantes » : mătușile.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
