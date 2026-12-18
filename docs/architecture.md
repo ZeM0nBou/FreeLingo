@@ -116,7 +116,7 @@ Les clés sont en minuscules et séparées par des points :
 
 ### Maîtrise d'une règle et niveaux européens
 - Une règle est **acquise** après au moins 24 réponses (3 séances de 8), avec au moins 80 % de réussite sur les 16 dernières (les 2 dernières séances), dont au moins 8 justes sans aide.
-- Affichage : une barre en 3 segments pour les exercices faits (jusqu'à 24), puis une barre de réussite sur les 16 dernières réponses avec un trait à 80 %.
+- Affichage : 3 barres, une par séance (les réponses de la règle sont découpées depuis le début en blocs fixes de 8 ; on montre les 3 derniers, le dernier peut être en cours). Chaque barre se remplit avec les réponses et prend la couleur de sa réussite : vert à partir de 80 %, du rouge (40 % ou moins) au jaune en dessous. Le pourcentage est écrit sous la barre.
 - **Fraîcheur** : la mémoire FSRS des exercices de la règle sert d'indicateur. Quand la probabilité moyenne de rappel d'une règle acquise passe sous 85 %, l'accueil la marque « À rafraîchir ». Ses exercices dus reviennent dans les révisions du jour.
 - **Niveau d'une règle** : `level` (A1, A2…). Si les prérequis ne sont pas acquis, l'appli l'indique sans bloquer.
 - **Progression globale** : pour chaque niveau, le nombre de règles acquises sur le nombre de règles de ce niveau dans le programme. C'est une mesure de la grammaire couverte, pas un niveau officiel, et l'écran le dit.

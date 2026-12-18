@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ruleMastery } from '../src/lib/progress';
+import { recentSessions, ruleMastery, sessionHue } from '../src/lib/progress';
 import type { AnswerRecord } from '../src/lib/storage/types';
 
 function answers(n: number, correctEvery: (i: number) => boolean, hint = false): AnswerRecord[] {
@@ -39,5 +39,30 @@ describe('maîtrise d’une règle', () => {
 
   it('ignore les autres règles', () => {
     expect(ruleMastery('R03', answers(24, () => true)).total).toBe(0);
+  });
+});
+
+describe('3 dernières séances', () => {
+  it('remplit les blocs dans l’ordre tant qu’il y a moins de 24 réponses', () => {
+    expect(recentSessions('R02', answers(10, (i) => i % 2 === 0))).toEqual([
+      { count: 8, correct: 4 },
+      { count: 2, correct: 1 },
+      { count: 0, correct: 0 },
+    ]);
+  });
+  it('découpe en séances fixes de 8 et montre les 3 dernières, la dernière pouvant être en cours', () => {
+    const full = recentSessions('R02', answers(32, (i) => i >= 20));
+    expect(full.map((b) => b.count)).toEqual([8, 8, 8]);
+    expect(full.map((b) => b.correct)).toEqual([0, 4, 8]);
+    const started = recentSessions('R02', answers(26, (i) => i >= 20));
+    expect(started.map((b) => b.count)).toEqual([8, 8, 2]);
+    expect(started.map((b) => b.correct)).toEqual([0, 4, 2]);
+  });
+  it('couleur : rouge à 40 % ou moins, jaune juste sous 80 %, vert à 80 % ou plus', () => {
+    expect(sessionHue(0.2)).toBe(0);
+    expect(sessionHue(0.6)).toBe(25);
+    expect(sessionHue(0.79)).toBeLessThanOrEqual(50);
+    expect(sessionHue(0.8)).toBe(120);
+    expect(sessionHue(1)).toBe(120);
   });
 });

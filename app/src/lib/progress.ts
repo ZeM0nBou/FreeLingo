@@ -25,6 +25,8 @@ export interface RuleMastery {
   /** Taux de réussite sur la fenêtre, entre 0 et 1 (0 si aucune réponse). */
   rate: number;
   acquired: boolean;
+  /** Les 3 dernières séances (blocs de 8 réponses), de la plus ancienne à la plus récente. */
+  sessions: SessionBlock[];
 }
 
 export function ruleMastery(ruleId: RuleId, answers: readonly AnswerRecord[]): RuleMastery {
@@ -40,5 +42,37 @@ export function ruleMastery(ruleId: RuleId, answers: readonly AnswerRecord[]): R
     correct,
     rate,
     acquired: own.length >= MASTERY_MIN_ANSWERS && rate >= MASTERY_THRESHOLD && unaided >= MIN_UNAIDED,
+    sessions: recentSessions(ruleId, answers),
   };
+}
+
+export interface SessionBlock {
+  /** Réponses dans ce bloc (0 à 8). */
+  count: number;
+  correct: number;
+}
+
+/**
+ * Les 3 dernières « séances » d'une règle. Les réponses sont découpées depuis le début en blocs fixes de 8
+ * (une séance) ; on montre les 3 derniers blocs, le dernier pouvant être en cours. Au début, les blocs se
+ * remplissent dans l'ordre et les suivants restent vides.
+ */
+export function recentSessions(ruleId: RuleId, answers: readonly AnswerRecord[]): SessionBlock[] {
+  const own = answers.filter((a) => a.rule_id === ruleId).sort((a, b) => a.date.localeCompare(b.date));
+  const started = Math.ceil(own.length / SESSION);
+  const first = Math.max(0, started - MASTERY_SESSIONS);
+  return Array.from({ length: MASTERY_SESSIONS }, (_, i) => {
+    const block = own.slice((first + i) * SESSION, (first + i + 1) * SESSION);
+    return { count: block.length, correct: block.filter((a) => a.correct).length };
+  });
+}
+
+/**
+ * Couleur d'une séance selon sa réussite : vert dès 80 % (le seuil pour acquérir la règle) ;
+ * en dessous, du rouge (40 % ou moins) au jaune, pour que le vert veuille toujours dire « objectif atteint ».
+ */
+export function sessionHue(rate: number): number {
+  if (rate >= MASTERY_THRESHOLD) return 120;
+  const t = (rate - 0.4) / (MASTERY_THRESHOLD - 0.4);
+  return Math.round(50 * Math.min(Math.max(t, 0), 1));
 }
