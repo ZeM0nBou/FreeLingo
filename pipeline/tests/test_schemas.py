@@ -202,6 +202,11 @@ def test_progress_rejects_unknown_error_type(progress):
     assert errors("progress-export", progress)
 
 
+def test_progress_review_of_must_be_an_exercise_id(progress):
+    progress["answers"][-1]["review_of"] = "R02"
+    assert errors("progress-export", progress)
+
+
 def test_progress_rejects_bad_date(progress):
     progress["answers"][0]["date"] = "hier"
     assert errors("progress-export", progress)

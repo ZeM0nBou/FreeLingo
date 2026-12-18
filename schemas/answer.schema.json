@@ -65,6 +65,10 @@
       "type": "boolean",
       "description": "L'élève a cliqué « Ma réponse était correcte »."
     },
+    "review_of": {
+      "$ref": "common.schema.json#/$defs/exercise_id",
+      "description": "Révision : exercice dû dont la carte FSRS avance (on a servi un autre exercice de la même règle)."
+    },
     "duration_ms": {
       "type": "integer",
       "minimum": 0

@@ -1,45 +1,81 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import Backup from './components/Backup.svelte';
   import Home from './components/Home.svelte';
+  import Profiles from './components/Profiles.svelte';
   import RuleSheet from './components/RuleSheet.svelte';
   import Session from './components/Session.svelte';
-  import type { ContentBundle } from './lib/content/types';
+  import Stats from './components/Stats.svelte';
+  import type { ContentBundle, Rule } from './lib/content/types';
   import { loadContent } from './lib/content/load';
+  import { downloadExport, needsExportReminder } from './lib/backup';
+  import { buildReviewSession, buildRuleSession } from './lib/session';
   import { speechNotice } from './lib/speech.svelte';
   import { ruleMastery, type RuleMastery } from './lib/progress';
+  import { dueCards } from './lib/srs/srs';
+  import { lastSeenMap, levelStats, ruleStats, type RuleStats } from './lib/stats';
   import { DexieProgressStore, requestPersistentStorage } from './lib/storage/dexieStore';
-  import type { AnswerRecord, Profile } from './lib/storage/types';
+  import type { AnswerRecord, Profile, ProgressExport, StoredCard } from './lib/storage/types';
 
-  type View = { name: 'accueil' } | { name: 'fiche'; ruleId: string } | { name: 'seance'; ruleId: string };
+  type View =
+    | { name: 'accueil' }
+    | { name: 'fiche'; ruleId: string }
+    | { name: 'seance'; ruleId: string }
+    | { name: 'revisions' }
+    | { name: 'stats' }
+    | { name: 'profils' }
+    | { name: 'sauvegarde' };
+
+  /** Profil choisi sur cet appareil (simple préférence d'affichage, pas une donnée de progression). */
+  const CURRENT_PROFILE_KEY = 'freelingo-profil';
 
   const store = new DexieProgressStore();
   let content = $state<ContentBundle | null>(null);
+  let profiles = $state<Profile[]>([]);
   let profile = $state<Profile | null>(null);
   let answers = $state<AnswerRecord[]>([]);
+  let cards = $state<StoredCard[]>([]);
   let error = $state<string | null>(null);
   let view = $state<View>({ name: 'accueil' });
   /** Fiche ouverte par-dessus une séance en cours. */
-  let sheetOverlay = $state(false);
+  let sheetOverlay = $state<string | null>(null);
+  /** Heure de référence pour les révisions, rafraîchie à chaque changement d'écran. */
+  let now = $state(new Date());
 
   const rules = $derived(content ? [...content.rules].sort((a, b) => a.order - b.order) : []);
+  const rulesById = $derived(new Map<string, Rule>(rules.map((r) => [r.id, r])));
   const mastery = $derived(new Map<string, RuleMastery>(rules.map((r) => [r.id, ruleMastery(r.id, answers)])));
+  const stats = $derived(new Map<string, RuleStats>(rules.map((r) => [r.id, ruleStats(r, answers, cards, now)])));
   const exerciseCounts = $derived(
     new Map(rules.map((r) => [r.id, content!.exercises.filter((e) => e.rule_id === r.id).length])),
   );
+  /** Révisions servables : cartes dues d'une règle encore au programme. */
+  const due = $derived(dueCards(cards, now).filter((c) => (exerciseCounts.get(c.rule_id) ?? 0) > 0));
   const currentRule = $derived.by(() => {
     const v = view;
-    return v.name === 'accueil' ? null : (rules.find((r) => r.id === v.ruleId) ?? null);
+    return v.name === 'fiche' || v.name === 'seance' ? (rulesById.get(v.ruleId) ?? null) : null;
   });
 
-  async function refreshAnswers() {
-    if (profile && content) answers = await store.listAnswers(profile.id, content.language);
+  async function refreshProgress() {
+    if (!profile || !content) return;
+    [answers, cards] = await Promise.all([
+      store.listAnswers(profile.id, content.language),
+      store.listCards(profile.id, content.language),
+    ]);
+  }
+
+  async function loadProfiles(preferredId?: string | null) {
+    profiles = await store.listProfiles();
+    if (!profiles.length) profiles = [await store.ensureProfile('Moi')];
+    profile = profiles.find((p) => p.id === preferredId) ?? profiles[0];
+    localStorage.setItem(CURRENT_PROFILE_KEY, profile.id);
+    await refreshProgress();
   }
 
   onMount(async () => {
     try {
       content = await loadContent();
-      profile = await store.ensureProfile('Moi');
-      await refreshAnswers();
+      await loadProfiles(localStorage.getItem(CURRENT_PROFILE_KEY));
       void requestPersistentStorage();
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
@@ -55,7 +91,55 @@
 
   function go(v: View) {
     view = v;
-    sheetOverlay = false;
+    now = new Date();
+    sheetOverlay = null;
+    window.scrollTo({ top: 0 });
+  }
+
+  function buildFor(ruleId: string) {
+    return () => {
+      const t = new Date();
+      const own = content!.exercises.filter((e) => e.rule_id === ruleId);
+      const seen = new Set(answers.map((a) => a.exercise_id));
+      return buildRuleSession(
+        own,
+        dueCards(cards, t).filter((c) => c.rule_id === ruleId),
+        seen,
+        lastSeenMap(answers),
+      );
+    };
+  }
+
+  function buildReviews() {
+    const t = new Date();
+    const live = new Set(rules.filter((r) => (exerciseCounts.get(r.id) ?? 0) > 0).map((r) => r.id));
+    return buildReviewSession(
+      content!.exercises,
+      dueCards(cards, t).filter((c) => live.has(c.rule_id)),
+      lastSeenMap(answers),
+    );
+  }
+
+  async function exportProgress() {
+    const data = await store.exportAll({ content_version: content?.content_version });
+    // le fichier porte lui-même la date de cette sauvegarde
+    data.profiles = data.profiles.map((p) => ({ ...p, last_export_at: data.exported_at }));
+    downloadExport(data);
+    await store.markExported(
+      data.profiles.map((p) => p.id),
+      data.exported_at,
+    );
+    await loadProfiles(profile?.id);
+  }
+
+  async function importProgress(data: ProgressExport) {
+    const summary = await store.importAll(data);
+    await loadProfiles(profile?.id);
+    return summary;
+  }
+
+  function showSheet(ruleId: string) {
+    sheetOverlay = ruleId;
     window.scrollTo({ top: 0 });
   }
 </script>
@@ -76,8 +160,16 @@
     {rules}
     {mastery}
     {exerciseCounts}
+    {stats}
+    profileName={profile.name}
+    dueTotal={due.length}
+    showReminder={needsExportReminder(profile, answers, now)}
     onOpen={(id) => go({ name: 'fiche', ruleId: id })}
     onPractice={(id) => go({ name: 'seance', ruleId: id })}
+    onReview={() => go({ name: 'revisions' })}
+    onStats={() => go({ name: 'stats' })}
+    onProfiles={() => go({ name: 'profils' })}
+    onBackup={() => go({ name: 'sauvegarde' })}
   />
   <footer class="muted pied">FreeLingo · contenu {content.content_version}</footer>
 {:else if view.name === 'fiche' && currentRule}
@@ -91,30 +183,63 @@
     {/if}
   </div>
   <button type="button" class="secondaire accueil" onclick={() => go({ name: 'accueil' })}>Retour à l'accueil</button>
-{:else if view.name === 'seance' && currentRule}
-  <div hidden={sheetOverlay}>
-    <Session
-      rule={currentRule}
-      exercises={content.exercises.filter((e) => e.rule_id === currentRule.id)}
-      words={content.words}
-      language={content.language}
-      {store}
-      profileId={profile.id}
-      onShowRule={() => {
-        sheetOverlay = true;
-        window.scrollTo({ top: 0 });
-      }}
-      onExit={() => go({ name: 'accueil' })}
-      onAnswered={refreshAnswers}
-    />
-  </div>
+{:else if (view.name === 'seance' && currentRule) || view.name === 'revisions'}
+  {#key `${view.name}:${currentRule?.id ?? ''}:${profile.id}`}
+    <div hidden={sheetOverlay !== null}>
+      <Session
+        build={currentRule ? buildFor(currentRule.id) : buildReviews}
+        rules={rulesById}
+        singleRule={currentRule ?? undefined}
+        emptyMessage={currentRule ? "Pas encore d'exercice validé pour cette règle." : "Rien à réviser pour l'instant : reviens plus tard !"}
+        words={content.words}
+        language={content.language}
+        {store}
+        profileId={profile.id}
+        onShowRule={showSheet}
+        onExit={() => go({ name: 'accueil' })}
+        onAnswered={refreshProgress}
+      />
+    </div>
+  {/key}
   {#if sheetOverlay}
-    <button type="button" class="discret" onclick={() => (sheetOverlay = false)}>← Retour à l'exercice</button>
-    <RuleSheet rule={currentRule} glossary={content.glossary} />
+    {@const overlayRule = rulesById.get(sheetOverlay)}
+    <button type="button" class="discret" onclick={() => (sheetOverlay = null)}>← Retour à l'exercice</button>
+    {#if overlayRule}<RuleSheet rule={overlayRule} glossary={content.glossary} />{/if}
     <div class="bas">
-      <button type="button" class="principal" onclick={() => (sheetOverlay = false)}>Retour à l'exercice</button>
+      <button type="button" class="principal" onclick={() => (sheetOverlay = null)}>Retour à l'exercice</button>
     </div>
   {/if}
+{:else if view.name === 'stats'}
+  <Stats
+    levels={levelStats(rules, mastery)}
+    rules={rules.map((r) => stats.get(r.id)!)}
+    dueTotal={due.length}
+    onBack={() => go({ name: 'accueil' })}
+  />
+{:else if view.name === 'profils'}
+  <Profiles
+    {profiles}
+    currentId={profile.id}
+    onSelect={async (id) => {
+      await loadProfiles(id);
+      go({ name: 'accueil' });
+    }}
+    onCreate={async (name) => {
+      const p = await store.createProfile(name);
+      await loadProfiles(p.id);
+    }}
+    onRename={async (id, name) => {
+      await store.renameProfile(id, name);
+      await loadProfiles(profile?.id);
+    }}
+    onDelete={async (id) => {
+      await store.deleteProfile(id);
+      await loadProfiles(profile?.id === id ? null : profile?.id);
+    }}
+    onBack={() => go({ name: 'accueil' })}
+  />
+{:else if view.name === 'sauvegarde'}
+  <Backup {profiles} onExport={exportProgress} onImport={importProgress} onBack={() => go({ name: 'accueil' })} />
 {/if}
 
 {#if speechNotice.text}

@@ -1,8 +1,8 @@
 <script lang="ts">
-  /** Une séance courte : quelques exercices d'une règle, puis un bilan. */
-  import type { Exercise, Rule, Word } from '../lib/content/types';
+  /** Une séance courte : quelques exercices (nouveautés et révisions), puis un bilan. */
+  import type { Rule, Word } from '../lib/content/types';
   import { grade, type GradeResult } from '../lib/grading/grade';
-  import { pickSession } from '../lib/session';
+  import type { SessionItem } from '../lib/session';
   import { newId } from '../lib/storage/dexieStore';
   import type { ProgressStore } from '../lib/storage/types';
   import ExerciseView from './ExerciseView.svelte';
@@ -13,8 +13,10 @@
   const canSpeak = speechSupported();
 
   let {
-    rule,
-    exercises,
+    build,
+    rules,
+    singleRule,
+    emptyMessage = "Pas encore d'exercice validé pour cette règle.",
     words,
     language,
     store,
@@ -23,18 +25,22 @@
     onExit,
     onAnswered,
   }: {
-    rule: Rule;
-    exercises: Exercise[];
+    /** Compose la séance (appelé au début et à chaque « Encore une »). */
+    build: () => SessionItem[];
+    rules: ReadonlyMap<string, Rule>;
+    /** Séance consacrée à une seule règle (sinon : révisions mêlant plusieurs règles). */
+    singleRule?: Rule;
+    emptyMessage?: string;
     words: Word[];
     language: string;
     store: ProgressStore;
     profileId: string;
-    onShowRule: () => void;
+    onShowRule: (ruleId: string) => void;
     onExit: () => void;
     onAnswered: () => void;
   } = $props();
 
-  let queue = $state<Exercise[]>([]);
+  let queue = $state<SessionItem[]>([]);
   let index = $state(0);
   let result = $state<GradeResult | null>(null);
   let answerId = $state<string | null>(null);
@@ -50,7 +56,7 @@
 
   function start() {
     round += 1;
-    queue = pickSession(exercises);
+    queue = build();
     index = 0;
     score = { correct: 0, total: 0 };
     done = false;
@@ -67,7 +73,9 @@
 
   start();
 
-  const current = $derived(queue[index]);
+  const item = $derived(queue[index]);
+  const current = $derived(item?.exercise);
+  const currentRule = $derived(current ? rules.get(current.rule_id) : undefined);
 
   async function submit(answer: string, hintUsed: boolean) {
     const ex = current;
@@ -90,6 +98,7 @@
         error_type: r.errorType,
         diacritics_warning: r.diacriticsWarning,
         hint_used: hintUsed,
+        ...(item.reviewOf ? { review_of: item.reviewOf } : {}),
         duration_ms: Date.now() - startedAt,
       });
       onAnswered();
@@ -149,7 +158,9 @@
       }}>{settings.autoSpeak ? '🔊' : '🔇'}</button
     >
   {/if}
-  <button type="button" class="discret" onclick={onShowRule}>Fiche</button>
+  {#if current}
+    <button type="button" class="discret" onclick={() => onShowRule(current.rule_id)}>Fiche</button>
+  {/if}
 </header>
 
 {#if saveError}
@@ -158,7 +169,7 @@
 
 {#if queue.length === 0}
   <div class="carte">
-    <p>Pas encore d'exercice validé pour cette règle.</p>
+    <p>{emptyMessage}</p>
     <button type="button" class="principal" onclick={onExit}>Retour</button>
   </div>
 {:else if done}
@@ -173,12 +184,18 @@
     </p>
     <div class="pile">
       <button type="button" class="principal" onclick={start}>Encore une</button>
-      <button type="button" class="secondaire" onclick={onShowRule}>Revoir la fiche « {rule.title} »</button>
+      {#if singleRule}
+        <button type="button" class="secondaire" onclick={() => onShowRule(singleRule.id)}>Revoir la fiche « {singleRule.title} »</button>
+      {/if}
       <button type="button" class="secondaire" onclick={onExit}>Retour à l'accueil</button>
     </div>
   </div>
 {:else if current}
-  <p class="muted compteur">Exercice {index + 1} sur {queue.length}</p>
+  <p class="muted compteur">
+    {[`Exercice ${index + 1} sur ${queue.length}`, item.reviewOf ? 'révision' : '', !singleRule ? (currentRule?.title ?? '') : '']
+      .filter(Boolean)
+      .join(' · ')}
+  </p>
   {#key `${round}:${index}`}
     <ExerciseView exercise={current} {words} locked={result !== null} onSubmit={submit} />
   {/key}
@@ -192,7 +209,7 @@
       onNext={next}
       onOverride={override}
       onFlag={flag}
-      {onShowRule}
+      onShowRule={() => onShowRule(current.rule_id)}
     />
   {/if}
 {/if}

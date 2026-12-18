@@ -20,7 +20,7 @@
     "schema_version": {
       "type": "integer",
       "minimum": 1,
-      "description": "Version du schéma de progression ; l'import migre les versions plus anciennes."
+      "description": "Version du schéma de progression (2 depuis l'étape 6) ; l'import migre les versions plus anciennes."
     },
     "exported_at": {
       "$ref": "common.schema.json#/$defs/iso_datetime"
@@ -87,6 +87,9 @@
           "exercise_id": {
             "$ref": "common.schema.json#/$defs/exercise_id"
           },
+          "rule_id": {
+            "$ref": "common.schema.json#/$defs/rule_id"
+          },
           "fsrs": {
             "type": "object",
             "description": "Carte ts-fsrs sérialisée (dates en ISO). Champs supplémentaires tolérés pour suivre les versions de la bibliothèque.",
@@ -119,6 +122,14 @@
               },
               "last_review": {
                 "$ref": "common.schema.json#/$defs/iso_datetime"
+              },
+              "scheduled_days": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "learning_steps": {
+                "type": "integer",
+                "minimum": 0
               }
             }
           }

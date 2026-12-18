@@ -116,13 +116,27 @@ Les clés sont en minuscules et séparées par des points :
 
 ### Maîtrise d'une règle et niveaux européens
 - Une règle est **acquise** à au moins 80 % de réussite sur ses 20 dernières réponses, dont au moins 10 sans aide.
-- **Fraîcheur** : la mémoire FSRS des exercices de la règle sert d'indicateur. Quand la probabilité moyenne de rappel passe sous 85 %, la règle est marquée « à rafraîchir » et 2 ou 3 exercices rapides sont glissés dans la séance suivante.
+- **Fraîcheur** : la mémoire FSRS des exercices de la règle sert d'indicateur. Quand la probabilité moyenne de rappel d'une règle acquise passe sous 85 %, l'accueil la marque « À rafraîchir ». Ses exercices dus reviennent dans les révisions du jour.
 - **Niveau d'une règle** : `level` (A1, A2…). Si les prérequis ne sont pas acquis, l'appli l'indique sans bloquer.
 - **Progression globale** : pour chaque niveau, le nombre de règles acquises sur le nombre de règles de ce niveau dans le programme. C'est une mesure de la grammaire couverte, pas un niveau officiel, et l'écran le dit.
 
 ### Séances
 - Une séance dure environ 5 minutes, soit 8 exercices, mélange de nouveautés et de révisions. À la fin, l'appli propose « Encore une ».
 - Une révision sert un autre exercice de la même règle que celui qui est dû, de préférence d'un autre type.
+
+### Révisions FSRS (étape 6)
+- `ts-fsrs`, sans étapes courtes (`enable_short_term: false`) ni aléa : une erreur revient le lendemain, une bonne réponse dans 3 jours, puis de plus en plus loin. Notes : erreur → *Again* ; aide ou diacritiques oubliés → *Hard* ; sinon *Good*.
+- Une carte par exercice. Quand une révision sert un exercice de remplacement, la réponse porte `review_of` (l'exercice dû), et c'est la carte de cet exercice-là qui avance.
+- Règles difficiles : si plus de 20 % des 20 dernières réponses de la règle sont fausses, l'intervalle des cartes en révision est raccourci (facteur `1 − taux`, au moins 0,4).
+- Les cartes sont recalculées à partir des réponses (rejeu), dans la même transaction que l'enregistrement. Elles sont donc toujours cohérentes avec l'historique, y compris après « Ma réponse était correcte » ou un import.
+- Séance d'une règle : jusqu'à 4 révisions dues, puis des exercices jamais vus, puis les moins récents. Séance « Révisions du jour » : tous les exercices dus jusqu'à la fin de la journée, sans plafond.
+- Base Dexie version 2 : table `cards` ; la migration construit les cartes à partir des réponses existantes.
+
+### Profils, statistiques et sauvegarde (étape 6)
+- Le profil courant est mémorisé dans `localStorage` (`freelingo-profil`). Supprimer un profil efface ses réponses, cartes et signalements, après confirmation ; le dernier profil ne peut pas être supprimé.
+- Export : format `schema_version: 2` (`schemas/progress-export.schema.json`), fichier `freelingo-sauvegarde-AAAA-MM-JJ.json`. Les fichiers en version 1 sont migrés à l'import ; une version plus récente est refusée.
+- Import : fusion par id (rien n'est perdu, réimporter le même fichier ne change rien), puis recalcul des cartes. La date de dernière sauvegarde la plus récente l'emporte.
+- Rappel discret sur l'accueil si le dernier export date de plus de 30 jours (ou, sans export, si la première réponse date de plus de 30 jours).
 
 ### Aide et glossaire
 - Bouton « Aide » sur un exercice : il affiche la traduction des mots déjà introduits. La réponse est enregistrée avec `hint_used` ; FSRS la note au plus « difficile ».
