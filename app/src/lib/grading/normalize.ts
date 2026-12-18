@@ -20,6 +20,8 @@ export function fixRomanianLetters(s: string): string {
 export function canonical(s: string): string {
   return fixRomanianLetters(s)
     .toLowerCase()
+    .replace(/œ/g, 'oe') // « soeur » tapé sans ligature = « sœur »
+    .replace(/æ/g, 'ae')
     .replace(PUNCTUATION, ' ')
     .replace(/\s+/g, ' ')
     .trim();

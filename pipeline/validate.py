@@ -331,15 +331,20 @@ def check_agreement(sentence: str, vocab: Vocabulary, rep: ExerciseReport):
 
 
 def needs_strict(ex: dict, vocab: Vocabulary) -> bool:
-    """Vrai si une réponse sans diacritiques se confond avec une autre forme des mots de l'exercice."""
+    """Vrai si une réponse sans diacritiques se confond avec une autre forme des mots de l'exercice.
+
+    Seules comptent les formes déjà enseignées à cette règle : en R01, mașina (article défini, R02)
+    n'est pas une forme visée, donc « masina » pour mașină reste accepté avec un avertissement."""
     if ex["type"] not in RO_ANSWER_TYPES:
         return False
+    order = vocab.order_of(ex["rule_id"])
     forms = set()
     for wid in ex["word_ids"]:
         w = vocab.words.get(wid)
         if w:
-            for f in (w.get("forms") or {}).values():
-                forms.update(form_tokens(f, w["category"]))
+            for key, f in (w.get("forms") or {}).items():
+                if vocab.form_order(key) <= order:
+                    forms.update(form_tokens(f, w["category"]))
     for ans in ex["accepted_answers"]:
         for t in tokens(ans):
             # seul l'oubli d'un signe pose problème (casă tapé « casa ») : un signe en trop est déjà refusé

@@ -4,7 +4,7 @@
 - {forme: bunici, mot: bunic, table: bunică, raison: "pluriel de bunic (grands-pères) et de bunică (grands-mères)"}
 - {forme: bunicii, mot: bunic, table: bunică, raison: "les grands-pères (bunic + -i) ; aussi génitif de bunica"}
 - {forme: prietenii, mot: prieten, table: prietenie, raison: "les amis (prieteni + -i) ; aussi pluriel de prietenie (amitié)"}
-- {forme: studenții, mot: student, table: studenție, raison: "les étudiants ; aussi pluriel de studenție"}
+- {forme: studenții, mot: student, table: studenție, raison: "les étudiants ; la table le rattache à studenție, mot sans pluriel usuel"}
 - {forme: ziua, mot: zi, table: ziuă, raison: "le jour : forme définie de zi (la table donne la variante ziuă)"}
 - {forme: ouă, mot: ou, table: oua, raison: "les œufs, pluriel de ou ; aussi 3e personne de a oua (pondre)"}
 - {forme: mâncați, mot: mânca, table: mâncat, raison: "vous mangez ; aussi pluriel du participe mâncat"}
@@ -28,3 +28,8 @@
 - {forme: mamele, mot: mamă, table: mamelă, raison: "les mères ; aussi pluriel de mamelă (mamelle)"}
 - {forme: fii, mot: fi, table: fiu, raison: "(să) fii, subjonctif de a fi ; aussi pluriel de fiu (fils)"}
 - {forme: fete, mot: fată, table: făta, raison: "pluriel de fată (filles) ; aussi forme de a făta (mettre bas)"}
+- {forme: au, mot: avea, table: sau, raison: "ils ont (a avea) ; la table le rattache par erreur à sau (ou)"}
+- {forme: citiți, mot: citi, table: citit, raison: "vous lisez ; aussi pluriel du participe citit"}
+- {forme: dormiți, mot: dormi, table: dormit, raison: "vous dormez ; aussi pluriel du participe dormit"}
+- {forme: lucrați, mot: lucra, table: lucrat, raison: "vous travaillez ; aussi pluriel du participe lucrat"}
+- {forme: munciți, mot: munci, table: muncit, raison: "vous travaillez ; aussi pluriel du participe muncit"}

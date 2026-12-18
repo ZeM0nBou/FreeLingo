@@ -161,3 +161,543 @@
     back_translation: non_fait
     reviewer: ok
     human: non_fait
+- id: E00054
+  rule_id: R02
+  word_ids: [W0027, W0006, W0117]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Bunicul doarme acum.
+  fr: Grand-père dort maintenant.
+  accepted_answers: [Bunicul doarme acum., Acum bunicul doarme., Acum doarme bunicul.]
+  explanation: 'Bunic est masculin et finit par une consonne : on ajoute -ul, donc bunicul (le grand-père).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00055
+  rule_id: R02
+  word_ids: [W0009, W0080, W0022, W0045]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Mama gătește o supă.
+  fr: Maman prépare une soupe.
+  accepted_answers: [Mama gătește o supă., Mama face o supă.]
+  explanation: 'Mamă est féminin en -ă : le -ă devient -a, donc mama (maman, la mère).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+  diacritics_strict: true
+- id: E00056
+  rule_id: R02
+  word_ids: [W0040, W0006, W0021, W0020]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Pisica doarme pe masă.
+  fr: Le chat dort sur la table.
+  accepted_answers: [Pisica doarme pe masă., Pe masă doarme pisica.]
+  explanation: 'Pisică est féminin en -ă : pisica (le chat). Après pe (sur), le nom seul reste sans article : pe masă.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+  diacritics_strict: true
+- id: E00057
+  rule_id: R02
+  word_ids: [W0056, W0011, W0018]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Telefonul este nou.
+  fr: Le téléphone est neuf.
+  accepted_answers: [Telefonul este nou., Telefonul e nou.]
+  explanation: 'Telefon finit par une consonne : on ajoute -ul, donc telefonul.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00058
+  rule_id: R02
+  word_ids: [W0046, W0011, W0092]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Apa este rece.
+  fr: L'eau est froide.
+  accepted_answers: [Apa este rece., Apa e rece.]
+  explanation: 'Apă est féminin en -ă : apa (l''eau).'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00059
+  rule_id: R02
+  word_ids: [W0067, W0011, W0019]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Ceaiul este cald.
+  fr: Le thé est chaud.
+  accepted_answers: [Ceaiul este cald., Ceaiul e cald.]
+  explanation: 'Ceai finit par -i : on ajoute -ul, comme unchi → unchiul. Donc ceaiul.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00060
+  rule_id: R02
+  word_ids: [W0029, W0076, W0116]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Unchiul vine mâine.
+  fr: L'oncle vient demain.
+  accepted_answers: [Unchiul vine mâine., Mâine vine unchiul.]
+  explanation: 'Unchi finit par -i : on ajoute -ul, donc unchiul (l''oncle).'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00061
+  rule_id: R02
+  word_ids: [W0028, W0075, W0022, W0045]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Bunica face o supă.
+  fr: Grand-mère fait une soupe.
+  accepted_answers: [Grand-mère fait une soupe., La grand-mère fait une soupe., Mamie fait une soupe., Grand-mère fait de la soupe., La grand-mère fait de la soupe., Mamie fait de la soupe., Grand-mère
+      prépare une soupe., La grand-mère prépare une soupe., Mamie prépare une soupe., Grand-mère prépare de la soupe., La grand-mère prépare de la soupe., Mamie prépare de la soupe.]
+  explanation: 'Bunica : bunică (grand-mère) avec l''article, le -ă devient -a.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00062
+  rule_id: R02
+  word_ids: [W0032, W0006]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Copilul doarme.
+  fr: L'enfant dort.
+  accepted_answers: [L'enfant dort.]
+  explanation: 'Copilul : copil (enfant) + -ul.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00063
+  rule_id: R02
+  word_ids: [W0049, W0011, W0018]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Mașina este nouă.
+  fr: La voiture est neuve.
+  accepted_answers: [La voiture est neuve., La voiture est nouvelle.]
+  explanation: 'Mașina : mașină avec l''article, le -ă devient -a.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00064
+  rule_id: R02
+  word_ids: [W0050, W0011, W0089]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Grădina este frumoasă.
+  fr: Le jardin est beau.
+  accepted_answers: [Le jardin est beau., Le jardin est joli.]
+  explanation: 'Grădina : grădină (jardin) avec l''article. Grădină est féminin en roumain.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00065
+  rule_id: R02
+  word_ids: [W0044, W0011, W0017]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Fereastra este mare.
+  fr: La fenêtre est grande.
+  accepted_answers: [La fenêtre est grande.]
+  explanation: 'Fereastra : fereastră avec l''article, le -ă devient -a.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00066
+  rule_id: R02
+  word_ids: [W0037, W0010, W0022, W0005]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Vecinul are un câine.
+  fr: Le voisin a un chien.
+  accepted_answers: [Le voisin a un chien.]
+  explanation: 'Vecinul : vecin (voisin) + -ul. Un câine reste sans article défini : « un chien ».'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00067
+  rule_id: R02
+  word_ids: [W0051, W0011, W0096]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Floarea este roșie.
+  fr: La fleur est rouge.
+  accepted_answers: [La fleur est rouge.]
+  explanation: 'Floarea : floare est féminin en -e, on ajoute -a, donc floarea.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00068
+  rule_id: R02
+  word_ids: [W0009, W0011, W0113, W0041]
+  type: phrase_a_trou
+  instruction: Complète avec « maman » (mamă).
+  ro: Mama este în bucătărie.
+  fr: Maman est dans la cuisine.
+  prompt: ___ este în bucătărie.
+  accepted_answers: [Mama]
+  explanation: 'Mamă est féminin en -ă : mama. Après în, bucătărie reste sans article.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00069
+  rule_id: R02
+  word_ids: [W0039, W0003, W0022, W0004]
+  type: phrase_a_trou
+  instruction: Complète avec « l'étudiant » (student).
+  ro: Studentul citește o carte.
+  fr: L'étudiant lit un livre.
+  prompt: ___ citește o carte.
+  accepted_answers: [Studentul]
+  explanation: 'Student finit par une consonne : studentul.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00070
+  rule_id: R02
+  word_ids: [W0052, W0011, W0095]
+  type: phrase_a_trou
+  instruction: Complète avec « la chambre » (cameră).
+  ro: Camera este curată.
+  fr: La chambre est propre.
+  prompt: ___ este curată.
+  accepted_answers: [Camera]
+  explanation: 'Cameră est féminin en -ă : camera.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00071
+  rule_id: R02
+  word_ids: [W0045, W0011, W0092]
+  type: phrase_a_trou
+  instruction: Complète avec « la soupe » (supă).
+  ro: Supa este rece.
+  fr: La soupe est froide.
+  prompt: ___ este rece.
+  accepted_answers: [Supa]
+  explanation: 'Supă est féminin en -ă : supa. Ici, le signe sur le ă compte : supă veut dire « soupe », supa « la soupe ».'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00072
+  rule_id: R02
+  word_ids: [W0123, W0011, W0024]
+  type: phrase_a_trou
+  instruction: Complète avec « le pain » (pâine).
+  ro: Unde este pâinea?
+  fr: Où est le pain ?
+  prompt: Unde este ___?
+  accepted_answers: [pâinea]
+  explanation: 'Pâine est féminin en -e : on ajoute -a, donc pâinea.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00073
+  rule_id: R02
+  word_ids: [W0023, W0015, W0115]
+  type: phrase_a_trou
+  instruction: Complète avec « le frère » (frate).
+  ro: Fratele lucrează azi.
+  fr: Le frère travaille aujourd'hui.
+  prompt: ___ lucrează azi.
+  accepted_answers: [Fratele]
+  explanation: 'Frate est masculin en -e : on ajoute -le, donc fratele.'
+  status: rejete
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00074
+  rule_id: R02
+  word_ids: [W0038, W0011, W0088]
+  type: choix_multiple
+  instruction: Choisis la forme qui veut dire « le poisson ».
+  ro: Peștele este mic.
+  fr: Le poisson est petit.
+  prompt: ___ este mic.
+  choices: [Peștul, Peștele, Pește]
+  accepted_answers: [Peștele]
+  explanation: 'Pește est masculin en -e : on ajoute -le, donc peștele.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00075
+  rule_id: R02
+  word_ids: [W0036, W0010, W0022, W0049]
+  type: choix_multiple
+  instruction: Choisis la forme qui veut dire « la femme ».
+  ro: Femeia are o mașină.
+  fr: La femme a une voiture.
+  prompt: ___ are o mașină.
+  choices: [Femeie, Femeia, Femeiea]
+  accepted_answers: [Femeia]
+  explanation: 'Femeie finit par -ie : le -e devient -a, donc femeia.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00076
+  rule_id: R02
+  word_ids: [W0027, W0011, W0013]
+  type: choix_multiple
+  instruction: Choisis la forme qui veut dire « le grand-père ».
+  ro: Bunicul este acasă.
+  fr: Grand-père est à la maison.
+  prompt: ___ este acasă.
+  choices: [Bunicle, Bunic, Bunicul]
+  accepted_answers: [Bunicul]
+  explanation: 'Bunic finit par une consonne : on ajoute -ul.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00077
+  rule_id: R02
+  word_ids: [W0056, W0011, W0021, W0020]
+  type: choix_multiple
+  instruction: Choisis la forme qui veut dire « le téléphone ».
+  ro: Telefonul este pe masă.
+  fr: Le téléphone est sur la table.
+  prompt: ___ este pe masă.
+  choices: [Telefona, Telefonul, Telefon]
+  accepted_answers: [Telefonul]
+  explanation: 'Telefon finit par une consonne : on ajoute -ul.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00078
+  rule_id: R02
+  word_ids: [W0040, W0006]
+  type: choix_multiple
+  instruction: Choisis la forme qui veut dire « le chat ».
+  ro: Pisica doarme.
+  fr: Le chat dort.
+  prompt: ___ doarme.
+  choices: [Pisica, Pisică, Pisicul]
+  accepted_answers: [Pisica]
+  explanation: 'Pisică est féminin en -ă : pisica (le chat). Pisică seul, sans article, veut dire « chat » ; « un chat » se dit o pisică.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00079
+  rule_id: R02
+  word_ids: [W0031]
+  type: transformation
+  instruction: Mets à la forme définie (« la sœur »).
+  ro: sora
+  fr: la sœur
+  prompt: o soră
+  accepted_answers: [sora]
+  explanation: 'Soră est féminin en -ă : le -ă devient -a, donc sora.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00080
+  rule_id: R02
+  word_ids: [W0054]
+  type: transformation
+  instruction: Mets à la forme définie (« la ville »).
+  ro: orașul
+  fr: la ville
+  prompt: un oraș
+  accepted_answers: [orașul]
+  explanation: 'Oraș finit par une consonne : on ajoute -ul, donc orașul.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00081
+  rule_id: R02
+  word_ids: [W0051]
+  type: transformation
+  instruction: Mets à la forme définie (« la fleur »).
+  ro: floarea
+  fr: la fleur
+  prompt: o floare
+  accepted_answers: [floarea]
+  explanation: 'Floare est féminin en -e : on ajoute -a, donc floarea.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00082
+  rule_id: R02
+  word_ids: [W0047]
+  type: transformation
+  instruction: Mets à la forme définie (« le jour »).
+  ro: ziua
+  fr: le jour
+  prompt: o zi
+  accepted_answers: [ziua]
+  explanation: 'Zi est une exception à apprendre : ziua (le jour).'
+  status: rejete
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00083
+  rule_id: R02
+  word_ids: [W0029]
+  type: transformation
+  instruction: Mets à la forme définie (« l'oncle »).
+  ro: unchiul
+  fr: l'oncle
+  prompt: un unchi
+  accepted_answers: [unchiul]
+  explanation: 'Unchi est masculin : on ajoute -ul, donc unchiul.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+- id: E00084
+  rule_id: R02
+  word_ids: [W0012, W0071, W0046]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « La fille boit de l'eau ».
+  ro: Fata bea apă.
+  fr: La fille boit de l'eau.
+  tokens: [Fata, bea, apă]
+  accepted_answers: [Fata bea apă.]
+  explanation: 'Fata : fată avec l''article. Apă (de l''eau) reste sans article.'
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+  diacritics_strict: true
+- id: E00085
+  rule_id: R02
+  word_ids: [W0014, W0015, W0114, W0060]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Papa travaille au bureau ».
+  ro: Tata lucrează la birou.
+  fr: Papa travaille au bureau.
+  tokens: [Tata, lucrează, la, birou]
+  accepted_answers: [Tata lucrează la birou., La birou lucrează tata.]
+  explanation: 'Tata : forme courante de tatăl (le père, papa).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00086
+  rule_id: R02
+  word_ids: [W0009, W0110, W0028, W0080, W0117]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Maman et grand-mère cuisinent maintenant ».
+  ro: Mama și bunica gătesc acum.
+  fr: Maman et grand-mère cuisinent maintenant.
+  tokens: [Mama, și, bunica, gătesc, acum]
+  accepted_answers: [Mama și bunica gătesc acum., Acum mama și bunica gătesc., Bunica și mama gătesc acum., Acum gătesc mama și bunica., Acum bunica și mama gătesc., Acum gătesc bunica și mama.]
+  explanation: 'Mama et bunica : deux féminins en -ă, le -ă devient -a.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00087
+  rule_id: R02
+  word_ids: [W0032, W0010, W0022, W0040, W0088]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « L'enfant a un petit chat ».
+  ro: Copilul are o pisică mică.
+  fr: L'enfant a un petit chat.
+  tokens: [Copilul, are, o, pisică, mică]
+  accepted_answers: [Copilul are o pisică mică.]
+  explanation: Copilul (l'enfant) a l'article ; o pisică mică (un petit chat) n'en a pas.
+  status: valide
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+  diacritics_strict: true

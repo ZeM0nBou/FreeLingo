@@ -242,6 +242,15 @@ def test_diacritiques_strict_exige_si_confusion(content):
     assert any("diacritics_strict" in m for m in msgs)
 
 
+def test_diacritiques_pas_strict_si_forme_pas_encore_vue(content):
+    # en R01, mașina (article défini) n'est pas encore enseigné : « masina » reste toléré
+    add_exercises(content, base_exercise(rule_id="R01", type="traduction_fr_ro", ro="Am o mașină.",
+                                         fr="J'ai une voiture.", word_ids=["W0010", "W0022", "W0049"],
+                                         accepted_answers=["Am o mașină."]))
+    _, rep = messages(content)
+    assert not rep.needs_strict
+
+
 def test_cedille_refusee(content):
     add_exercises(content, base_exercise(ro="Băiatul cite\u015fte."))
     problems, _, _ = v.validate(content)

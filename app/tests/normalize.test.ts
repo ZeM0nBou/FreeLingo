@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { canonical, fixRomanianLetters, onlyMissingDiacritics, stripDiacritics, tokens } from '../src/lib/grading/normalize';
 
 describe('normalisation', () => {
+  it('traite œ et oe comme identiques', () => {
+    expect(canonical('Une sœur.')).toBe(canonical('une soeur'));
+  });
+
   it('remplace les cédilles par des virgules', () => {
     expect(fixRomanianLetters('Ştiu, ţară, ş, ţ')).toBe('Știu, țară, ș, ț');
   });

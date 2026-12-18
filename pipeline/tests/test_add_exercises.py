@@ -59,3 +59,12 @@ def test_trou_absent_refuse(content, tmp_path):
         {"t": "trou", "ro": "Fata doarme.", "fr": "La fille dort.", "gap": "Casa", "ins": "x", "ex": "y"}]}
     r = run(content, draft, tmp_path)
     assert r.returncode == 1 and "une seule fois" in r.stderr
+
+
+def test_variantes_derivees():
+    import add_exercises as a
+    assert a.derived_variants("Eu sunt acasă.") == ["Eu sunt acasă.", "Sunt acasă."]
+    assert a.derived_variants("Ea este obosită.") == ["Ea este obosită.", "Este obosită.", "Ea e obosită.", "E obosită."]
+    assert a.derived_variants("Casa este mare.") == ["Casa este mare.", "Casa e mare."]
+    assert a.derived_variants("Eu lucrez.") == ["Eu lucrez.", "Lucrez."]
+    assert a.derived_variants("Mama nu este acasă.") == ["Mama nu este acasă.", "Mama nu e acasă."]

@@ -131,3 +131,5 @@
 - {id: W0128, lemma: niște, translations: [des, quelques], category: determinant, available_from_rule: R04, forms: {}}
 - {id: W0129, lemma: să, translations: ["que (subjonctif)"], category: conjonction, available_from_rule: R05, forms: {}}
 - {id: W0130, lemma: trebuie, translations: [il faut], category: expression, available_from_rule: R05, forms: {}}
+- {id: W0131, lemma: mai, translations: [plus], category: adverbe, available_from_rule: R01, forms: {}}
+- {id: W0132, lemma: astăzi, translations: ["aujourd'hui"], category: adverbe, available_from_rule: R01, forms: {}}

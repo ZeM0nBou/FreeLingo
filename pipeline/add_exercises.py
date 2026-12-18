@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -58,6 +59,22 @@ def word_ids(sentence: str, vocab: v.Vocabulary, order: int) -> list[str]:
     return out
 
 
+SUBJECT_PRONOUNS = {"eu", "tu", "el", "ea", "noi", "voi", "ei", "ele"}
+
+
+def derived_variants(ro: str) -> list[str]:
+    """Variantes roumaines toujours correctes : pronom sujet omis, « e » pour « este »."""
+    out = [ro]
+    words = ro.split()
+    if len(words) >= 2 and words[0].lower() in SUBJECT_PRONOUNS:
+        rest = words[1:]
+        out.append(" ".join([rest[0][:1].upper() + rest[0][1:], *rest[1:]]))
+    for s in list(out):
+        if re.search(r"\b[Ee]ste\b", s):
+            out.append(re.sub(r"\b([Ee])ste\b", r"\1", s))
+    return out
+
+
 def gap_prompt(ro: str, gap: str) -> str:
     if ro.count(gap) != 1:
         raise DraftError(f"« {gap} » doit apparaître une seule fois dans « {ro} »")
@@ -71,7 +88,7 @@ def expand(d: dict, ex_id: str, rule_id: str, vocab: v.Vocabulary, order: int) -
     ro, fr = d["ro"], d["fr"]
     also = list(d.get("also") or [])
     ex = {"id": ex_id, "rule_id": rule_id, "word_ids": word_ids(ro, vocab, order), "type": t}
-    fr_short = fr.rstrip(FINAL_PUNCT).strip()
+    fr_short = fr.rstrip(".").strip()  # on garde « ? » : la consigne doit dire que c'est une question
     default_ins = {
         "traduction_fr_ro": "Traduis en roumain.",
         "traduction_ro_fr": "Traduis en français.",
@@ -96,7 +113,7 @@ def expand(d: dict, ex_id: str, rule_id: str, vocab: v.Vocabulary, order: int) -
         ex["tokens"] = ro.rstrip(FINAL_PUNCT).split()
         answers = [ro, *also]
     elif t == "traduction_fr_ro":
-        answers = [ro, *also]
+        answers = [v2 for a in [ro, *also] for v2 in derived_variants(a)]
     else:  # traduction_ro_fr
         answers = [fr, *also]
     ex["accepted_answers"] = list(dict.fromkeys(answers))
