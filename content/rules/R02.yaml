@@ -1,0 +1,97 @@
+id: R02
+title: L'article défini collé au nom
+level: A1
+order: 2
+prerequisites: [R01]
+review_status: a_relire
+glossary_terms: [article_defini, article_indefini, article_enclitique, genre, neutre]
+explanation: |
+  En français, l'article défini se place **devant** le nom : *le garçon*, *la maison*.
+  En roumain, il se **colle à la fin** du nom : *băiat* → *băiatul* (le garçon), *casă* → *casa* (la maison).
+  On dit que l'article est **enclitique**.
+
+  L'article indéfini, lui, reste devant le nom, comme en français : *un băiat* (un garçon), *o casă* (une maison).
+
+  La terminaison à ajouter dépend de la fin du mot et de son genre :
+
+  - masculin ou neutre terminé par une consonne : on ajoute **-ul** (*băiat → băiatul*, *scaun → scaunul*) ;
+  - masculin ou neutre terminé par **-i** : on ajoute aussi **-ul** (*unchi → unchiul*, l'oncle ; *ochi → ochiul*, l'œil) ;
+  - masculin ou neutre terminé par **-u** : on ajoute seulement **-l** (*fiu → fiul*, le fils ; *lucru → lucrul*, la chose) ;
+  - masculin ou neutre terminé par **-e** : on ajoute **-le** (*câine → câinele*, *frate → fratele*) ;
+  - féminin terminé par **-ă** : le **-ă** devient **-a** (*casă → casa*, *mamă → mama*) ;
+  - féminin terminé par **-e** : on ajoute **-a** (*carte → cartea*, *pâine → pâinea*) ;
+  - féminin terminé par **-ie** : le **-e** devient **-a** (*familie → familia*) ;
+  - féminin terminé par **-ea** : on ajoute **-ua** (*cafea → cafeaua*).
+
+  Attention : le genre roumain ne suit pas toujours le français. *Cafea* (le café) est féminin, *scaun* (la chaise) est neutre.
+
+  Cette fiche ne traite que le singulier. Le pluriel avec article (*casele*, « les maisons ») viendra avec la règle sur les pluriels.
+forms_table:
+  caption: L'article défini au singulier
+  headers: [Fin du mot, Genre, Indéfini, Défini, Traduction]
+  rows:
+    - [consonne, masculin, un băiat, băiatul, le garçon]
+    - [consonne, neutre, un scaun, scaunul, la chaise]
+    - [-i, masculin, un unchi, unchiul, l'oncle]
+    - [-u, masculin, un fiu, fiul, le fils]
+    - [-e, masculin, un câine, câinele, le chien]
+    - [-ă, féminin, o casă, casa, la maison]
+    - [-e, féminin, o carte, cartea, le livre]
+    - [-ie, féminin, o familie, familia, la famille]
+    - [-ea, féminin, o cafea, cafeaua, le café]
+exceptions:
+  - "*Tată* (père) est masculin bien qu'il finisse par -ă : *tata* veut dire « papa, mon père » (familier, très courant) ; *tatăl* (« le père ») est plus soigné, et obligatoire par exemple dans *tatăl lui* (son père à lui)."
+  - "Après les prépositions *pe*, *în*, *la*…, un nom seul ne prend en général pas l'article : *pe masă* (sur la table), *în casă* (dans la maison). Il le reprend dès qu'il est précisé : *pe masa mare* (sur la grande table)."
+  - "Les noms de parenté gardent l'article après *la* : *merg la mama* (je vais chez maman)."
+  - "Après *cu* (avec), le nom prend en général l'article quand il désigne une personne ou une chose précise : *cu mama* (avec maman). Il reste sans article quand il décrit une caractéristique : *cafea cu lapte* (café au lait), *casă cu grădină* (maison avec jardin), *cu plăcere* (avec plaisir)."
+  - "Avec un possessif, le nom prend l'article et le possessif se place après : *casa mea* (ma maison), *fratele meu* (mon frère)."
+  - "Si un adjectif est placé avant le nom (style plus soutenu), c'est l'adjectif qui prend l'article : *frumoasa casă* (la belle maison)."
+typical_errors:
+  - wrong: Casă este mare.
+    right: Casa este mare.
+    why: "Pour dire « la maison », il faut l'article collé au nom : casa. Casă seul veut dire « maison », sans article."
+  - wrong: Câinul doarme.
+    right: Câinele doarme.
+    why: "Câine est masculin et finit par -e : on ajoute -le, pas -ul."
+  - wrong: Cartea este pe masa.
+    right: Cartea este pe masă.
+    why: "Après pe, în, la…, le nom seul reste sans article, même si le français dit « sur la table »."
+  - wrong: Mea casă.
+    right: Casa mea.
+    why: "Le possessif se place après le nom, et le nom prend l'article."
+examples:
+  - ro: Băiatul citește o carte.
+    fr: Le garçon lit un livre.
+  - ro: Casa este mare.
+    fr: La maison est grande.
+  - ro: Câinele doarme acasă.
+    fr: Le chien dort à la maison.
+  - ro: Fratele este acasă.
+    fr: Le frère est à la maison.
+  - ro: Cartea este pe masă.
+    fr: Le livre est sur la table.
+pronunciation:
+  - grapheme: ă
+    simple: comme le « e » de « petit »
+    ipa: ə
+    example: casă
+  - grapheme: â / î
+    simple: "pas d'équivalent en français : un « i » prononcé avec la langue tirée vers l'arrière"
+    ipa: ɨ
+    example: câine
+  - grapheme: ea
+    simple: "« éa » glissé en une seule syllabe, proche de « ya »"
+    ipa: e̯a
+    example: cartea
+  - grapheme: ș
+    simple: comme « ch » dans « chat »
+    ipa: ʃ
+    example: citește
+  - grapheme: ci / ce
+    simple: "comme « tchi » / « tché », jamais « si » / « sé »"
+    ipa: tʃi / tʃe
+    example: citește
+  - grapheme: este / e
+    simple: "avec un « i » glissé au début : « ieste », « ié »"
+    ipa: ˈjeste / je
+    example: Casa este mare.

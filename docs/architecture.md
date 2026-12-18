@@ -41,7 +41,7 @@ FreeLingo/
 │   ├── words.yaml                (ét. 2) vocabulaire autorisé, environ 200 mots
 │   ├── glossaire.yaml            (ét. 2) termes techniques et explications simples
 │   ├── exercises/R02.yaml …      (ét. 2 puis 5)
-│   └── registre_ids.json         (ét. 3) tous les ids jamais émis
+│   └── registre_ids.json         tous les ids jamais émis
 ├── pipeline/
 │   ├── requirements.txt          ✅
 │   ├── tests/                    ✅ pytest

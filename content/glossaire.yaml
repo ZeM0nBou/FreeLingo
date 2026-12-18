@@ -1,0 +1,20 @@
+- id: article_defini
+  term: article défini
+  simple: "Le petit mot qui désigne une chose précise, connue : « le », « la » en français."
+  example: "le garçon (un garçon précis)"
+- id: article_indefini
+  term: article indéfini
+  simple: "Le petit mot qui désigne une chose quelconque, pas encore connue : « un », « une ». En roumain : un, o."
+  example: "un băiat (un garçon), o casă (une maison)"
+- id: article_enclitique
+  term: article enclitique
+  simple: "Un article qui ne se met pas devant le nom mais se colle à sa fin. C'est le cas de l'article défini roumain."
+  example: "băiat → băiatul (le garçon)"
+- id: genre
+  term: genre
+  simple: "La catégorie d'un nom : masculin, féminin ou, en roumain, neutre. Il décide des terminaisons du nom et des mots qui l'accompagnent."
+  example: "casă est féminin, băiat est masculin, scaun est neutre"
+- id: neutre
+  term: neutre
+  simple: "Un troisième genre qui n'existe pas en français : au singulier, le nom se comporte comme un masculin ; au pluriel, comme un féminin."
+  example: "un scaun, scaunul (une chaise, la chaise)"

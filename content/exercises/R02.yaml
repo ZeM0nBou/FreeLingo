@@ -1,0 +1,175 @@
+# Exercices de la règle R02, écrits à la main (étape 2).
+- id: E00001
+  rule_id: R02
+  word_ids: [W0002, W0011, W0017]
+  type: phrase_a_trou
+  instruction: Complète avec « la maison » (casă).
+  ro: Casa este mare.
+  fr: La maison est grande.
+  prompt: ___ este mare.
+  accepted_answers: [Casa]
+  diacritics_strict: true
+  explanation: "Casă est féminin et finit par -ă : pour dire « la maison », le -ă devient -a, donc casa. Ici, le signe sur le ă compte : casă veut dire « maison », casa « la maison »."
+  status: valide
+  review:
+    lexicon: non_fait
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+    notes: [Lexique de référence pas encore disponible (étape 3).]
+- id: E00002
+  rule_id: R02
+  word_ids: [W0001, W0003, W0022, W0004]
+  type: phrase_a_trou
+  instruction: Complète avec « le garçon » (băiat).
+  ro: Băiatul citește o carte.
+  fr: Le garçon lit un livre.
+  prompt: ___ citește o carte.
+  accepted_answers: [Băiatul]
+  explanation: "Băiat est masculin et finit par une consonne : on ajoute -ul, donc băiatul."
+  status: valide
+  review:
+    lexicon: non_fait
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+    notes: [Lexique de référence pas encore disponible (étape 3).]
+- id: E00003
+  rule_id: R02
+  word_ids: [W0005, W0006]
+  type: choix_multiple
+  instruction: Choisis la forme qui veut dire « le chien ».
+  ro: Câinele doarme.
+  fr: Le chien dort.
+  prompt: ___ doarme.
+  choices: [Câinele, Câinul, Câine]
+  accepted_answers: [Câinele]
+  explanation: "Câine est masculin et finit par -e : on ajoute -le, donc câinele. Câine seul veut dire « chien », sans article."
+  status: valide
+  review:
+    lexicon: non_fait
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+    notes: [Lexique de référence pas encore disponible (étape 3).]
+- id: E00004
+  rule_id: R02
+  word_ids: [W0004, W0011, W0018]
+  type: choix_multiple
+  instruction: Choisis la forme qui veut dire « le livre ».
+  ro: Cartea este nouă.
+  fr: Le livre est nouveau.
+  prompt: ___ este nouă.
+  choices: [Cartea, Carta, Cartul]
+  accepted_answers: [Cartea]
+  explanation: "Carte est féminin et finit par -e : on ajoute -a, donc cartea. Attention, livre est masculin en français mais carte est féminin en roumain."
+  status: valide
+  review:
+    lexicon: non_fait
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+    notes: [Lexique de référence pas encore disponible (étape 3).]
+- id: E00005
+  rule_id: R02
+  word_ids: [W0022, W0007]
+  type: transformation
+  instruction: Mets à la forme définie (« le café »).
+  ro: cafeaua
+  fr: le café
+  prompt: o cafea
+  accepted_answers: [cafeaua]
+  explanation: "Cafea est féminin et finit par -ea : on ajoute -ua, donc cafeaua. Café est masculin en français, mais cafea est féminin en roumain."
+  status: valide
+  review:
+    lexicon: non_fait
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+    notes: [Lexique de référence pas encore disponible (étape 3).]
+- id: E00006
+  rule_id: R02
+  word_ids: [W0022, W0008]
+  type: transformation
+  instruction: Mets à la forme définie (« la chaise »).
+  ro: scaunul
+  fr: la chaise
+  prompt: un scaun
+  accepted_answers: [scaunul]
+  explanation: "Scaun est neutre et finit par une consonne : au singulier, il se comporte comme un masculin, on ajoute -ul, donc scaunul. Le genre français (la chaise) ne compte pas."
+  status: valide
+  review:
+    lexicon: non_fait
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+    notes: [Lexique de référence pas encore disponible (étape 3).]
+- id: E00007
+  rule_id: R02
+  word_ids: [W0001, W0010, W0022, W0005]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Le garçon a un chien ».
+  ro: Băiatul are un câine.
+  fr: Le garçon a un chien.
+  tokens: [Băiatul, are, un, câine]
+  accepted_answers: [Băiatul are un câine.]
+  explanation: "Un garçon précis : băiatul, avec l'article collé à la fin. Un chien quelconque : un câine, avec l'article devant, comme en français."
+  status: valide
+  review:
+    lexicon: non_fait
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+    notes: [Lexique de référence pas encore disponible (étape 3).]
+- id: E00008
+  rule_id: R02
+  word_ids: [W0012, W0011, W0013]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Fata este acasă.
+  fr: La fille est à la maison.
+  accepted_answers:
+    - La fille est à la maison.
+    - La fille est chez elle.
+    - La jeune fille est à la maison.
+    - La jeune fille est chez elle.
+  explanation: "Fata, c'est fată avec l'article : « la fille ». Acasă veut dire « à la maison » ou « chez soi »."
+  status: valide
+  review:
+    lexicon: non_fait
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+    notes: [Lexique de référence pas encore disponible (étape 3).]
+- id: E00009
+  rule_id: R02
+  word_ids: [W0014, W0015]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Tata lucrează.
+  fr: Papa travaille.
+  accepted_answers: [Tata lucrează., Tata muncește., Tati lucrează., Tati muncește., Tatăl lucrează., Tatăl muncește.]
+  explanation: "Tată est masculin bien qu'il finisse par -ă. Avec l'article, on dit tata (« papa », « mon père » : familier et très courant). Tatăl (« le père ») est plus soigné. Tată seul veut dire « père », sans article (voir les exceptions de la fiche)."
+  status: a_relire
+  review:
+    lexicon: non_fait
+    back_translation: non_fait
+    reviewer: doute
+    human: non_fait
+    notes: [Explication corrigée après la 3e relecture, pas encore relue.]
+- id: E00010
+  rule_id: R02
+  word_ids: [W0016, W0011, W0017]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Familia este mare.
+  fr: La famille est grande.
+  accepted_answers: [Familia este mare., Familia e mare., Familia este numeroasă., Familia e numeroasă.]
+  explanation: "Familie finit par -ie : le -e devient -a, donc familia. Este a une forme courte, e, surtout orale mais admise à l'écrit."
+  status: valide
+  review:
+    lexicon: non_fait
+    back_translation: non_fait
+    reviewer: ok
+    human: non_fait
+    notes: [Lexique de référence pas encore disponible (étape 3).]

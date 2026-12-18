@@ -1,0 +1,25 @@
+# Vocabulaire autorisé. Les formes plurielles seront ajoutées avec la règle sur les pluriels (R04).
+- {id: W0001, lemma: băiat, translations: [garçon], category: nom, gender: m, available_from_rule: R02, forms: {sg.indef: băiat, sg.def: băiatul}}
+- {id: W0002, lemma: casă, translations: [maison], category: nom, gender: f, available_from_rule: R02, forms: {sg.indef: casă, sg.def: casa}}
+- {id: W0003, lemma: a citi, translations: [lire], category: verbe, available_from_rule: R01, forms: {inf: a citi, pres.1sg: citesc, pres.2sg: citești, pres.3sg: citește, pres.1pl: citim, pres.2pl: citiți, pres.3pl: citesc}}
+- {id: W0004, lemma: carte, translations: [livre], category: nom, gender: f, available_from_rule: R02, forms: {sg.indef: carte, sg.def: cartea}}
+- {id: W0005, lemma: câine, translations: [chien], category: nom, gender: m, available_from_rule: R02, forms: {sg.indef: câine, sg.def: câinele}}
+- {id: W0006, lemma: a dormi, translations: [dormir], category: verbe, available_from_rule: R01, forms: {inf: a dormi, pres.1sg: dorm, pres.2sg: dormi, pres.3sg: doarme, pres.1pl: dormim, pres.2pl: dormiți, pres.3pl: dorm}}
+- {id: W0007, lemma: cafea, translations: [café], category: nom, gender: f, available_from_rule: R02, forms: {sg.indef: cafea, sg.def: cafeaua}}
+- {id: W0008, lemma: scaun, translations: [chaise], category: nom, gender: n, available_from_rule: R02, forms: {sg.indef: scaun, sg.def: scaunul}}
+- {id: W0009, lemma: mamă, translations: [mère, maman], category: nom, gender: f, available_from_rule: R02, forms: {sg.indef: mamă, sg.def: mama}}
+- {id: W0010, lemma: a avea, translations: [avoir], category: verbe, available_from_rule: R01, forms: {inf: a avea, pres.1sg: am, pres.2sg: ai, pres.3sg: are, pres.1pl: avem, pres.2pl: aveți, pres.3pl: au}}
+- {id: W0011, lemma: a fi, translations: [être], category: verbe, available_from_rule: R01, forms: {inf: a fi, pres.1sg: sunt, pres.2sg: ești, pres.3sg: este, pres.3sg.alt: e, pres.1pl: suntem, pres.2pl: sunteți, pres.3pl: sunt}}
+- {id: W0012, lemma: fată, translations: [fille, jeune fille], category: nom, gender: f, available_from_rule: R02, forms: {sg.indef: fată, sg.def: fata}}
+- {id: W0013, lemma: acasă, translations: [à la maison, chez soi], category: adverbe, available_from_rule: R01, forms: {}}
+- {id: W0014, lemma: tată, translations: [père, papa], category: nom, gender: m, available_from_rule: R02, forms: {sg.indef: tată, sg.def: tatăl, sg.def.alt: tata}}
+- {id: W0015, lemma: a lucra, translations: [travailler], category: verbe, available_from_rule: R01, forms: {inf: a lucra, pres.1sg: lucrez, pres.2sg: lucrezi, pres.3sg: lucrează, pres.1pl: lucrăm, pres.2pl: lucrați, pres.3pl: lucrează}}
+- {id: W0016, lemma: familie, translations: [famille], category: nom, gender: f, available_from_rule: R02, forms: {sg.indef: familie, sg.def: familia}}
+- {id: W0017, lemma: mare, translations: [grand], category: adjectif, available_from_rule: R01, forms: {m.sg: mare, f.sg: mare}}
+- {id: W0018, lemma: nou, translations: [nouveau, neuf], category: adjectif, available_from_rule: R01, forms: {m.sg: nou, f.sg: nouă}}
+- {id: W0019, lemma: cald, translations: [chaud], category: adjectif, available_from_rule: R01, forms: {m.sg: cald, f.sg: caldă}}
+- {id: W0020, lemma: masă, translations: [table], category: nom, gender: f, available_from_rule: R02, forms: {sg.indef: masă, sg.def: masa}}
+- {id: W0021, lemma: pe, translations: [sur], category: preposition, available_from_rule: R01, forms: {}}
+- {id: W0022, lemma: un, translations: [un, une], category: determinant, available_from_rule: R01, forms: {m.sg: un, f.sg: o}}
+- {id: W0023, lemma: frate, translations: [frère], category: nom, gender: m, available_from_rule: R02, forms: {sg.indef: frate, sg.def: fratele}}
+- {id: W0024, lemma: pâine, translations: [pain], category: nom, gender: f, available_from_rule: R02, forms: {sg.indef: pâine, sg.def: pâinea}}
