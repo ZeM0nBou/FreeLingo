@@ -52,6 +52,12 @@ PRONOUNS = {
     "ei": {"3pl"},
     "ele": {"3pl"},
 }
+# Formes qui supposent une règle déjà vue, même si le mot est connu avant :
+# l'article défini (R02), le pluriel (R03 : un scaun, două scaune), le subjonctif (R05).
+FORM_MIN_RULE = (("sg.def", "R02"), ("pl.", "R03"), ("m.pl", "R03"), ("f.pl", "R03"), ("subj.", "R05"))
+# Genre et nombre attendus d'un adjectif après un pronom sujet (None : les deux genres possibles).
+PRONOUN_AGREEMENT = {"el": {"m.sg"}, "ea": {"f.sg"}, "ei": {"m.pl"}, "ele": {"f.pl"},
+                     "eu": {"m.sg", "f.sg"}, "tu": {"m.sg", "f.sg"}, "noi": {"m.pl", "f.pl"}, "voi": {"m.pl", "f.pl"}}
 # Catégories dont on vérifie le mot de base dans la table de lemmes.
 LEMMA_CHECKED = {"nom", "verbe", "adjectif"}
 # Types d'exercice dont la réponse attendue est en roumain.
@@ -134,7 +140,14 @@ class Vocabulary:
         found = self.index.get(token, [])
         if max_order is None:
             return found
-        return [a for a in found if self.order_of(self.words[a.word_id]["available_from_rule"]) <= max_order]
+        return [a for a in found if self.order_of(self.words[a.word_id]["available_from_rule"]) <= max_order
+                and self.form_order(a.key) <= max_order]
+
+    def form_order(self, key: str) -> int:
+        for prefix, rule in FORM_MIN_RULE:
+            if key.startswith(prefix):
+                return self.order_of(rule)
+        return 0
 
 
 # --------------------------------------------------------------------------- résultats
@@ -184,6 +197,10 @@ def check_vocabulary(ex: dict, vocab: Vocabulary, order: int, rep: ExerciseRepor
                 rep.add("erreur", f"« {t} » n'est pas dans le vocabulaire (content/words.yaml)")
             elif not vocab.analyses(t, order):
                 later = sorted({vocab.words[a.word_id]["available_from_rule"] for a in vocab.analyses(t)})
+                later = sorted({
+                    max(vocab.words[a.word_id]["available_from_rule"], next((r for p, r in FORM_MIN_RULE if a.key.startswith(p)), "R00"))
+                    for a in vocab.analyses(t)
+                })
                 rep.add("erreur", f"« {t} » n'est disponible qu'à partir de {', '.join(later)}")
     for wid in ex["word_ids"]:
         if wid not in vocab.words:
@@ -272,14 +289,23 @@ def check_agreement(sentence: str, vocab: Vocabulary, rep: ExerciseReport):
             if not any(a.gender in wanted and a.key == "sg.indef" for a in nxt):
                 rep.add("erreur", f"accord : « {t} {toks[i + 1]} » (article indéfini et genre du nom)")
 
-        # adjectif : s'accorde avec le dernier nom qui précède
+        # doi / două + nom au pluriel
+        if t in ("doi", "două") and nxt:
+            wanted = {"m"} if t == "doi" else {"f", "n"}
+            if not any(a.gender in wanted and a.key == "pl.indef" for a in nxt):
+                rep.add("erreur", f"accord : « {t} {toks[i + 1]} » (doi devant un masculin, două devant un féminin ou un neutre)")
+
+        # adjectif : s'accorde avec le dernier nom (ou pronom sujet) qui précède
         adjs = [a for a in groups[i] if a.category == "adjectif"]
-        if adjs and not nouns[i]:
-            prev = next((n for n in reversed(nouns[:i]) if n), None)
-            if prev:
-                wanted = {ADJ_KEY.get((a.gender, a.number)) for a in prev}
+        if adjs and not nouns[i] and t not in PRONOUNS:
+            j = next((k for k in range(i - 1, -1, -1) if nouns[k] or toks[k] in PRONOUNS), None)
+            if j is not None and "și" not in toks[max(0, j - 3):i]:  # « X și Y » : accord avec les deux, non vérifié
+                if nouns[j]:
+                    wanted = {ADJ_KEY.get((a.gender, a.number)) for a in nouns[j]}
+                else:
+                    wanted = PRONOUN_AGREEMENT[toks[j]]
                 if not any(a.key in wanted for a in adjs):
-                    rep.add("erreur", f"accord : l'adjectif « {t} » ne s'accorde pas avec « {toks[nouns.index(prev)]} »")
+                    rep.add("erreur", f"accord : l'adjectif « {t} » ne s'accorde pas avec « {toks[j]} »")
 
         # sujet + verbe conjugué
         if verbs[i] and not nouns[i] and i > 0:

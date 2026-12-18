@@ -311,3 +311,54 @@ def test_mode_rapide_bloque_une_erreur(content, monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["validate.py", "--content", str(content), "--quick", "x"])
     assert v.main() == 1
     assert "cartul" in capsys.readouterr().err
+
+
+# --------------------------------------------------------------------------- formes selon la règle, doi/două, pronoms
+
+def small_vocab():
+    return v.Vocabulary(
+        [
+            {"id": "W1", "lemma": "casă", "category": "nom", "gender": "f", "available_from_rule": "R01",
+             "forms": {"sg.indef": "casă", "sg.def": "casa", "pl.indef": "case", "pl.def": "casele"}},
+            {"id": "W2", "lemma": "câine", "category": "nom", "gender": "m", "available_from_rule": "R01",
+             "forms": {"sg.indef": "câine", "sg.def": "câinele", "pl.indef": "câini", "pl.def": "câinii"}},
+            {"id": "W3", "lemma": "doi", "category": "numeral", "available_from_rule": "R03",
+             "forms": {"m.pl": "doi", "f.pl": "două"}},
+            {"id": "W4", "lemma": "obosit", "category": "adjectif", "available_from_rule": "R01",
+             "forms": {"m.sg": "obosit", "f.sg": "obosită", "m.pl": "obosiți", "f.pl": "obosite"}},
+            {"id": "W5", "lemma": "ea", "category": "pronom", "available_from_rule": "R01", "forms": {}},
+            {"id": "W6", "lemma": "și", "category": "conjonction", "available_from_rule": "R01", "forms": {}},
+        ],
+        {"R01": 1, "R02": 2, "R03": 3},
+    )
+
+
+def test_forme_definie_pas_avant_r02():
+    vocab = small_vocab()
+    assert vocab.analyses("casă", 1)
+    assert not vocab.analyses("casa", 1)
+    assert vocab.analyses("casa", 2)
+    assert not vocab.analyses("case", 2)
+    assert vocab.analyses("case", 3)
+
+
+def check(sentence):
+    rep = v.ExerciseReport("x")
+    v.check_agreement(sentence, small_vocab(), rep)
+    return [i.message for i in rep.issues]
+
+
+def test_doi_et_doua():
+    assert check("doi câini") == []
+    assert check("două case") == []
+    assert any("doi" in m for m in check("doi case"))
+    assert any("două" in m for m in check("două câini"))
+
+
+def test_adjectif_apres_pronom():
+    assert check("Ea este obosită.") == []
+    assert any("obosit" in m for m in check("Ea este obosit."))
+
+
+def test_adjectif_apres_coordination_non_verifie():
+    assert check("Câinele și casa sunt obosiți.") == []
