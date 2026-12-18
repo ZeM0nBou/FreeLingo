@@ -2,6 +2,8 @@
   /** Statistiques : progression par niveau européen, réussite par règle, révisions du jour. */
   import type { LevelStats, RuleStats } from '../lib/stats';
   import { MASTERY_THRESHOLD, MASTERY_WINDOW } from '../lib/progress';
+  import { BUBBLE_FULL, bubbleColor } from '../lib/stats';
+  import RuleBubble from './RuleBubble.svelte';
 
   let { levels, rules, dueTotal, onBack }: { levels: LevelStats[]; rules: RuleStats[]; dueTotal: number; onBack: () => void } =
     $props();
@@ -35,12 +37,19 @@
 
 <section class="carte">
   <h2>Réussite par règle</h2>
+  <p class="muted petit legende">
+    Pastille : plus elle est <strong>grosse</strong>, plus tu as fait d'exercices (elle atteint sa taille maximale à
+    {BUBBLE_FULL} réponses). Sa <strong>couleur</strong> donne ta réussite sur les {MASTERY_WINDOW} dernières réponses :
+    <span class="echantillon" style:background={bubbleColor(0.4)}></span> 40&nbsp;% ou moins,
+    <span class="echantillon" style:background={bubbleColor(0.65)}></span> 65&nbsp;%,
+    <span class="echantillon" style:background={bubbleColor(0.9)}></span> 90&nbsp;% ou plus.
+  </p>
   {#each rules as s (s.rule.id)}
     <div class="regle">
-      <p class="titre-regle">
-        <span class="badge">{s.rule.level}</span>
-        {s.rule.title}
-      </p>
+      <div class="titre-regle">
+        <p><span class="badge">{s.rule.level}</span> {s.rule.title}</p>
+        <RuleBubble total={s.total} rate={s.mastery.rate} />
+      </div>
       {#if s.total === 0}
         <p class="muted petit">Pas encore commencée.</p>
       {:else}
@@ -70,7 +79,10 @@
   .jauge div { height: 100%; background: var(--vert); }
   .regle { border-top: 1px solid var(--bord); padding: 10px 0; }
   .regle:first-of-type { border-top: none; }
-  .titre-regle { font-weight: 600; margin: 0 0 4px; }
+  .titre-regle { font-weight: 600; margin: 0 0 4px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .titre-regle p { margin: 0; }
+  .echantillon { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; }
+  .legende { line-height: 1.6; }
   .petit { font-size: 0.9rem; margin: 2px 0; }
   .ok { color: var(--vert); }
   .rafraichir { color: var(--bleu); }

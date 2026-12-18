@@ -4,6 +4,7 @@
   import type { RuleMastery } from '../lib/progress';
   import { MASTERY_WINDOW } from '../lib/progress';
   import type { RuleStats } from '../lib/stats';
+  import RuleBubble from './RuleBubble.svelte';
 
   let {
     rules,
@@ -76,7 +77,10 @@
       {#if stats.get(rule.id)?.needsRefresh}<span class="rafraichir">À rafraîchir</span>{/if}
       {#if stats.get(rule.id)?.dueToday}<span class="due">{stats.get(rule.id)?.dueToday} à revoir</span>{/if}
     </p>
-    <h2>{rule.title}</h2>
+    <div class="titre-pastille">
+      <h2>{rule.title}</h2>
+      <RuleBubble total={stats.get(rule.id)?.total ?? 0} rate={m?.rate ?? 0} />
+    </div>
     {#if manque.length}
       <p class="niveau">Pas encore de ton niveau : il vaut mieux voir d'abord {manque.map((r) => `« ${r.title} »`).join(', ')}.</p>
     {/if}
@@ -121,4 +125,6 @@
   .jauge { height: 10px; border-radius: 999px; background: var(--bord); overflow: hidden; margin: 8px 0 4px; }
   .jauge div { height: 100%; background: var(--vert); }
   .petit { font-size: 0.9rem; }
+  .titre-pastille { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .titre-pastille h2 { margin: 0; }
 </style>

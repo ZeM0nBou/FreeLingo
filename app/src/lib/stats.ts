@@ -54,3 +54,30 @@ export function lastSeenMap(answers: readonly AnswerRecord[]): Map<string, strin
   for (const a of answers) if ((m.get(a.exercise_id) ?? '') < a.date) m.set(a.exercise_id, a.date);
   return m;
 }
+
+/**
+ * Pastille d'une règle : la taille dit combien de réponses on a données, la couleur la réussite récente.
+ * La surface croît avec le nombre de réponses (racine carrée) et plafonne à BUBBLE_FULL réponses,
+ * pour qu'elle grandisse encore longtemps sans dépendre des autres règles.
+ */
+export const BUBBLE_MIN = 18;
+export const BUBBLE_MAX = 56;
+export const BUBBLE_FULL = 100;
+
+export function bubbleSize(total: number): number {
+  const t = Math.min(Math.max(total, 0), BUBBLE_FULL) / BUBBLE_FULL;
+  return Math.round(BUBBLE_MIN + (BUBBLE_MAX - BUBBLE_MIN) * Math.sqrt(t));
+}
+
+/** Rouge à 40 % de réussite ou moins, vert à 90 % ou plus, en passant par l'orange et le jaune. */
+export const BUBBLE_RED_AT = 0.4;
+export const BUBBLE_GREEN_AT = 0.9;
+
+export function bubbleHue(rate: number): number {
+  const t = (rate - BUBBLE_RED_AT) / (BUBBLE_GREEN_AT - BUBBLE_RED_AT);
+  return Math.round(120 * Math.min(Math.max(t, 0), 1));
+}
+
+export function bubbleColor(rate: number): string {
+  return `hsl(${bubbleHue(rate)} 70% 42%)`;
+}
