@@ -4,7 +4,7 @@
   "version": "0.2.0",
   "type": "module",
   "scripts": {
-    "content": "python3 ../pipeline/build.py",
+    "content": "python3 ../pipeline/build.py && python3 ../pipeline/review_page.py",
     "predev": "npm run content",
     "dev": "vite",
     "prebuild": "npm run content",

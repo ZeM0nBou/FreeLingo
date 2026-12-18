@@ -31,19 +31,21 @@
     </div>
   {/if}
 
-  <div class="carte">
-    {#if rule.forms_table.caption}<h3>{rule.forms_table.caption}</h3>{/if}
-    <div class="tableau">
-      <table>
-        <thead><tr>{#each rule.forms_table.headers as h, i (i)}<th>{h}</th>{/each}</tr></thead>
-        <tbody>
-          {#each rule.forms_table.rows as row, r (r)}
-            <tr>{#each row as cell, c (c)}<td>{@html inline(cell)}</td>{/each}</tr>
-          {/each}
-        </tbody>
-      </table>
+  {#each [rule.forms_table, ...(rule.more_tables ?? [])] as table, t (t)}
+    <div class="carte">
+      {#if table.caption}<h3>{table.caption}</h3>{/if}
+      <div class="tableau">
+        <table>
+          <thead><tr>{#each table.headers as h, i (i)}<th>{h}</th>{/each}</tr></thead>
+          <tbody>
+            {#each table.rows as row, r (r)}
+              <tr>{#each row as cell, c (c)}<td>{@html inline(cell)}</td>{/each}</tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
     </div>
-  </div>
+  {/each}
 
   <div class="carte">
     <h3>Exemples</h3>

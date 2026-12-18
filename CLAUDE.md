@@ -43,7 +43,7 @@ Mieux vaut 100 phrases sûres que 1 000 douteuses.
 2. Écrire la phrase **roumaine d'abord**, puis la traduire en français naturel.
 3. N'utiliser que des mots (`available_from_rule`) et des règles déjà introduits. Varier les thèmes, les personnes et les structures. Thèmes privilégiés : la vie de famille et le quotidien.
 4. Validation automatique (`pipeline/validate.py`) :
-   - mots et formes présents dans le vocabulaire autorisé **et** dans un lexique de référence (Wiktionnaire via kaikki.org ; RoMorphoDict ou dexonline si disponibles) ;
+   - mots et formes présents dans le vocabulaire autorisé **et** dans un lexique de référence : le dictionnaire orthographique rospell (la forme existe) et la table de lemmes de spaCy (la forme se rattache au bon mot). Commande : `python3 pipeline/lexicon.py --fetch`, puis `python3 pipeline/validate.py` ;
    - genre, accord et conjugaison cohérents ;
    - règle visée réellement présente dans la phrase ;
    - ș et ț à virgule partout, jamais ş/ţ à cédille ; pas de doublons.
@@ -97,6 +97,8 @@ Plus tard, en option : écoute d'un mot ou d'une phrase grâce à la synthèse v
 ## Commandes
 
 - Tests du pipeline : `python3 -m pytest pipeline/tests -q`
+- Validation du contenu : `python3 pipeline/validate.py` (`--write` pour enregistrer les résultats et les statuts)
+- Retours du relecteur humain : `python3 pipeline/apply_review.py retours.json`
 - Tests de l'appli (à partir de l'étape 2) : `cd app && npm test`
 
 ## Étapes

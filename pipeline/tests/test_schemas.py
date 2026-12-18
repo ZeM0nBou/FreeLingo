@@ -238,3 +238,13 @@ def test_unknown_register_rejected(exercises):
 def test_pronunciation_needs_all_fields(rule):
     del rule["pronunciation"][0]["ipa"]
     assert errors("rule", rule)
+
+
+def test_more_tables_accepted(rule):
+    rule["more_tables"] = [{"caption": "Féminin", "headers": ["Singulier", "Pluriel"], "rows": [["casă", "case"]]}]
+    assert errors("rule", rule) == []
+
+
+def test_more_tables_need_rows(rule):
+    rule["more_tables"] = [{"headers": ["Singulier", "Pluriel"], "rows": []}]
+    assert errors("rule", rule)

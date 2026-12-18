@@ -23,3 +23,5 @@
 - {id: W0022, lemma: un, translations: [un, une], category: determinant, available_from_rule: R01, forms: {m.sg: un, f.sg: o}}
 - {id: W0023, lemma: frate, translations: [frère], category: nom, gender: m, available_from_rule: R02, forms: {sg.indef: frate, sg.def: fratele}}
 - {id: W0024, lemma: pâine, translations: [pain], category: nom, gender: f, available_from_rule: R02, forms: {sg.indef: pâine, sg.def: pâinea}}
+- {id: W0025, lemma: a munci, translations: [travailler], category: verbe, available_from_rule: R01, forms: {inf: a munci, pres.1sg: muncesc, pres.2sg: muncești, pres.3sg: muncește, pres.1pl: muncim, pres.2pl: munciți, pres.3pl: muncesc}}
+- {id: W0026, lemma: numeros, translations: [nombreux], category: adjectif, available_from_rule: R01, forms: {m.sg: numeros, f.sg: numeroasă}}

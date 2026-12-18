@@ -4,6 +4,12 @@ export type RuleId = string; // R01
 export type WordId = string; // W0001
 export type ExerciseId = string; // E00001
 
+export interface Table {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface Rule {
   id: RuleId;
   title: string;
@@ -11,7 +17,8 @@ export interface Rule {
   order: number;
   prerequisites: RuleId[];
   explanation: string;
-  forms_table: { caption?: string; headers: string[]; rows: string[][] };
+  forms_table: Table;
+  more_tables?: Table[];
   exceptions: string[];
   typical_errors: { wrong: string; right: string; why: string }[];
   examples: { ro: string; fr: string; note?: string }[];

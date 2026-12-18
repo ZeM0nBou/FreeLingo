@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://freelingo.local/schemas/review-feedback.schema.json",
+  "title": "Retours de relecture humaine (exportés par la page de relecture)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "schema_version", "language", "exported_at", "items"],
+  "properties": {
+    "format": { "const": "freelingo-relecture" },
+    "schema_version": { "const": 1 },
+    "language": { "$ref": "common.schema.json#/$defs/language" },
+    "exported_at": { "$ref": "common.schema.json#/$defs/iso_datetime" },
+    "content_version": { "type": "string" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["exercise_id", "verdict", "ro"],
+        "properties": {
+          "exercise_id": { "$ref": "common.schema.json#/$defs/exercise_id" },
+          "verdict": { "enum": ["ok", "a_corriger"] },
+          "comment": { "type": "string" },
+          "ro": {
+            "$ref": "common.schema.json#/$defs/nonempty_text",
+            "description": "Phrase roumaine relue : si elle a changé depuis, le retour est ignoré."
+          }
+        }
+      }
+    }
+  }
+}

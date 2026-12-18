@@ -28,6 +28,10 @@ jobs:
         run: pip install -r pipeline/requirements.txt
       - name: Tests du pipeline
         run: python3 -m pytest pipeline/tests -q
+      - name: Validation du contenu (lexique de référence compris)
+        run: |
+          python3 pipeline/lexicon.py --fetch
+          python3 pipeline/validate.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

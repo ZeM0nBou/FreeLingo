@@ -46,10 +46,11 @@ FreeLingo/
 │   ├── requirements.txt          ✅
 │   ├── tests/                    ✅ pytest
 │   ├── validate.py               (ét. 3) schémas, lexique, accords, règle visée, ș/ț, doublons
-│   ├── back_translate.py         (ét. 3) Google Translation : facultatif, cache, plafond mensuel
+│   ├── back_translate.py         contre-traduction facultative (LibreTranslate), cache, plafond mensuel
 │   ├── build.py                  (ét. 3) → app/public/content/content.json, exercices `valide` seulement
 │   ├── review_page.py            (ét. 3) → page de relecture remplissable, retours exportés en JSON
-│   ├── lexicon/                  (ét. 3) extrait du lexique de référence, avec la date et la source
+│   ├── lexicon.py                téléchargement et interrogation du lexique de référence (cache non commité)
+│   ├── apply_review.py           relit les retours de la page de relecture humaine
 │   └── cache/                    ignoré par git
 └── app/                          (ét. 2)
     ├── package.json, vite.config.ts, index.html
@@ -141,4 +142,12 @@ Les clés sont en minuscules et séparées par des points :
 - `noindex` dans les pages et un `robots.txt` qui refuse l'indexation.
 
 ### Réseau (environnement cloud de Claude Code)
-`kaikki.org` et `dexonline.ro` ne sont pas autorisés par défaut dans la session cloud. À l'étape 3, Claude proposera de les autoriser : une demande de validation s'affiche, et l'utilisateur accepte ou refuse. Sinon, il faudra déposer l'extrait de lexique dans `pipeline/lexicon/`. En attendant, aucun mot n'est considéré comme vérifié dans le lexique.
+### Lexique de référence (étape 3)
+`kaikki.org` et `dexonline.ro` ne sont pas joignables depuis la session cloud. On utilise donc deux sources libres, servies par npm et PyPI, qui le sont :
+- **rospell** (paquet npm `dictionary-ro`, dictionnaire Hunspell de LibreOffice et Firefox) : la forme existe-t-elle en roumain ?
+- **table de lemmes de spaCy** (paquet PyPI `spacy-lookups-data`, MIT, 300 000 formes) : à quel mot de base se rattache la forme (*băieții* → *băiat*) ?
+
+`pipeline/lexicon.py --fetch` les télécharge dans `pipeline/cache/lexicon/` en vérifiant leur empreinte SHA-256, et note la date et la source. Rien n'est commité (licences et taille). Limites connues : rospell ne connaît pas certains mots familiers (*tati*), et la table de lemmes se trompe sur quelques mots courts ambigus (*o*, *să*). On ne vérifie donc le rattachement que pour les noms, verbes et adjectifs. Une forme absente donne `lexicon: echec`, et l'exercice part en relecture.
+
+### Ce que vérifie `validate.py`
+Structure (schémas, ids, registre, ș/ț), vocabulaire autorisé et disponible à la règle, cohérence de l'exercice (trou, étiquettes, bon choix unique), règle visée présente, accords simples (*un*/*o* et genre, adjectif et nom, sujet et verbe, verbe après *să*), doublons, `diacritics_strict`, lexique, contre-traduction. Les accords sont contrôlés par des règles simples : ils repèrent les erreurs grossières, pas toutes les fautes. La relecture (sous-agent puis humaine) reste nécessaire.

@@ -48,34 +48,13 @@
       "description": "Explication en français (Markdown simple)."
     },
     "forms_table": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "headers",
-        "rows"
-      ],
-      "properties": {
-        "caption": {
-          "type": "string"
-        },
-        "headers": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string"
-          }
-        },
-        "rows": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string"
-            }
-          }
-        }
+      "$ref": "#/$defs/table"
+    },
+    "more_tables": {
+      "type": "array",
+      "description": "Tableaux supplémentaires (par exemple un tableau par genre pour les pluriels).",
+      "items": {
+        "$ref": "#/$defs/table"
       }
     },
     "exceptions": {
@@ -183,6 +162,39 @@
       "items": {
         "type": "string",
         "pattern": "^[a-z0-9_]+$"
+      }
+    }
+  },
+  "$defs": {
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headers",
+        "rows"
+      ],
+      "properties": {
+        "caption": {
+          "type": "string"
+        },
+        "headers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       }
     }
   }
