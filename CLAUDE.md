@@ -82,7 +82,7 @@ Types d'exercice : choix multiple, phrase à trou, mots à remettre dans l'ordre
 - Rappel discret si le dernier export date de plus de 30 jours.
 - Plusieurs profils locaux, sans mot de passe.
 - Toutes les règles sont accessibles. Une règle dont les prérequis ne sont pas acquis est signalée comme « pas encore de ton niveau », sans être bloquée.
-- Une règle est **acquise** à 80 % de réussite sur ses 20 dernières réponses. Une règle acquise depuis longtemps est revérifiée de temps en temps par quelques exercices rapides.
+- Une règle est **acquise** après au moins 24 réponses (3 séances de 8) avec au moins 80 % de réussite sur les 16 dernières (les 2 dernières séances). Une règle acquise depuis longtemps est revérifiée de temps en temps par quelques exercices rapides.
 - FSRS planifie les révisions. Une révision sert **un autre exercice de la même règle**, pour éviter l'apprentissage par cœur. Les règles au taux d'erreur élevé reviennent plus souvent. Pas de plafond quotidien.
 - Écran de statistiques : réussite par règle, exercices à revoir aujourd'hui, et une **progression globale rapportée aux niveaux européens** (A1, A2…). Elle indique la part du programme de grammaire couverte à chaque niveau, sans prétendre certifier un niveau.
 

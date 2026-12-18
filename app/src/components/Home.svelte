@@ -2,9 +2,8 @@
   /** Accueil : profil, révisions du jour, liste des règles avec la maîtrise de chacune. */
   import type { Rule } from '../lib/content/types';
   import type { RuleMastery } from '../lib/progress';
-  import { MASTERY_WINDOW } from '../lib/progress';
   import type { RuleStats } from '../lib/stats';
-  import RuleBubble from './RuleBubble.svelte';
+  import RuleProgress from './RuleProgress.svelte';
 
   let {
     rules,
@@ -77,28 +76,21 @@
       {#if stats.get(rule.id)?.needsRefresh}<span class="rafraichir">À rafraîchir</span>{/if}
       {#if stats.get(rule.id)?.dueToday}<span class="due">{stats.get(rule.id)?.dueToday} à revoir</span>{/if}
     </p>
-    <div class="titre-pastille">
-      <h2>{rule.title}</h2>
-      <RuleBubble total={stats.get(rule.id)?.total ?? 0} rate={m?.rate ?? 0} />
-    </div>
+    <h2>{rule.title}</h2>
     {#if manque.length}
       <p class="niveau">Pas encore de ton niveau : il vaut mieux voir d'abord {manque.map((r) => `« ${r.title} »`).join(', ')}.</p>
     {/if}
-    {#if m && m.count > 0}
-      <div class="jauge" aria-hidden="true"><div style:width="{m.rate * 100}%"></div></div>
-      <p class="muted petit">
-        {Math.round(m.rate * 100)} % de réussite sur tes {m.count} dernière{m.count > 1 ? 's' : ''} réponse{m.count > 1 ? 's' : ''}
-        {#if !m.acquired && m.count < MASTERY_WINDOW}(il en faut {MASTERY_WINDOW} pour juger){/if}
-      </p>
+    {#if m && m.total > 0}
+      <RuleProgress {m} />
     {/if}
     {#if n === 0}
       <p class="muted petit">Exercices en préparation.</p>
     {/if}
     <div class="pile">
       <button type="button" class="principal" onclick={() => onOpen(rule.id)}>
-        {m && m.count > 0 ? 'Relire la fiche' : 'Commencer la leçon'}
+        {m && m.total > 0 ? 'Relire la fiche' : 'Commencer la leçon'}
       </button>
-      {#if m && m.count > 0 && n > 0}
+      {#if m && m.total > 0 && n > 0}
         <button type="button" class="secondaire" onclick={() => onPractice(rule.id)}>S'entraîner directement</button>
       {/if}
     </div>
@@ -122,9 +114,5 @@
   .entete { margin: 0 0 6px; }
   .acquise { font-size: 0.85rem; font-weight: 700; color: var(--vert); }
   .niveau { background: var(--jaune-clair); border-radius: 10px; padding: 8px 10px; font-size: 0.95rem; }
-  .jauge { height: 10px; border-radius: 999px; background: var(--bord); overflow: hidden; margin: 8px 0 4px; }
-  .jauge div { height: 100%; background: var(--vert); }
   .petit { font-size: 0.9rem; }
-  .titre-pastille { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .titre-pastille h2 { margin: 0; }
 </style>

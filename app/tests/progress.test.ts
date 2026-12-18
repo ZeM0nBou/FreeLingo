@@ -12,29 +12,32 @@ function answers(n: number, correctEvery: (i: number) => boolean, hint = false):
 }
 
 describe('maîtrise d’une règle', () => {
-  it('pas acquise sans assez de réponses', () => {
-    const m = ruleMastery('R02', answers(10, () => true));
+  it('pas acquise avant 3 séances (24 réponses), même sans faute', () => {
+    const m = ruleMastery('R02', answers(23, () => true));
     expect(m.acquired).toBe(false);
     expect(m.rate).toBe(1);
+    expect(m.total).toBe(23);
   });
 
-  it('acquise à 80 % sur les 20 dernières', () => {
-    const m = ruleMastery('R02', answers(20, (i) => i % 5 !== 0)); // 16/20
-    expect(m.rate).toBe(0.8);
+  it('acquise à 24 réponses avec 80 % sur les 16 dernières', () => {
+    // les 8 premières fausses ne comptent pas ; puis 13 justes sur 16
+    const m = ruleMastery('R02', answers(24, (i) => i >= 8 && ![9, 14, 20].includes(i)));
+    expect(m.count).toBe(16);
+    expect(m.rate).toBe(13 / 16);
     expect(m.acquired).toBe(true);
   });
 
-  it('ne regarde que les 20 dernières réponses', () => {
-    const old = answers(20, () => false);
-    const recent = answers(40, () => true).slice(20);
-    expect(ruleMastery('R02', [...old, ...recent]).acquired).toBe(true);
+  it('pas acquise sous 80 % sur les 2 dernières séances', () => {
+    const m = ruleMastery('R02', answers(24, (i) => i < 8 || i % 4 !== 0)); // 12/16
+    expect(m.rate).toBe(0.75);
+    expect(m.acquired).toBe(false);
   });
 
   it('les réponses aidées ne suffisent pas', () => {
-    expect(ruleMastery('R02', answers(20, () => true, true)).acquired).toBe(false);
+    expect(ruleMastery('R02', answers(24, () => true, true)).acquired).toBe(false);
   });
 
   it('ignore les autres règles', () => {
-    expect(ruleMastery('R03', answers(20, () => true)).count).toBe(0);
+    expect(ruleMastery('R03', answers(24, () => true)).total).toBe(0);
   });
 });

@@ -115,7 +115,8 @@ Les clés sont en minuscules et séparées par des points :
 - Tant qu'il n'y a que le roumain, le contenu reste à plat dans `content/`. On le déplacera dans `content/ro/` quand une deuxième langue arrivera. Les ids ne changeront pas.
 
 ### Maîtrise d'une règle et niveaux européens
-- Une règle est **acquise** à au moins 80 % de réussite sur ses 20 dernières réponses, dont au moins 10 sans aide.
+- Une règle est **acquise** après au moins 24 réponses (3 séances de 8), avec au moins 80 % de réussite sur les 16 dernières (les 2 dernières séances), dont au moins 8 justes sans aide.
+- Affichage : une barre en 3 segments pour les exercices faits (jusqu'à 24), puis une barre de réussite sur les 16 dernières réponses avec un trait à 80 %.
 - **Fraîcheur** : la mémoire FSRS des exercices de la règle sert d'indicateur. Quand la probabilité moyenne de rappel d'une règle acquise passe sous 85 %, l'accueil la marque « À rafraîchir ». Ses exercices dus reviennent dans les révisions du jour.
 - **Niveau d'une règle** : `level` (A1, A2…). Si les prérequis ne sont pas acquis, l'appli l'indique sans bloquer.
 - **Progression globale** : pour chaque niveau, le nombre de règles acquises sur le nombre de règles de ce niveau dans le programme. C'est une mesure de la grammaire couverte, pas un niveau officiel, et l'écran le dit.
@@ -149,6 +150,12 @@ Les clés sont en minuscules et séparées par des points :
   2. `navigator.storage.persist()`, que Chrome accorde en général à une PWA installée sur Android, ce qui la protège du nettoyage automatique ;
   3. l'export manuel, avec un rappel au-delà de 30 jours.
 - Plus tard, en option : un envoi automatique vers le serveur de l'utilisateur, branché sur l'interface `ProgressStore`. Il est hors périmètre pour l'instant.
+
+### Hors ligne et installation (étape 7)
+- `vite-plugin-pwa` (mode `generateSW`) : le service worker met en cache l'appli, les icônes et `content.json`. Après la première ouverture, tout fonctionne sans réseau. La page de relecture n'est pas mise en cache.
+- Mise à jour : `registerType: 'prompt'`. Quand une nouvelle version (code ou contenu) est prête, l'accueil affiche « Mettre à jour » ; rien ne se recharge en pleine séance. L'appli vérifie les mises à jour toutes les heures si elle reste ouverte.
+- Installation : manifeste (`display: standalone`, icônes 192, 512 et « maskable »). Sur Android, Chrome propose l'installation ; l'accueil affiche aussi un bouton « Installer » quand le navigateur le permet. Icônes générées par `node app/scripts/icons.cjs`.
+- `navigator.storage.persist()` est demandé au démarrage.
 
 ### Mise en ligne de test
 - Un workflow GitHub Actions construit l'appli et la publie sur GitHub Pages. Le dépôt étant public, Pages est gratuit.

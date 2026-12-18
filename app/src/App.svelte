@@ -11,6 +11,7 @@
   import { downloadExport, needsExportReminder } from './lib/backup';
   import { buildReviewSession, buildRuleSession } from './lib/session';
   import { speechNotice } from './lib/speech.svelte';
+  import { applyUpdate, install, promptInstall, pwa, startPwa } from './lib/pwa.svelte';
   import { ruleMastery, type RuleMastery } from './lib/progress';
   import { dueCards } from './lib/srs/srs';
   import { lastSeenMap, levelStats, ruleStats, type RuleStats } from './lib/stats';
@@ -77,6 +78,7 @@
       content = await loadContent();
       await loadProfiles(localStorage.getItem(CURRENT_PROFILE_KEY));
       void requestPersistentStorage();
+      startPwa();
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
     }
@@ -156,6 +158,18 @@
 {:else if !content || !profile}
   <p class="muted chargement">Chargement…</p>
 {:else if view.name === 'accueil'}
+  {#if pwa.updateReady}
+    <p class="bandeau">
+      Une nouvelle version de l'appli (ou de nouveaux exercices) est prête.
+      <button type="button" class="principal petit-bouton" onclick={applyUpdate}>Mettre à jour</button>
+    </p>
+  {/if}
+  {#if install.available}
+    <p class="bandeau">
+      Installe FreeLingo sur ton écran d'accueil pour l'ouvrir comme une appli, même sans réseau.
+      <button type="button" class="secondaire petit-bouton" onclick={promptInstall}>Installer</button>
+    </p>
+  {/if}
   <Home
     {rules}
     {mastery}
@@ -250,6 +264,8 @@
 {/if}
 
 <style>
+  .bandeau { background: var(--bleu-clair); border: 1px solid var(--bleu); border-radius: 12px; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+  .petit-bouton { width: auto; padding: 8px 14px; }
   .accueil { width: 100%; margin-top: 10px; }
   .avis {
     position: fixed;
