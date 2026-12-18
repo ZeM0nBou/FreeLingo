@@ -104,7 +104,7 @@
 <style>
   .petit { font-size: 0.9rem; }
   .exemples li, .erreurs li { margin-bottom: 10px; }
-  .barre { text-decoration: line-through; color: var(--rouge); }
+  .barre { border: 2px solid var(--rouge); border-radius: 6px; padding: 0 4px; }
   .api { font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; white-space: nowrap; }
   details { border-bottom: 1px solid var(--bord); padding: 8px 0; }
   summary { cursor: pointer; font-weight: 600; color: var(--bleu); min-height: 32px; }

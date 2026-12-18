@@ -33,11 +33,27 @@
   let flagOpen = $state(false);
   let comment = $state('');
   const ok = $derived(result.correct || overridden);
+
+  // Sur ordinateur : « Entrée » passe à l'exercice suivant.
+  let nextButton: HTMLButtonElement | undefined = $state();
+  $effect(() => {
+    nextButton?.focus({ preventScroll: true });
+  });
+  function onKeydown(e: KeyboardEvent) {
+    if (e.key !== 'Enter' || e.repeat) return;
+    const t = e.target as HTMLElement | null;
+    // Laisser faire les champs et les boutons (un bouton réagit déjà à « Entrée »).
+    if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.tagName === 'BUTTON')) return;
+    e.preventDefault();
+    onNext();
+  }
   // Réponse de référence à afficher : la phrase complète pour les exercices à trou ou à choix
   const fullSentence = $derived(
     exercise.type === 'traduction_ro_fr' ? exercise.fr : exercise.ro,
   );
 </script>
+
+<svelte:window onkeydown={onKeydown} />
 
 <div class="retour carte" class:juste={ok} class:faux={!ok} role="status" aria-live="polite">
   {#if overridden}
@@ -71,7 +87,7 @@
     <button type="button" class="lien" onclick={onShowRule}>Revoir la fiche</button>
   {/if}
 
-  <button type="button" class="principal suivant" onclick={onNext}>{last ? 'Voir le bilan' : 'Continuer'}</button>
+  <button type="button" class="principal suivant" bind:this={nextButton} onclick={onNext}>{last ? 'Voir le bilan' : 'Continuer'}</button>
 
   <div class="ligne actions">
     {#if !ok}
@@ -107,9 +123,9 @@
   .faux .titre { color: var(--rouge); }
   .diff { font-size: 1.15rem; margin: 6px 0; }
   .etiq { display: block; font-size: 0.85rem; color: var(--discret); }
-  .mauvais { background: var(--rouge); color: #fff; border-radius: 4px; padding: 0 4px; text-decoration: line-through; }
+  .mauvais { border: 2px solid var(--rouge); border-radius: 6px; padding: 0 4px; }
   .manquant { background: var(--vert); color: #fff; border-radius: 4px; padding: 0 4px; font-weight: 700; }
-  @media (prefers-color-scheme: dark) { .mauvais, .manquant { color: #10141c; } }
+  @media (prefers-color-scheme: dark) { .manquant { color: #10141c; } }
   .pourquoi { margin-bottom: 4px; }
   .suivant { margin-top: 16px; }
   .actions { justify-content: center; margin-top: 6px; }
