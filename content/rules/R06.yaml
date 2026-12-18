@@ -1,0 +1,126 @@
+id: R06
+title: "Les possessifs : mama mea, tatăl meu"
+level: A1
+order: 6
+prerequisites: [R02, R03, R04]
+review_status: a_relire
+glossary_terms: [possessif, article_defini, genre, accord, pluriel]
+explanation: |
+  Pour dire « mon », « ta », « nos »…, le roumain fait trois choses différentes du français :
+
+  - Le possessif se place **après** le nom : *mama mea* (ma mère), mot à mot « la mère mienne ».
+  - Le nom garde son **article défini collé** : *mama*, *tatăl*, *casa* (et non *mamă*, *tată*, *casă*).
+  - Le possessif s'accorde avec la **chose possédée** (son genre et son nombre), comme en français : *tatăl meu* (mon père), *mama mea* (ma mère), *frații mei* (mes frères), *surorile mele* (mes sœurs).
+
+  Pour moi, toi, nous et vous, il y a quatre formes : masculin singulier, féminin singulier, masculin pluriel, féminin pluriel. Les noms **neutres** suivent la règle habituelle : comme un masculin au singulier (*telefonul meu*), comme un féminin au pluriel (*telefoanele mele*).
+
+  **Attention à « son », « sa », « leur ».** Dans la langue courante, on utilise **lui** (de lui), **ei** (d'elle) et **lor** (d'eux, d'elles), qui ne changent jamais. Ici, c'est le **possesseur** qui compte, pas la chose possédée :
+
+  - *casa lui* : sa maison (la maison de lui) ;
+  - *casa ei* : sa maison (la maison d'elle) ;
+  - *casa lor* : leur maison.
+
+  Le français dit « sa maison » dans les deux premiers cas ; le roumain, lui, précise si c'est un homme ou une femme qui la possède.
+
+  Pour le vouvoiement, on utilise *dumneavoastră*, qui ne change pas : *casa dumneavoastră* (votre maison, en vouvoyant une personne).
+forms_table:
+  caption: "Les possessifs : la forme dépend de la chose possédée (les neutres suivent le masculin au singulier, le féminin au pluriel)"
+  ro_columns: [1, 2, 3, 4]
+  headers: [Possesseur, "tatăl… (m. sg.)", "mama… (f. sg.)", "frații… (m. pl.)", "surorile… (f. pl.)"]
+  rows:
+    - [moi, meu, mea, mei, mele]
+    - [toi, tău, ta, tăi, tale]
+    - ["lui (un homme)", lui, lui, lui, lui]
+    - ["elle (une femme)", ei, ei, ei, ei]
+    - [nous, nostru, noastră, noștri, noastre]
+    - ["vous (plusieurs)", vostru, voastră, voștri, voastre]
+    - ["eux, elles", lor, lor, lor, lor]
+more_tables:
+  - caption: La famille avec les possessifs
+    ro_columns: [0]
+    headers: [Roumain, Français]
+    rows:
+      - [tatăl meu, mon père]
+      - [mama mea, ma mère]
+      - [părinții mei, mes parents]
+      - [fratele meu, mon frère]
+      - [frații mei, mes frères]
+      - [sora mea, ma sœur]
+      - [surorile mele, mes sœurs]
+      - [fiul meu, mon fils]
+      - [fiica mea, ma fille]
+      - [copiii mei, mes enfants]
+      - [bunicul meu, mon grand-père]
+      - [bunica mea, ma grand-mère]
+      - [bunicii mei, mes grands-parents (ou mes grands-pères)]
+  - caption: Un même nom, des possesseurs différents
+    ro_columns: [0, 2]
+    headers: [Roumain, Français, Avec une fille (féminin)]
+    rows:
+      - [băiatul meu, mon garçon, fata mea]
+      - [băiatul tău, ton garçon, fata ta]
+      - [băiatul lui, son garçon (à lui), fata lui]
+      - [băiatul ei, son garçon (à elle), fata ei]
+      - [băiatul nostru, notre garçon, fata noastră]
+      - [băiatul vostru, votre garçon, fata voastră]
+      - [băiatul lor, leur garçon, fata lor]
+  - caption: Les neutres
+    ro_columns: [0, 1]
+    headers: [Singulier (comme un masculin), Pluriel (comme un féminin), Traduction]
+    rows:
+      - [telefonul meu, telefoanele mele, "mon téléphone, mes téléphones"]
+      - [scaunul tău, scaunele tale, "ta chaise, tes chaises"]
+      - [orașul nostru, orașele noastre, "notre ville, nos villes"]
+exceptions:
+  - "Pour dire « c'est à moi », on ajoute un petit mot devant le possessif : *al* (masculin ou neutre singulier), *a* (féminin singulier), *ai* (masculin pluriel), *ale* (féminin ou neutre pluriel). *Cartea este a mea.* (Le livre est à moi.) *Un prieten al meu* (un de mes amis). Ce point sera repris dans une prochaine règle."
+  - "On trouve aussi *său*, *sa*, *săi*, *sale* pour « son, sa, ses ». Ils s'emploient surtout à l'écrit ; à l'oral, *lui* et *ei* sont bien plus courants."
+  - "Langue familière : avec quelques noms de la famille, le possessif se colle au nom avec un trait d'union : *maică-mea* (ma mère), *soră-mea* (ma sœur), *frate-miu* (mon frère). Ces formes sont fréquentes à l'oral, mais *mama mea*, *sora mea*, *fratele meu* sont toujours justes."
+  - "*Tată* (père) prend l'article *-l* : *tatăl meu*. Dans le langage de tous les jours, *tata* veut aussi dire « papa » : *Tata e acasă.* (Papa est à la maison.)"
+typical_errors:
+  - wrong: mea mama
+    right: mama mea
+    why: "Le possessif se place après le nom."
+  - wrong: mamă mea
+    right: mama mea
+    why: "Le nom prend l'article défini collé : mamă devient mama."
+  - wrong: mama meu
+    right: mama mea
+    why: "Le possessif s'accorde avec la chose possédée : mama est féminin, donc mea."
+  - wrong: copiii meu
+    right: copiii mei
+    why: "Copiii est un masculin pluriel : le possessif prend la forme mei."
+  - wrong: "casa lui (pour parler de la maison d'une femme)"
+    right: casa ei
+    why: "Lui et ei dépendent du possesseur : ei pour une femme, lui pour un homme."
+examples:
+  - ro: Mama mea este acasă.
+    fr: Ma mère est à la maison.
+  - ro: Fratele meu are doi copii.
+    fr: Mon frère a deux enfants.
+  - ro: Unde sunt cheile tale?
+    fr: Où sont tes clés ?
+  - ro: Casa lor este mare.
+    fr: Leur maison est grande.
+  - ro: Prietenii noștri vin mâine.
+    fr: Nos amis viennent demain.
+pronunciation:
+  - grapheme: mea
+    simple: "m + « éa » glissé, en une seule syllabe"
+    ipa: me̯a
+    example: mea
+  - grapheme: ău
+    simple: "le « e » de « petit » suivi d'un « ou » glissé, en une seule syllabe"
+    ipa: əw
+    example: tău
+  - grapheme: meu
+    simple: "m + « é » suivi d'un « ou » glissé, en une seule syllabe : « méou »"
+    ipa: mew
+    example: meu
+  - grapheme: -ștri
+    simple: "« noch-tri » : après tr, le i final s'entend nettement"
+    ipa: ˈnoʃ.tri
+    example: noștri
+  - grapheme: iii
+    simple: "copii (des enfants) se dit « ko-pi », en deux syllabes ; copiii (les enfants) se dit « ko-pi-yi », en trois syllabes"
+    ipa: koˈpi.ji
+    example: copiii

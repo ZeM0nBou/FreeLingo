@@ -1,0 +1,115 @@
+id: R07
+title: "Le passé composé : am mâncat"
+level: A2
+order: 7
+prerequisites: [R01]
+review_status: a_relire
+glossary_terms: [passe_compose, auxiliaire, participe, personne]
+explanation: |
+  Le passé composé roumain ressemble beaucoup au français : un petit verbe (l'**auxiliaire**) plus le **participe passé** : *am mâncat* (j'ai mangé). C'est le temps du passé le plus utilisé à l'oral.
+
+  **Trois différences avec le français :**
+
+  - **Toujours « avoir », jamais « être ».** *Am mers* (je suis allé), *a venit* (il est venu), *am fost* (j'ai été).
+  - **Le participe ne s'accorde jamais.** *Ea a venit* (elle est venue), *ei au plecat* (ils sont partis) : le participe ne change pas.
+  - **L'auxiliaire est une forme courte d'*a avea*.** Il ressemble au présent, mais trois formes diffèrent : **a** (et non *are*), **am** pour « nous » (et non *avem*), **ați** (et non *aveți*).
+
+  **Former le participe** à partir de l'infinitif :
+
+  - verbes en **-a** → **-at** : *a lucra* → *lucrat*, *a mânca* → *mâncat* ;
+  - verbes en **-i** → **-it** : *a citi* → *citit*, *a dormi* → *dormit* ; en **-î** → **-ât** : *a coborî* → *coborât* (descendre) ;
+  - verbes en **-ea** → **-ut** : *a avea* → *avut*, *a putea* → *putut* ;
+  - verbes en **-e** → **-ut**, **-s** ou parfois **-t** : *a face* → *făcut*, mais *a merge* → *mers*, *a scrie* → *scris*, *a rupe* → *rupt* (casser). Il faut les apprendre.
+
+  Quelques participes très courants sont irréguliers : *a fi* → **fost**, *a vedea* → **văzut**, *a bea* → **băut**, *a vrea* → **vrut**, *a ști* → **știut**.
+
+  La négation se met devant l'auxiliaire : *Nu am mâncat.* À l'oral, on contracte souvent : *N-am mâncat.* (Je n'ai pas mangé.) *N-a venit.* (Il n'est pas venu.)
+forms_table:
+  caption: L'auxiliaire change, le participe reste le même
+  ro_columns: [1, 2, 3]
+  headers: [Personne, Auxiliaire, a lucra (travailler), a merge (aller)]
+  rows:
+    - [eu, am, am lucrat, am mers]
+    - [tu, ai, ai lucrat, ai mers]
+    - ["el, ea", "**a**", "**a** lucrat", "**a** mers"]
+    - [noi, "**am**", "**am** lucrat", "**am** mers"]
+    - [voi, "**ați**", "**ați** lucrat", "**ați** mers"]
+    - ["ei, ele", au, au lucrat, au mers]
+more_tables:
+  - caption: Auxiliaire du passé et présent d'a avea
+    ro_columns: [1, 2]
+    headers: [Personne, Passé composé, Présent d'a avea]
+    rows:
+      - [eu, am mâncat, am]
+      - [tu, ai mâncat, ai]
+      - ["el, ea", "**a** mâncat", "**are**"]
+      - [noi, "**am** mâncat", "**avem**"]
+      - [voi, "**ați** mâncat", "**aveți**"]
+      - ["ei, ele", au mâncat, au]
+  - caption: Participes à connaître
+    ro_columns: [0, 1]
+    headers: [Infinitif, Participe, Français]
+    rows:
+      - [a fi, fost, être]
+      - [a avea, avut, avoir]
+      - [a face, făcut, faire]
+      - [a merge, mers, aller]
+      - [a veni, venit, venir]
+      - [a vedea, văzut, voir]
+      - [a mânca, mâncat, manger]
+      - [a bea, băut, boire]
+      - [a scrie, scris, écrire]
+      - [a citi, citit, lire]
+      - [a dormi, dormit, dormir]
+      - [a spune, spus, dire]
+      - [a lua, luat, prendre]
+      - [a pleca, plecat, partir]
+exceptions:
+  - "Les verbes qui se conjuguent avec « être » en français (aller, venir, partir, rester…) prennent aussi *a avea* en roumain : *am plecat* (je suis parti), *am rămas* (je suis resté)."
+  - "Le pronom sujet est souvent omis, comme au présent : *Am mâncat.* (J'ai mangé, ou Nous avons mangé : le contexte décide.)"
+  - "*Am* sert pour « je » et pour « nous » : *am mers* veut dire « je suis allé » ou « nous sommes allés ». On ajoute *eu* ou *noi* si ce n'est pas clair."
+  - "Le roumain a d'autres temps du passé (imparfait, passé simple), plus rares à l'oral ; ils viendront plus tard."
+typical_errors:
+  - wrong: Sunt mers acasă.
+    right: Am mers acasă.
+    why: "Le roumain forme toujours le passé composé avec a avea, même pour aller, venir, partir."
+  - wrong: Ea a venită.
+    right: Ea a venit.
+    why: "Le participe ne s'accorde jamais : venit reste venit."
+  - wrong: El are lucrat.
+    right: El a lucrat.
+    why: "À la 3e personne du singulier, l'auxiliaire est a, pas are."
+  - wrong: Noi avem mâncat.
+    right: Noi am mâncat.
+    why: "Pour « nous », l'auxiliaire est am, pas avem."
+  - wrong: Am vedeat.
+    right: Am văzut.
+    why: "A vedea a un participe irrégulier : văzut."
+examples:
+  - ro: Ieri am lucrat mult.
+    fr: Hier, j'ai beaucoup travaillé.
+  - ro: Copiii au mâncat tot.
+    fr: Les enfants ont tout mangé.
+  - ro: Ea a venit acasă.
+    fr: Elle est venue à la maison.
+  - ro: Ați fost la bunici?
+    fr: Vous êtes allés chez les grands-parents ?
+  - ro: N-am văzut filmul.
+    fr: Je n'ai pas vu le film.
+pronunciation:
+  - grapheme: ați
+    simple: "« atz » : le ț se dit « ts » et le i final s'entend à peine"
+    ipa: at͡sʲ
+    example: ați
+  - grapheme: au
+    simple: "une seule syllabe : « aou » glissé"
+    ipa: aw
+    example: au mâncat
+  - grapheme: â
+    simple: "pas d'équivalent en français : un « i » prononcé avec la langue tirée vers l'arrière (même son que î)"
+    ipa: ɨ
+    example: mâncat
+  - grapheme: n-am
+    simple: "on prononce d'un seul coup : « nam »"
+    ipa: nam
+    example: N-am văzut.

@@ -1,0 +1,98 @@
+id: R08
+title: "Le futur : o să merg, voi merge"
+level: A2
+order: 8
+prerequisites: [R05]
+review_status: a_relire
+glossary_terms: [futur, subjonctif, infinitif, auxiliaire, registre]
+explanation: |
+  Le roumain a deux façons courantes de parler du futur. Elles veulent dire la même chose.
+
+  **1. À l'oral : *o să* + le subjonctif.** C'est la forme de tous les jours. Le petit mot **o** ne change jamais, et le verbe prend la forme qu'il a après *să* (voir la règle sur le subjonctif) : *o să merg* (j'irai), *o să meargă* (il ira).
+
+  **2. À l'écrit ou dans un registre soutenu : *voi, vei, va, vom, veți, vor* + l'infinitif sans *a*.** *Voi merge* (j'irai), *va merge* (il ira). On l'entend aussi à l'oral, dans un ton plus sérieux : informations, discours, promesses.
+
+  Pour l'apprendre, retiens surtout **o să** : c'est ce que tu entendras en famille. Mais sache reconnaître *voi merge*.
+
+  Comme en français, on utilise aussi très souvent le **présent** pour un futur proche : *Mâine merg la bunica.* (Demain je vais chez grand-mère.)
+
+  La négation se place devant : *Nu o să plouă* ou, plus familier, *N-o să plouă* (il ne pleuvra pas) ; *Nu voi merge* (je n'irai pas).
+forms_table:
+  caption: Les deux futurs d'a merge (aller)
+  ro_columns: [1, 2]
+  headers: [Personne, "Oral : o să…", "Soutenu : voi…"]
+  rows:
+    - [eu, o să merg, voi merge]
+    - [tu, o să mergi, vei merge]
+    - ["el, ea", "o să **meargă**", va merge]
+    - [noi, o să mergem, vom merge]
+    - [voi, o să mergeți, veți merge]
+    - ["ei, ele", "o să **meargă**", vor merge]
+more_tables:
+  - caption: Quelques verbes au futur oral
+    ro_columns: [0, 1, 2]
+    headers: [Infinitif, Je…, Il/elle…, Français]
+    rows:
+      - [a fi, o să fiu, o să fie, être]
+      - [a avea, o să am, o să aibă, avoir]
+      - [a lucra, o să lucrez, o să lucreze, travailler]
+      - [a mânca, o să mănânc, o să mănânce, manger]
+      - [a veni, o să vin, o să vină, venir]
+      - [a face, o să fac, o să facă, faire]
+      - [a vedea, o să văd, o să vadă, voir]
+      - [a citi, o să citesc, o să citească, lire]
+  - caption: Le futur soutenu de a fi et a avea
+    ro_columns: [0, 1, 2]
+    headers: [Personne, a fi, a avea]
+    rows:
+      - [eu, voi fi, voi avea]
+      - [tu, vei fi, vei avea]
+      - ["el, ea", va fi, va avea]
+      - [noi, vom fi, vom avea]
+      - [voi, veți fi, veți avea]
+      - ["ei, ele", vor fi, vor avea]
+exceptions:
+  - "Attention au double sens de *voi* : c'est le pronom « vous » (*voi mergeți*, vous allez), mais aussi l'auxiliaire du futur pour « je » (*voi merge*, j'irai). Le verbe qui suit permet de les distinguer."
+  - "On entend aussi *am să merg*, *ai să mergi*, *are să meargă*… (même sens que *o să merg*)."
+  - "*O să* ne s'accorde pas : on dit *ea o să vină*, *ei o să vină*, jamais *ei or să vină* en langue standard."
+typical_errors:
+  - wrong: El o să merge.
+    right: El o să meargă.
+    why: "Après o să, le verbe prend la forme du subjonctif : à la 3e personne, merge devient meargă."
+  - wrong: O să sunt acasă.
+    right: O să fiu acasă.
+    why: "Après o să, a fi prend sa forme de subjonctif : să fiu."
+  - wrong: Voi să merg.
+    right: "Voi merge. (ou : O să merg.)"
+    why: "Voi est suivi de l'infinitif sans a ni să."
+  - wrong: Voi a merge.
+    right: Voi merge.
+    why: "Après voi, vei, va…, l'infinitif perd son a."
+examples:
+  - ro: Mâine o să plouă.
+    fr: Demain, il va pleuvoir.
+  - ro: O să vin la tine diseară.
+    fr: Je viendrai chez toi ce soir.
+  - ro: Copiii o să doarmă la bunica.
+    fr: Les enfants vont dormir chez grand-mère.
+  - ro: Vom vorbi mâine.
+    fr: Nous parlerons demain.
+  - ro: N-o să fie greu.
+    fr: Ce ne sera pas difficile.
+pronunciation:
+  - grapheme: o să
+    simple: "dit d'un seul souffle : « o-se », le ă comme le e de « petit »"
+    ipa: o sə
+    example: o să merg
+  - grapheme: va, vei
+    simple: "va comme en français ; vei se dit « vé-i » glissé en une syllabe, comme « vey »"
+    ipa: va / vej
+    example: vei merge
+  - grapheme: oa dans doarmă
+    simple: "« oua » glissé en une seule syllabe"
+    ipa: o̯a
+    example: doarmă
+  - grapheme: -eară
+    simple: "« éa » glissé en une syllabe, puis « re » avec le e de « petit »"
+    ipa: diˈse̯arə
+    example: diseară

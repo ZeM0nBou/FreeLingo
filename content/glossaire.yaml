@@ -54,3 +54,31 @@
   term: subjonctif
   simple: "Une forme du verbe introduite par să. Elle traduit souvent un infinitif français après un autre verbe : « je veux aller » se dit « je veux que j'aille »."
   example: "Vreau să merg. (Je veux aller.)"
+- id: possessif
+  term: possessif
+  simple: "Le mot qui dit à qui appartient une chose : « mon », « ta », « nos »… En roumain, il se place après le nom : mama mea (ma mère)."
+  example: "tatăl meu (mon père), casa noastră (notre maison)"
+- id: passe_compose
+  term: passé composé
+  simple: "Le temps du passé formé de deux mots : un petit verbe (l'auxiliaire) et le participe. En roumain, l'auxiliaire est toujours une forme d'« avoir »."
+  example: "am mâncat (j'ai mangé), a venit (il est venu)"
+- id: auxiliaire
+  term: auxiliaire
+  simple: "Un petit verbe qui aide à former un temps : « ai » dans « j'ai mangé ». En roumain, am, ai, a, am, ați, au pour le passé ; voi, vei, va… pour le futur."
+  example: "am lucrat (j'ai travaillé)"
+- id: participe
+  term: participe passé
+  simple: "La forme du verbe qui suit l'auxiliaire au passé composé : « mangé », « vu ». En roumain, elle ne s'accorde jamais."
+  example: "mâncat (mangé), văzut (vu), fost (été)"
+- id: futur
+  term: futur
+  simple: "Le temps qui parle de ce qui va arriver. En roumain, à l'oral : o să + subjonctif ; à l'écrit : voi, vei, va… + infinitif."
+  example: "o să merg (j'irai), voi merge (j'irai)"
+- id: registre
+  term: registre
+  simple: "La manière de parler selon la situation : familier (entre proches), courant (tous les jours) ou soutenu (à l'écrit, dans les discours)."
+  example: "o să merg (courant), voi merge (soutenu)"
+- id: pronom_complement
+  term: pronom complément
+  simple: "Un petit mot qui remplace la personne ou la chose sur qui porte l'action : « je **te** vois », « je **la** connais »."
+  example: "Te văd. (Je te vois.) O cunosc. (Je la connais.)"

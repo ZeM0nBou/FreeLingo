@@ -37,7 +37,7 @@ FreeLingo/
 │   └── relecture/                (ét. 3) pages HTML de relecture générées
 ├── content/                      source écrite à la main, en YAML
 │   ├── README.md                 ✅
-│   ├── rules/R01.yaml … R05.yaml (ét. 2 pour R02, ét. 4 pour les autres)
+│   ├── rules/R01.yaml … R09.yaml (ét. 2 pour R02, ét. 4 pour R01 à R05, après l'étape 7 pour R06 à R09)
 │   ├── words.yaml                (ét. 2) vocabulaire autorisé, environ 200 mots
 │   ├── glossaire.yaml            (ét. 2) termes techniques et explications simples
 │   ├── exercises/R02.yaml …      (ét. 2 puis 5)

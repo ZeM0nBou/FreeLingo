@@ -1,0 +1,111 @@
+id: R09
+title: "Les pronoms compléments : te văd, o sun"
+level: A2
+order: 9
+prerequisites: [R01, R03, R07]
+review_status: a_relire
+glossary_terms: [pronom_complement, genre, personne, auxiliaire]
+explanation: |
+  Pour dire « je **te** vois », « il **la** connaît », le roumain a de petits pronoms qui se placent, comme en français, **devant le verbe conjugué** : *Te văd.* (Je te vois.) *O cunosc.* (Je la connais.) Comme en français aussi, ils passent après le verbe quand on donne un ordre : *Ajută-mă!* (Aide-moi !)
+
+  Il y en a huit : *mă* (me), *te* (te), *îl* (le), *o* (la), *ne* (nous), *vă* (vous), *îi* (les, masculin), *le* (les, féminin). Voir le tableau.
+
+  Comme en français, « le » et « la » suivent le **genre du nom remplacé**, et un nom neutre se comporte comme un masculin au singulier, comme un féminin au pluriel : *Unde e telefonul? Nu-l găsesc.* (Je ne le trouve pas.) *Unde sunt cheile? Nu le găsesc.*
+
+  **Une particularité : *pe* devant une personne.** Quand le complément est une personne précise (un prénom, *mama*, *tine*…), le roumain met **pe** devant elle et **répète** le pronom : *O văd pe Ana.* (Je vois Ana.) *Îl ajut pe tata.* (J'aide papa.) Mot à mot : « je la vois, Ana ». Pour une chose, ni *pe* ni pronom : *Văd casa.* (Je vois la maison.)
+
+  **Au passé composé**, le pronom se colle à l'auxiliaire avec un trait d'union, et perd parfois une voyelle (*te*, *ne* et *le* restent entiers) : *m-ai văzut* (tu m'as vu), *te-am văzut* (je t'ai vu), *l-am văzut* (je l'ai vu). **Exception : *o* (la) se place après le participe** : *am văzut-o* (je l'ai vue).
+
+  **Après *nu* ou *să***, *îl* et *îi* perdent souvent leur *î* et se collent avec un trait d'union : *nu-l văd* (je ne le vois pas), *vreau să-l văd* (je veux le voir). Les formes complètes *nu îl văd*, *să îl văd* sont justes aussi.
+forms_table:
+  caption: Les pronoms compléments
+  ro_columns: [1]
+  headers: [Français, Roumain]
+  rows:
+    - [me, mă]
+    - [te, te]
+    - ["le (masculin, neutre)", îl]
+    - [la, o]
+    - [nous, ne]
+    - [vous, vă]
+    - ["les (masculin)", îi]
+    - ["les (féminin, neutre)", le]
+more_tables:
+  - caption: Au présent
+    ro_columns: [0]
+    headers: [Roumain, Français]
+    rows:
+      - ["Mă vezi?", "Tu me vois ?"]
+      - [Te iubesc., Je t'aime.]
+      - [Îl cunosc., Je le connais.]
+      - [O sun., Je l'appelle.]
+      - [Ne ajută., "Il nous aide (ou : ils nous aident)."]
+      - [Vă aștept., Je vous attends.]
+      - [Îi văd., Je les vois (des garçons).]
+      - [Le văd., Je les vois (des filles).]
+  - caption: Au passé composé (a vedea, voir)
+    ro_columns: [1]
+    headers: [Français, Roumain]
+    rows:
+      - [Tu m'as vu., M-ai văzut.]
+      - [Je t'ai vu., Te-am văzut.]
+      - [Je l'ai vu (lui)., L-am văzut.]
+      - [Je l'ai vue (elle)., "Am văzut-**o**."]
+      - [Il nous a vus., Ne-a văzut.]
+      - [Je vous ai vus., V-am văzut.]
+      - [Je les ai vus., I-am văzut.]
+      - [Je les ai vues., Le-am văzut.]
+  - caption: Avec pe devant une personne
+    ro_columns: [0]
+    headers: [Roumain, Français]
+    rows:
+      - [O sun pe mama., J'appelle maman.]
+      - [Îl aștept pe Mihai., J'attends Mihai.]
+      - [Îi iubesc pe copiii mei., J'aime mes enfants.]
+      - [Te ajut pe tine., C'est toi que j'aide.]
+exceptions:
+  - "*Te iubesc pe tine* insiste : « c'est toi que j'aime ». Sans insistance, *Te iubesc* suffit."
+  - "Avec *să*, le pronom se place entre *să* et le verbe : *Vreau să te văd.* (Je veux te voir.)"
+  - "À l'oral, *nu o* devient souvent *n-o* : *N-o cunosc.* (Je ne la connais pas.)"
+  - "Les pronoms « à moi, à toi… » (je **te** donne, je **lui** parle) sont différents ; ils viendront dans une prochaine règle."
+typical_errors:
+  - wrong: Iubesc te.
+    right: Te iubesc.
+    why: "Le pronom complément se place devant le verbe conjugué."
+  - wrong: Văd Ana.
+    right: O văd pe Ana.
+    why: "Devant une personne précise, on ajoute pe et on répète le pronom."
+  - wrong: O am văzut.
+    right: Am văzut-o.
+    why: "Au passé composé, o (la) se place après le participe, avec un trait d'union."
+  - wrong: "Unde e telefonul? Nu o găsesc."
+    right: "Unde e telefonul? Nu-l găsesc."
+    why: "Telefon est neutre, donc masculin au singulier : on le remplace par îl, qui devient -l après nu."
+examples:
+  - ro: Te sun mâine.
+    fr: Je t'appelle demain.
+  - ro: O văd pe Ana în fiecare zi.
+    fr: Je vois Ana tous les jours.
+  - ro: Unde e telefonul? Nu-l găsesc.
+    fr: Où est le téléphone ? Je ne le trouve pas.
+  - ro: El ne ajută mult.
+    fr: Il nous aide beaucoup.
+  - ro: L-am văzut ieri.
+    fr: Je l'ai vu hier.
+pronunciation:
+  - grapheme: mă, vă
+    simple: "le ă comme le e de « petit » : « me », « ve »"
+    ipa: mə / və
+    example: Mă vezi?
+  - grapheme: îl, îi
+    simple: "î : un « i » prononcé avec la langue tirée vers l'arrière ; îi se dit « î-i » glissé"
+    ipa: ɨl / ɨj
+    example: Îl cunosc.
+  - grapheme: te-am
+    simple: "dit en une seule syllabe : « tiam » glissé"
+    ipa: te̯am
+    example: Te-am văzut.
+  - grapheme: i-am
+    simple: "en une seule syllabe : « yam »"
+    ipa: jam
+    example: I-am văzut.
