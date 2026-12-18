@@ -385,8 +385,25 @@ def check_duplicates(exercises: list[dict], reports: dict[str, ExerciseReport]):
 
 # --------------------------------------------------------------------------- lexique
 
-def check_lexicon(exercises: list[dict], vocab: Vocabulary, lexicon, reports: dict[str, ExerciseReport]):
-    """Chaque forme roumaine utilisée doit exister, et se rattacher au bon mot de base si la table la connaît."""
+def load_homographs(content_dir: Path) -> dict[tuple[str, str], str]:
+    """Homographes connus : (forme, mot attendu) -> mot que donne la table de lemmes.
+
+    La table de spaCy ne garde qu'un mot de base par forme (« fete » : a făta, pas fată).
+    Chaque entrée de content/lexique_homographes.yaml est justifiée et relue."""
+    path = content_dir / "lexique_homographes.yaml"
+    if not path.is_file():
+        return {}
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    return {(e["forme"], e["mot"]): e["table"] for e in data}
+
+
+def check_lexicon(exercises: list[dict], vocab: Vocabulary, lexicon, reports: dict[str, ExerciseReport],
+                  homographs: dict[tuple[str, str], str] | None = None):
+    """Chaque forme roumaine utilisée doit exister, et se rattacher au bon mot de base si la table la connaît.
+
+    Exception : un homographe listé (même forme, autre mot dans la table) est accepté si rospell
+    connaît la forme et que la table donne exactement le mot noté dans la liste."""
+    homographs = homographs or {}
     if lexicon is None:
         for rep in reports.values():
             rep.lexicon = "non_fait"
@@ -407,6 +424,8 @@ def check_lexicon(exercises: list[dict], vocab: Vocabulary, lexicon, reports: di
                 if c.lemma is None and t != expected:
                     notes.append(f"« {t} » : rattachement à « {expected} » non confirmé par la table de lemmes")
                 elif c.lemma is not None and c.lemma != expected and t != expected:
+                    if homographs.get((t, expected)) == c.lemma:
+                        continue
                     notes.append(f"« {t} » : la table de lemmes le rattache à « {c.lemma} », pas à « {expected} »")
         rep.lexicon = "echec" if notes else "ok"
         rep.lexicon_notes = notes
@@ -438,7 +457,7 @@ def validate(content_dir: Path, lexicon=None, back_translator=None) -> tuple[lis
     exercises = content["exercises"]
     reports = {ex["id"]: check_exercise(ex, vocab, set(rules)) for ex in exercises}
     check_duplicates(exercises, reports)
-    check_lexicon(exercises, vocab, lexicon, reports)
+    check_lexicon(exercises, vocab, lexicon, reports, load_homographs(content_dir))
     if back_translator is not None:
         for ex in exercises:
             if ex["status"] != "rejete":

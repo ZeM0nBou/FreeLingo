@@ -108,16 +108,16 @@ def test_mot_pas_encore_introduit_refuse(content):
     words = content / "words.yaml"
     words.write_text(
         words.read_text(encoding="utf-8")
-        + "- {id: W0900, lemma: copil, translations: [enfant], category: nom, gender: m, available_from_rule: R04, "
-        "forms: {sg.indef: copil, sg.def: copilul}}\n",
+        + "- {id: W0900, lemma: copac, translations: [arbre], category: nom, gender: m, available_from_rule: R04, "
+        "forms: {sg.indef: copac, sg.def: copacul}}\n",
         encoding="utf-8",
     )
     reg = json.loads((content / "registre_ids.json").read_text(encoding="utf-8"))
     reg["ro"]["words"].append("W0900")
     (content / "registre_ids.json").write_text(json.dumps(reg, ensure_ascii=False), encoding="utf-8")
-    add_exercises(content, base_exercise(ro="Copilul citește."))
+    add_exercises(content, base_exercise(ro="Copacul citește."))
     msgs, _ = messages(content)
-    assert any("« copilul » n'est disponible qu'à partir de R04" in m for m in msgs)
+    assert any("« copacul » n'est disponible qu'à partir de R04" in m for m in msgs)
 
 
 def test_variante_acceptee_aussi_controlee(content):
@@ -272,6 +272,18 @@ def test_forme_absente_du_dictionnaire(content):
 def test_forme_rattachee_a_un_autre_mot(content):
     add_exercises(content, base_exercise())
     _, rep = messages(content, lexicon=fake_lexicon(lemmas={"băiatul": "bătaie", "citește": "citi"}))
+    assert rep.lexicon == "echec"
+
+
+def test_homographe_liste_accepte(content):
+    # forme listée comme homographe (ex. « fete » : la table donne a făta) : acceptée
+    add_exercises(content, base_exercise(ro="Băiatul citește."))
+    (content / "lexique_homographes.yaml").write_text(
+        "- {forme: băiatul, mot: băiat, table: bătaie, raison: test}\n", encoding="utf-8")
+    _, rep = messages(content, lexicon=fake_lexicon(lemmas={"băiatul": "bătaie", "citește": "citi"}))
+    assert rep.lexicon == "ok"
+    # si la table change d'avis, l'exception ne s'applique plus
+    _, rep = messages(content, lexicon=fake_lexicon(lemmas={"băiatul": "bătăuș", "citește": "citi"}))
     assert rep.lexicon == "echec"
 
 

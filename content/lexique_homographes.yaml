@@ -1,0 +1,30 @@
+# Homographes : formes que rospell connaît, mais que la table de lemmes de spaCy rattache à un autre mot,
+# car elle ne garde qu'un mot de base par forme. Chaque entrée est justifiée et relue
+# (sous-agent relecteur-roumain). L'exception ne vaut que si la table donne exactement « table ».
+- {forme: bunici, mot: bunic, table: bunică, raison: "pluriel de bunic (grands-pères) et de bunică (grands-mères)"}
+- {forme: bunicii, mot: bunic, table: bunică, raison: "les grands-pères (bunic + -i) ; aussi génitif de bunica"}
+- {forme: prietenii, mot: prieten, table: prietenie, raison: "les amis (prieteni + -i) ; aussi pluriel de prietenie (amitié)"}
+- {forme: studenții, mot: student, table: studenție, raison: "les étudiants ; aussi pluriel de studenție"}
+- {forme: ziua, mot: zi, table: ziuă, raison: "le jour : forme définie de zi (la table donne la variante ziuă)"}
+- {forme: ouă, mot: ou, table: oua, raison: "les œufs, pluriel de ou ; aussi 3e personne de a oua (pondre)"}
+- {forme: mâncați, mot: mânca, table: mâncat, raison: "vous mangez ; aussi pluriel du participe mâncat"}
+- {forme: beți, mot: bea, table: beat, raison: "vous buvez ; aussi pluriel de l'adjectif beat (ivre)"}
+- {forme: cântați, mot: cânta, table: cântat, raison: "vous chantez ; aussi pluriel du participe cântat"}
+- {forme: vii, mot: veni, table: viu, raison: "tu viens ; aussi pluriel de viu (vivant)"}
+- {forme: veniți, mot: veni, table: venit, raison: "vous venez ; aussi pluriel du participe venit"}
+- {forme: vorbiți, mot: vorbi, table: vorbit, raison: "vous parlez ; aussi pluriel du participe vorbit"}
+- {forme: gătiți, mot: găti, table: gătit, raison: "vous cuisinez ; aussi pluriel du participe gătit"}
+- {forme: iubiți, mot: iubi, table: iubit, raison: "vous aimez ; aussi pluriel de iubit (chéri)"}
+- {forme: locuiți, mot: locui, table: locuit, raison: "vous habitez ; aussi pluriel du participe locuit"}
+- {forme: plecați, mot: pleca, table: plecat, raison: "vous partez ; aussi pluriel du participe plecat"}
+- {forme: cumpărați, mot: cumpăra, table: cumpărat, raison: "vous achetez ; aussi pluriel du participe cumpărat"}
+- {forme: învățați, mot: învăța, table: învățat, raison: "vous apprenez ; aussi pluriel de învățat (savant)"}
+- {forme: ajutați, mot: ajuta, table: ajutat, raison: "vous aidez ; aussi pluriel du participe ajutat"}
+- {forme: așteptați, mot: aștepta, table: așteptat, raison: "vous attendez ; aussi pluriel du participe așteptat"}
+- {forme: bune, mot: bun, table: bună, raison: "féminin pluriel de bun ; la table le rattache au féminin bună"}
+- {forme: fericite, mot: fericit, table: fericită, raison: "féminin pluriel de fericit ; la table le rattache au féminin"}
+- {forme: tinere, mot: tânăr, table: tânără, raison: "féminin pluriel de tânăr ; la table le rattache au féminin"}
+- {forme: bolnave, mot: bolnav, table: bolnavă, raison: "féminin pluriel de bolnav ; la table le rattache au féminin"}
+- {forme: mamele, mot: mamă, table: mamelă, raison: "les mères ; aussi pluriel de mamelă (mamelle)"}
+- {forme: fii, mot: fi, table: fiu, raison: "(să) fii, subjonctif de a fi ; aussi pluriel de fiu (fils)"}
+- {forme: fete, mot: fată, table: făta, raison: "pluriel de fată (filles) ; aussi forme de a făta (mettre bas)"}
