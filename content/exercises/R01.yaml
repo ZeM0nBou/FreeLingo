@@ -38,11 +38,11 @@
   fr: Nous avons une voiture.
   accepted_answers: [Noi avem o mașină., Avem o mașină., Avem mașină., Noi avem mașină.]
   explanation: 'A avea (avoir) avec noi : avem.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00014
   rule_id: R01
@@ -51,7 +51,7 @@
   instruction: Traduis en roumain.
   ro: Voi aveți un câine?
   fr: Vous avez un chien ?
-  accepted_answers: ['Voi aveți un câine?', 'Aveți un câine?', 'Dumneavoastră aveți un câine?']
+  accepted_answers: ['Voi aveți un câine?', 'Aveți un câine?', 'Dumneavoastră aveți un câine?', 'Aveți câine?', 'Voi aveți câine?', 'Dumneavoastră aveți câine?']
   explanation: 'A avea avec voi : aveți. La question garde l''ordre des mots ; seule l''intonation monte.'
   status: a_relire
   review:
@@ -67,7 +67,7 @@
   ro: Eu lucrez azi.
   fr: Je travaille aujourd'hui.
   accepted_answers: [Eu lucrez azi., Lucrez azi., Azi lucrez., Eu muncesc azi., Muncesc azi., Azi muncesc., Eu azi lucrez., Eu lucrez astăzi., Lucrez astăzi., Astăzi lucrez., Eu muncesc astăzi., Muncesc
-      astăzi., Astăzi muncesc.]
+      astăzi., Astăzi muncesc., Eu astăzi lucrez., Eu azi muncesc., Eu astăzi muncesc.]
   explanation: 'A lucra prend -ez : lucrez (je travaille). A munci se dit aussi.'
   status: a_relire
   review:
@@ -127,7 +127,8 @@
   instruction: Traduis en roumain.
   ro: Mâine mergem la școală.
   fr: Demain, nous allons à l'école.
-  accepted_answers: [Mâine mergem la școală., Noi mergem mâine la școală., Mergem mâine la școală., Mâine noi mergem la școală., Mergem la școală mâine., Noi mâine mergem la școală.]
+  accepted_answers: [Mâine mergem la școală., Noi mergem mâine la școală., Mergem mâine la școală., Mâine noi mergem la școală., Mergem la școală mâine., Noi mâine mergem la școală., Noi mergem la școală
+      mâine.]
   explanation: 'A merge avec noi : mergem. La terminaison -em suffit à dire « nous ».'
   status: a_relire
   review:
@@ -173,7 +174,7 @@
   ro: Ea gătește o supă.
   fr: Elle cuisine une soupe.
   accepted_answers: [Elle cuisine une soupe., Elle fait une soupe., Elle prépare une soupe., Elle fait de la soupe., Elle cuisine de la soupe., Elle est en train de cuisiner une soupe., Elle est en train
-      de faire une soupe., Elle est en train de préparer une soupe.]
+      de faire une soupe., Elle est en train de préparer une soupe., Elle prépare de la soupe.]
   explanation: 'Gătește : a găti avec ea (elle cuisine).'
   status: a_relire
   review:
@@ -205,11 +206,11 @@
   fr: Je ne suis pas fatigué.
   accepted_answers: [Je ne suis pas fatigué., Je suis pas fatigué.]
   explanation: 'Nu devant le verbe : la négation. Sunt, sans pronom, veut dire ici « je suis ». Obosit est au masculin : c''est un homme qui parle. Une femme dirait Nu sunt obosită.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00025
   rule_id: R01
@@ -218,7 +219,8 @@
   instruction: Traduis en français.
   ro: Voi mâncați acum?
   fr: Vous mangez maintenant ?
-  accepted_answers: ['Vous mangez maintenant ?', 'Est-ce que vous mangez maintenant ?', 'Mangez-vous maintenant ?', 'Vous êtes en train de manger ?', 'Vous êtes en train de manger maintenant ?']
+  accepted_answers: ['Vous mangez maintenant ?', 'Est-ce que vous mangez maintenant ?', 'Mangez-vous maintenant ?', 'Vous êtes en train de manger ?', 'Vous êtes en train de manger maintenant ?', 'Est-ce
+      que vous êtes en train de manger ?', 'Est-ce que vous êtes en train de manger maintenant ?']
   explanation: 'Mâncați : a mânca avec voi (vous mangez). A mânca est irrégulier : mănânc (je mange), mais mâncați (vous mangez).'
   status: a_relire
   review:
@@ -250,11 +252,11 @@
   fr: Elle boit un thé.
   accepted_answers: [Elle boit un thé., Elle boit du thé., Elle est en train de boire un thé., Elle est en train de boire du thé.]
   explanation: 'Bea : a bea avec ea (elle boit).'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00028
   rule_id: R01
@@ -278,7 +280,7 @@
   instruction: Traduis en français.
   ro: Ce faci?
   fr: Qu'est-ce que tu fais ?
-  accepted_answers: ['Qu''est-ce que tu fais ?', 'Que fais-tu ?', 'Tu fais quoi ?', 'Comment ça va ?', 'Ça va ?', 'Comment vas-tu ?', 'Qu''est-ce que tu es en train de faire ?']
+  accepted_answers: ['Qu''est-ce que tu fais ?', 'Que fais-tu ?', 'Tu fais quoi ?', 'Comment ça va ?', 'Ça va ?', 'Comment vas-tu ?', 'Qu''est-ce que tu es en train de faire ?', 'Comment tu vas ?']
   explanation: 'Faci : a face (faire) avec tu. Ce faci? se dit aussi pour demander « ça va ? ».'
   status: a_relire
   review:
@@ -527,11 +529,11 @@
   tokens: [Eu, sunt, foarte, obosit]
   accepted_answers: [Eu sunt foarte obosit.]
   explanation: 'A fi avec eu : sunt. Foarte (très) se place devant l''adjectif, comme en français.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00045
   rule_id: R01
@@ -543,11 +545,11 @@
   tokens: [Tu, ai, o, mașină, nouă]
   accepted_answers: ['Tu ai o mașină nouă?', 'Ai tu o mașină nouă?']
   explanation: 'A avea avec tu : ai. L''adjectif se place après le nom : o mașină nouă.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00046
   rule_id: R01
@@ -559,11 +561,11 @@
   tokens: [Noi, nu, mâncăm, acum]
   accepted_answers: [Noi nu mâncăm acum., Acum noi nu mâncăm., Noi acum nu mâncăm.]
   explanation: Nu se place juste devant le verbe.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00047
   rule_id: R01
@@ -575,11 +577,11 @@
   tokens: [Ea, are, un, frate, mai, mic]
   accepted_answers: [Ea are un frate mai mic.]
   explanation: 'A avea avec ea : are. « Petit frère » se dit un frate mai mic, mot à mot « un frère plus petit ».'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00048
   rule_id: R01
@@ -639,11 +641,11 @@
   prompt: Tu ai o carte.
   accepted_answers: [Voi aveți o carte., Aveți o carte.]
   explanation: 'A avea avec voi : aveți.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00052
   rule_id: R01
@@ -655,11 +657,11 @@
   prompt: El citește.
   accepted_answers: [Ei citesc.]
   explanation: 'A citi avec ei : citesc, la même forme qu''avec eu. On garde donc ei : sans lui, citesc pourrait aussi vouloir dire « je lis ».'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00053
   rule_id: R01

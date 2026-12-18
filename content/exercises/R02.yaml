@@ -170,11 +170,11 @@
   fr: Grand-père dort maintenant.
   accepted_answers: [Bunicul doarme acum., Acum bunicul doarme., Acum doarme bunicul.]
   explanation: 'Bunic est masculin et finit par une consonne : on ajoute -ul, donc bunicul (le grand-père).'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00055
   rule_id: R02
@@ -185,11 +185,11 @@
   fr: Maman prépare une soupe.
   accepted_answers: [Mama gătește o supă., Mama face o supă.]
   explanation: 'Mamă est féminin en -ă : le -ă devient -a, donc mama (maman, la mère).'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
   diacritics_strict: true
 - id: E00056
@@ -201,11 +201,11 @@
   fr: Le chat dort sur la table.
   accepted_answers: [Pisica doarme pe masă., Pe masă doarme pisica.]
   explanation: 'Pisică est féminin en -ă : pisica (le chat). Après pe (sur), le nom seul reste sans article : pe masă.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
   diacritics_strict: true
 - id: E00057
@@ -247,11 +247,11 @@
   fr: Le thé est chaud.
   accepted_answers: [Ceaiul este cald., Ceaiul e cald.]
   explanation: 'Ceai finit par -i : on ajoute -ul, comme unchi → unchiul. Donc ceaiul.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00060
   rule_id: R02
@@ -278,11 +278,11 @@
   accepted_answers: [Grand-mère fait une soupe., La grand-mère fait une soupe., Mamie fait une soupe., Grand-mère fait de la soupe., La grand-mère fait de la soupe., Mamie fait de la soupe., Grand-mère
       prépare une soupe., La grand-mère prépare une soupe., Mamie prépare une soupe., Grand-mère prépare de la soupe., La grand-mère prépare de la soupe., Mamie prépare de la soupe.]
   explanation: 'Bunica : bunică (grand-mère) avec l''article, le -ă devient -a.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00062
   rule_id: R02
@@ -549,11 +549,11 @@
   choices: [Pisica, Pisică, Pisicul]
   accepted_answers: [Pisica]
   explanation: 'Pisică est féminin en -ă : pisica (le chat). Pisică seul, sans article, veut dire « chat » ; « un chat » se dit o pisică.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00079
   rule_id: R02
@@ -661,7 +661,7 @@
   fr: Papa travaille au bureau.
   tokens: [Tata, lucrează, la, birou]
   accepted_answers: [Tata lucrează la birou., La birou lucrează tata.]
-  explanation: 'Tata : forme courante de tatăl (le père, papa).'
+  explanation: Tată est masculin, bien qu'il finisse par -ă. Avec l'article, on dit tata (papa, familier et très courant) ; tatăl (le père) est plus soigné.
   status: a_relire
   review:
     lexicon: ok
@@ -678,11 +678,11 @@
   tokens: [Mama, și, bunica, gătesc, acum]
   accepted_answers: [Mama și bunica gătesc acum., Acum mama și bunica gătesc., Bunica și mama gătesc acum., Acum gătesc mama și bunica., Acum bunica și mama gătesc., Acum gătesc bunica și mama.]
   explanation: 'Mama et bunica : deux féminins en -ă, le -ă devient -a.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00087
   rule_id: R02

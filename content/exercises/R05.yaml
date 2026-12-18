@@ -1,0 +1,651 @@
+# Exercices de la règle R05.
+- id: E00170
+  rule_id: R05
+  word_ids: [W0073, W0129, W0070]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Vreau să mănânc.
+  fr: Je veux manger.
+  accepted_answers: [Vreau să mănânc., Eu vreau să mănânc.]
+  explanation: 'Après vreau, pas d''infinitif : să + le verbe conjugué à la même personne, să mănânc.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00171
+  rule_id: R05
+  word_ids: [W0073, W0129, W0071, W0022, W0007]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Vrei să bei o cafea?
+  fr: Tu veux boire un café ?
+  accepted_answers: ['Vrei să bei o cafea?', 'Tu vrei să bei o cafea?']
+  explanation: 'Vrei să bei : « tu veux que tu boives ». Pour tu, la forme après să est celle du présent.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00172
+  rule_id: R05
+  word_ids: [W0130, W0129, W0015, W0115]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Trebuie să lucrez azi.
+  fr: Je dois travailler aujourd'hui.
+  accepted_answers: [Trebuie să lucrez azi., Azi trebuie să lucrez., Trebuie să lucrez astăzi., Astăzi trebuie să lucrez., Trebuie să muncesc azi., Azi trebuie să muncesc.]
+  explanation: 'Trebuie ne change pas ; c''est le verbe après să qui dit qui doit : să lucrez (je).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00173
+  rule_id: R05
+  word_ids: [W0009, W0073, W0129, W0080]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Mama vrea să gătească.
+  fr: Maman veut cuisiner.
+  accepted_answers: [Mama vrea să gătească.]
+  explanation: 'À la 3e personne, la forme change après să : gătește devient să gătească.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00174
+  rule_id: R05
+  word_ids: [W0074, W0129, W0068, W0114, W0064]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Putem să mergem la magazin.
+  fr: Nous pouvons aller au magasin.
+  accepted_answers: [Putem să mergem la magazin., Noi putem să mergem la magazin.]
+  explanation: 'A putea avec noi : putem, puis să mergem (même forme qu''au présent).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00175
+  rule_id: R05
+  word_ids: [W0032, W0073, W0129, W0069, W0040]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Copiii vor să vadă pisica.
+  fr: Les enfants veulent voir le chat.
+  accepted_answers: [Copiii vor să vadă pisica.]
+  explanation: 'A vrea avec ei : vor. À la 3e personne, vede devient să vadă.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00176
+  rule_id: R05
+  word_ids: [W0027, W0130, W0129, W0006]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Bunicul trebuie să doarmă.
+  fr: Grand-père doit dormir.
+  accepted_answers: [Bunicul trebuie să doarmă.]
+  explanation: 'À la 3e personne : doarme devient să doarmă.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00177
+  rule_id: R05
+  word_ids: [W0073, W0129, W0076, W0116]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Vreau să vii mâine.
+  fr: Je veux que tu viennes demain.
+  accepted_answers: [Vreau să vii mâine., Eu vreau să vii mâine., Mâine vreau să vii.]
+  explanation: 'Personne différente, même construction : vreau să vii (je veux que tu viennes).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00178
+  rule_id: R05
+  word_ids: [W0073, W0129, W0082, W0118]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Vrem să locuim aici.
+  fr: Nous voulons habiter ici.
+  accepted_answers: [Nous voulons habiter ici., Nous voulons vivre ici., On veut habiter ici., On veut vivre ici.]
+  explanation: 'Vrem (nous voulons) + să locuim : même forme qu''au présent pour noi.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00179
+  rule_id: R05
+  word_ids: [W0014, W0130, W0129, W0083]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Tata trebuie să plece.
+  fr: Papa doit partir.
+  accepted_answers: [Papa doit partir., Il faut que papa parte., Le père doit partir.]
+  explanation: 'À la 3e personne : pleacă devient să plece.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00180
+  rule_id: R05
+  word_ids: [W0074, W0129, W0086]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Pot să ajut?
+  fr: Je peux aider ?
+  accepted_answers: ['Je peux aider ?', 'Est-ce que je peux aider ?', 'Puis-je aider ?']
+  explanation: Pot (je peux) + să ajut (même forme qu'au présent pour eu).
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00181
+  rule_id: R05
+  word_ids: [W0103, W0073, W0129, W0072]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Ea vrea să cânte.
+  fr: Elle veut chanter.
+  accepted_answers: [Elle veut chanter.]
+  explanation: 'À la 3e personne : cântă devient să cânte.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00182
+  rule_id: R05
+  word_ids: [W0130, W0129, W0011, W0013]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Trebuie să fim acasă.
+  fr: Nous devons être à la maison.
+  accepted_answers: [Nous devons être à la maison., Il faut que nous soyons à la maison., On doit être à la maison., Il faut être à la maison.]
+  explanation: 'A fi est irrégulier après să : să fim (nous soyons).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00183
+  rule_id: R05
+  word_ids: [W0073, W0129, W0011, W0094]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Vreau să fii fericit.
+  fr: Je veux que tu sois heureux.
+  accepted_answers: [Je veux que tu sois heureux., Je veux que tu sois content.]
+  explanation: 'A fi après să, avec tu : să fii (que tu sois).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00184
+  rule_id: R05
+  word_ids: [W0032, W0109, W0073, W0129, W0070]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Copilul nu vrea să mănânce.
+  fr: L'enfant ne veut pas manger.
+  accepted_answers: [L'enfant ne veut pas manger.]
+  explanation: 'À la 3e personne : mănâncă devient să mănânce. Nu se place devant vrea.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00185
+  rule_id: R05
+  word_ids: [W0106, W0130, W0129, W0087]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Ei trebuie să aștepte.
+  fr: Ils doivent attendre.
+  accepted_answers: [Ils doivent attendre., Il faut qu'ils attendent.]
+  explanation: 'À la 3e personne : așteaptă devient să aștepte.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00186
+  rule_id: R05
+  word_ids: [W0009, W0073, W0129, W0003, W0022, W0004]
+  type: phrase_a_trou
+  instruction: Complète avec le verbe a citi (lire).
+  ro: Mama vrea să citească o carte.
+  fr: Maman veut lire un livre.
+  prompt: Mama vrea să ___ o carte.
+  accepted_answers: [citească]
+  explanation: À la 3e personne, citește devient să citească.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00187
+  rule_id: R05
+  word_ids: [W0102, W0130, W0129, W0015]
+  type: phrase_a_trou
+  instruction: Complète avec le verbe a lucra (travailler).
+  ro: El trebuie să lucreze.
+  fr: Il doit travailler.
+  prompt: El trebuie să ___.
+  accepted_answers: [lucreze]
+  explanation: À la 3e personne, lucrează devient să lucreze.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00188
+  rule_id: R05
+  word_ids: [W0073, W0129, W0068, W0013]
+  type: phrase_a_trou
+  instruction: Complète avec le verbe a merge (aller).
+  ro: Vreau să merg acasă.
+  fr: Je veux aller à la maison.
+  prompt: Vreau să ___ acasă.
+  accepted_answers: [merg]
+  explanation: 'Pour eu, la forme après să est celle du présent : să merg.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00189
+  rule_id: R05
+  word_ids: [W0103, W0130, W0129, W0011, W0114, W0060]
+  type: phrase_a_trou
+  instruction: Complète avec le verbe a fi (être).
+  ro: Ea trebuie să fie la birou.
+  fr: Elle doit être au bureau.
+  prompt: Ea trebuie să ___ la birou.
+  accepted_answers: [fie]
+  explanation: 'A fi est irrégulier après să : să fie à la 3e personne.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00190
+  rule_id: R05
+  word_ids: [W0032, W0073, W0129, W0010, W0022, W0005]
+  type: phrase_a_trou
+  instruction: Complète avec le verbe a avea (avoir).
+  ro: Copiii vor să aibă un câine.
+  fr: Les enfants veulent avoir un chien.
+  prompt: Copiii vor să ___ un câine.
+  accepted_answers: [aibă]
+  explanation: 'A avea est irrégulier après să : să aibă à la 3e personne.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00191
+  rule_id: R05
+  word_ids: [W0130, W0129, W0011, W0013]
+  type: phrase_a_trou
+  instruction: Complète avec le verbe a fi (être).
+  ro: Trebuie să fii acasă.
+  fr: Tu dois être à la maison.
+  prompt: Trebuie să ___ acasă.
+  accepted_answers: [fii]
+  explanation: 'A fi après să, avec tu : să fii (et non ești).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00192
+  rule_id: R05
+  word_ids: [W0028, W0073, W0129, W0076, W0116]
+  type: phrase_a_trou
+  instruction: Complète avec le verbe a veni (venir).
+  ro: Bunica vrea să vină mâine.
+  fr: Grand-mère veut venir demain.
+  prompt: Bunica vrea să ___ mâine.
+  accepted_answers: [vină]
+  explanation: À la 3e personne, vine devient să vină.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00193
+  rule_id: R05
+  word_ids: [W0102, W0073, W0129, W0070, W0022, W0045]
+  type: choix_multiple
+  instruction: Choisis la bonne forme de a mânca (manger).
+  ro: El vrea să mănânce o supă.
+  fr: Il veut manger une soupe.
+  prompt: El vrea să ___ o supă.
+  choices: [mănânce, mănâncă, mânca]
+  accepted_answers: [mănânce]
+  explanation: À la 3e personne, mănâncă devient să mănânce. L'infinitif mânca ne s'emploie pas après să.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00194
+  rule_id: R05
+  word_ids: [W0103, W0130, W0129, W0083, W0117]
+  type: choix_multiple
+  instruction: Choisis la bonne forme de a pleca (partir).
+  ro: Ea trebuie să plece acum.
+  fr: Elle doit partir maintenant.
+  prompt: Ea trebuie să ___ acum.
+  choices: [plece, pleca, pleacă]
+  accepted_answers: [plece]
+  explanation: À la 3e personne, pleacă devient să plece.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00195
+  rule_id: R05
+  word_ids: [W0073, W0129, W0011, W0094]
+  type: choix_multiple
+  instruction: Choisis la bonne forme de a fi (être).
+  ro: Vreau să fiu fericit.
+  fr: Je veux être heureux.
+  prompt: Vreau să ___ fericit.
+  choices: [fie, sunt, fiu]
+  accepted_answers: [fiu]
+  explanation: 'A fi est irrégulier après să : să fiu avec eu, et non sunt.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00196
+  rule_id: R05
+  word_ids: [W0106, W0073, W0129, W0079, W0112, W0027]
+  type: choix_multiple
+  instruction: Choisis la bonne forme de a vorbi (parler).
+  ro: Ei vor să vorbească cu bunicul.
+  fr: Ils veulent parler avec grand-père.
+  prompt: Ei vor să ___ cu bunicul.
+  choices: [vorbește, vorbesc, vorbească]
+  accepted_answers: [vorbească]
+  explanation: À la 3e personne, vorbește devient să vorbească, au singulier comme au pluriel.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00197
+  rule_id: R05
+  word_ids: [W0100, W0130, W0129, W0084, W0022, W0066]
+  type: choix_multiple
+  instruction: Choisis la bonne forme de a cumpăra (acheter).
+  ro: Eu trebuie să cumpăr un cadou.
+  fr: Je dois acheter un cadeau.
+  prompt: Eu trebuie să ___ un cadou.
+  choices: [cumpere, cumpărăm, cumpăr]
+  accepted_answers: [cumpăr]
+  explanation: 'Avec eu, la forme après să est celle du présent : să cumpăr. Cumpere est pour la 3e personne.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00198
+  rule_id: R05
+  word_ids: [W0039, W0130, W0129, W0085]
+  type: choix_multiple
+  instruction: Choisis la bonne forme de a învăța (apprendre).
+  ro: Studentul trebuie să învețe.
+  fr: L'étudiant doit apprendre.
+  prompt: Studentul trebuie să ___.
+  choices: [învețe, învăța, învață]
+  accepted_answers: [învețe]
+  explanation: À la 3e personne, învață devient să învețe.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00199
+  rule_id: R05
+  word_ids: [W0105, W0073, W0129, W0068, W0114, W0054]
+  type: choix_multiple
+  instruction: Choisis la bonne forme de a merge (aller).
+  ro: Voi vreți să mergeți la oraș?
+  fr: Vous voulez aller en ville ?
+  prompt: Voi vreți să ___ la oraș?
+  choices: [merg, mergeți, meargă]
+  accepted_answers: [mergeți]
+  explanation: 'Avec voi, la forme après să est celle du présent : să mergeți.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00200
+  rule_id: R05
+  word_ids: [W0073, W0129, W0015]
+  type: transformation
+  instruction: Commence la phrase par « Vreau să » (je veux).
+  ro: Vreau să lucrez.
+  fr: Je veux travailler.
+  prompt: Eu lucrez.
+  accepted_answers: [Vreau să lucrez., Eu vreau să lucrez.]
+  explanation: 'Même personne pour les deux verbes : vreau să lucrez.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00201
+  rule_id: R05
+  word_ids: [W0102, W0073, W0129, W0006]
+  type: transformation
+  instruction: Commence la phrase par « El vrea să » (il veut).
+  ro: El vrea să doarmă.
+  fr: Il veut dormir.
+  prompt: El doarme.
+  accepted_answers: [El vrea să doarmă.]
+  explanation: À la 3e personne, doarme devient să doarmă.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00202
+  rule_id: R05
+  word_ids: [W0103, W0130, W0129, W0077]
+  type: transformation
+  instruction: Commence la phrase par « Ea trebuie să » (elle doit).
+  ro: Ea trebuie să scrie.
+  fr: Elle doit écrire.
+  prompt: Ea scrie.
+  accepted_answers: [Ea trebuie să scrie.]
+  explanation: 'Scrie ne change pas après să : să scrie. C''est une exception de la fiche.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00203
+  rule_id: R05
+  word_ids: [W0106, W0130, W0129, W0011, W0013]
+  type: transformation
+  instruction: Commence la phrase par « Ei trebuie să » (ils doivent).
+  ro: Ei trebuie să fie acasă.
+  fr: Ils doivent être à la maison.
+  prompt: Ei sunt acasă.
+  accepted_answers: [Ei trebuie să fie acasă.]
+  explanation: 'A fi est irrégulier : sunt devient să fie.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00204
+  rule_id: R05
+  word_ids: [W0103, W0073, W0129, W0075, W0022, W0045]
+  type: transformation
+  instruction: Commence la phrase par « Ea vrea să » (elle veut).
+  ro: Ea vrea să facă o supă.
+  fr: Elle veut faire une soupe.
+  prompt: Ea face o supă.
+  accepted_answers: [Ea vrea să facă o supă.]
+  explanation: À la 3e personne, face devient să facă.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+    notes:
+    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
+  diacritics_strict: true
+- id: E00205
+  rule_id: R05
+  word_ids: [W0102, W0130, W0129, W0078]
+  type: transformation
+  instruction: Commence la phrase par « El trebuie să » (il doit).
+  ro: El trebuie să știe.
+  fr: Il doit savoir.
+  prompt: El știe.
+  accepted_answers: [El trebuie să știe.]
+  explanation: 'Știe ne change pas après să : să știe. C''est une exception de la fiche.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00206
+  rule_id: R05
+  word_ids: [W0073, W0129, W0071, W0022, W0007]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Je veux boire un café ».
+  ro: Vreau să beau o cafea.
+  fr: Je veux boire un café.
+  tokens: [Vreau, să, beau, o, cafea]
+  accepted_answers: [Vreau să beau o cafea.]
+  explanation: 'Vreau să beau : să + le verbe conjugué, à la même personne.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00207
+  rule_id: R05
+  word_ids: [W0009, W0130, W0129, W0015, W0115]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Maman doit travailler aujourd'hui ».
+  ro: Mama trebuie să lucreze azi.
+  fr: Maman doit travailler aujourd'hui.
+  tokens: [Mama, trebuie, să, lucreze, azi]
+  accepted_answers: [Mama trebuie să lucreze azi., Azi mama trebuie să lucreze.]
+  explanation: À la 3e personne, lucrează devient să lucreze.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00208
+  rule_id: R05
+  word_ids: [W0109, W0073, W0129, W0083, W0117]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Je ne veux pas partir maintenant ».
+  ro: Nu vreau să plec acum.
+  fr: Je ne veux pas partir maintenant.
+  tokens: [Nu, vreau, să, plec, acum]
+  accepted_answers: [Nu vreau să plec acum., Acum nu vreau să plec.]
+  explanation: Nu se place devant vreau ; plec garde la forme du présent après să.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00209
+  rule_id: R05
+  word_ids: [W0032, W0130, W0129, W0006]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Les enfants doivent dormir ».
+  ro: Copiii trebuie să doarmă.
+  fr: Les enfants doivent dormir.
+  tokens: [Copiii, trebuie, să, doarmă]
+  accepted_answers: [Copiii trebuie să doarmă.]
+  explanation: 'À la 3e personne du pluriel aussi : doarme devient să doarmă.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00210
+  rule_id: R05
+  word_ids: [W0073, W0129, W0069, W0054]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Nous voulons voir la ville ».
+  ro: Vrem să vedem orașul.
+  fr: Nous voulons voir la ville.
+  tokens: [Vrem, să, vedem, orașul]
+  accepted_answers: [Vrem să vedem orașul.]
+  explanation: 'Pour noi, la forme après să est celle du présent : să vedem.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
