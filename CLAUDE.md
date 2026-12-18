@@ -72,6 +72,7 @@ Types d'exercice : choix multiple, phrase à trou, mots à remettre dans l'ordre
 - Diacritiques oubliés : la réponse est acceptée avec un avertissement, **sauf** si les diacritiques distinguent deux formes visées par l'exercice (`diacritics_strict`, ex. *casă* / *casa*).
 - Accepter les variantes légitimes : pronom sujet omis ou présent, synonymes, ordre des mots, tu ou vous selon le contexte. Elles figurent dans `accepted_answers`, ou sont dérivées par des règles de correction testées.
 - Afficher les boutons ă â î ș ț au-dessus du champ de saisie.
+- Bouton 🔊 pour écouter le roumain (fiches, exercices, correction) avec la synthèse vocale de l'appareil, sans service externe. Dans les tableaux des fiches, `ro_columns` indique les colonnes en roumain. Pas de lecture qui donnerait la réponse avant qu'elle soit tapée.
 - Proposer les boutons « Ma réponse était correcte » et « Signaler ». Ils sont enregistrés dans une liste exportable.
 
 ## Progression
@@ -92,7 +93,7 @@ Types d'exercice : choix multiple, phrase à trou, mots à remettre dans l'ordre
 ## Hors périmètre (pour l'instant)
 
 Notifications, comptes, synchronisation, classements, publication sur un store, audio enregistré.
-Plus tard, en option : écoute d'un mot ou d'une phrase grâce à la synthèse vocale du téléphone (sans API externe), et sauvegarde automatique vers le serveur de l'utilisateur.
+Plus tard, en option : sauvegarde automatique vers le serveur de l'utilisateur.
 
 ## Commandes
 

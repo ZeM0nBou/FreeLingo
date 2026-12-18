@@ -151,3 +151,8 @@ Les clés sont en minuscules et séparées par des points :
 
 ### Ce que vérifie `validate.py`
 Structure (schémas, ids, registre, ș/ț), vocabulaire autorisé et disponible à la règle, cohérence de l'exercice (trou, étiquettes, bon choix unique), règle visée présente, accords simples (*un*/*o* et genre, adjectif et nom, sujet et verbe, verbe après *să*), doublons, `diacritics_strict`, lexique, contre-traduction. Les accords sont contrôlés par des règles simples : ils repèrent les erreurs grossières, pas toutes les fautes. La relecture (sous-agent puis humaine) reste nécessaire.
+
+### Lecture à voix haute
+- `app/src/lib/speech.svelte.ts` utilise la synthèse vocale de l'appareil (Web Speech API), en `ro-RO`, un peu ralentie. Aucun service externe : sur Android, c'est le moteur Google du téléphone, qui marche hors ligne une fois la voix roumaine installée.
+- S'il existe des voix mais aucune roumaine, l'appli ne lit pas avec une voix française : elle explique comment installer la voix roumaine.
+- On ne lit jamais la phrase roumaine attendue avant la réponse (traduction français → roumain, trous) : seulement après la correction.

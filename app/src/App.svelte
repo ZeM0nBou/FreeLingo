@@ -5,6 +5,7 @@
   import Session from './components/Session.svelte';
   import type { ContentBundle } from './lib/content/types';
   import { loadContent } from './lib/content/load';
+  import { speechNotice } from './lib/speech.svelte';
   import { ruleMastery, type RuleMastery } from './lib/progress';
   import { DexieProgressStore, requestPersistentStorage } from './lib/storage/dexieStore';
   import type { AnswerRecord, Profile } from './lib/storage/types';
@@ -45,6 +46,13 @@
     }
   });
 
+  // Message bref (voix roumaine absente…), masqué au bout de quelques secondes.
+  $effect(() => {
+    if (!speechNotice.text) return;
+    const t = setTimeout(() => (speechNotice.text = ''), 9000);
+    return () => clearTimeout(t);
+  });
+
   function go(v: View) {
     view = v;
     sheetOverlay = false;
@@ -82,6 +90,7 @@
       <p class="muted">Les exercices de cette règle arrivent bientôt.</p>
     {/if}
   </div>
+  <button type="button" class="secondaire accueil" onclick={() => go({ name: 'accueil' })}>Retour à l'accueil</button>
 {:else if view.name === 'seance' && currentRule}
   <div hidden={sheetOverlay}>
     <Session
@@ -108,7 +117,33 @@
   {/if}
 {/if}
 
+{#if speechNotice.text}
+  <div class="avis" role="status">
+    <span>{speechNotice.text}</span>
+    <button type="button" class="discret" aria-label="Fermer" onclick={() => (speechNotice.text = '')}>✕</button>
+  </div>
+{/if}
+
 <style>
+  .accueil { width: 100%; margin-top: 10px; }
+  .avis {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    max-width: 616px;
+    margin: 0 auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: var(--texte);
+    color: var(--fond);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    z-index: 10;
+  }
+  .avis .discret { color: var(--fond); }
   .chargement { text-align: center; margin-top: 40vh; }
   .pied { text-align: center; font-size: 0.8rem; margin-top: 24px; }
   .bas {

@@ -194,6 +194,15 @@
               "type": "string"
             }
           }
+        },
+        "ro_columns": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Colonnes (à partir de 0) écrites en roumain : l'appli peut les lire à voix haute.",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
         }
       }
     }

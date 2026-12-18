@@ -25,6 +25,7 @@ explanation: |
   La négation se place en général sur le premier verbe : *Nu vreau să merg.* (Je ne veux pas y aller.)
 forms_table:
   caption: Après să, seule la 3e personne change (sauf pour a fi)
+  ro_columns: [0, 1, 2, 3]
   headers: [Personne, a lucra (travailler), a merge (aller), a citi (lire)]
   rows:
     - [eu, să lucrez, să merg, să citesc]
@@ -35,6 +36,7 @@ forms_table:
     - ["**ei, ele**", "**să lucreze**", "**să meargă**", "**să citească**"]
 more_tables:
   - caption: "3e personne : du présent au subjonctif"
+    ro_columns: [0, 1, 2]
     headers: [Infinitif, Il/elle (présent), Qu'il/elle (après să)]
     rows:
       - [a lucra, lucrează, să lucreze]
@@ -47,6 +49,7 @@ more_tables:
       - [a face, face, să facă]
       - [a veni, vine, să vină]
   - caption: Les deux irréguliers
+    ro_columns: [0, 1, 2]
     headers: [Personne, a fi (être), a avea (avoir)]
     rows:
       - [eu, să fiu, să am]
@@ -56,6 +59,7 @@ more_tables:
       - [voi, să fiți, să aveți]
       - ["ei, ele", să fie, să aibă]
   - caption: Verbes suivis de să
+    ro_columns: [0, 2]
     headers: [Roumain, Français, Exemple]
     rows:
       - ["a vrea : vreau, vrei, vrea, vrem, vreți, vor", vouloir, Vreau să dorm. (Je veux dormir.)]

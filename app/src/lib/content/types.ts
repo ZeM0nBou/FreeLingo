@@ -8,6 +8,8 @@ export interface Table {
   caption?: string;
   headers: string[];
   rows: string[][];
+  /** Colonnes écrites en roumain (lues à voix haute). */
+  ro_columns?: number[];
 }
 
 export interface Rule {

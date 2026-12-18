@@ -248,3 +248,13 @@ def test_more_tables_accepted(rule):
 def test_more_tables_need_rows(rule):
     rule["more_tables"] = [{"headers": ["Singulier", "Pluriel"], "rows": []}]
     assert errors("rule", rule)
+
+
+def test_ro_columns_accepted(rule):
+    rule["forms_table"]["ro_columns"] = [0, 2]
+    assert errors("rule", rule) == []
+
+
+def test_ro_columns_must_be_indexes(rule):
+    rule["forms_table"]["ro_columns"] = ["a"]
+    assert errors("rule", rule)

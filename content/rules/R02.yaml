@@ -28,6 +28,7 @@ explanation: |
   Cette fiche ne traite que le singulier. Le pluriel avec article (*casele*, « les maisons ») viendra avec la règle sur les pluriels.
 forms_table:
   caption: L'article défini au singulier
+  ro_columns: [2, 3]
   headers: [Fin du mot, Genre, Indéfini, Défini, Traduction]
   rows:
     - [consonne, masculin, un băiat, băiatul, le garçon]

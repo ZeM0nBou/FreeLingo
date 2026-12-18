@@ -2,6 +2,7 @@
   /** Retour après une réponse : bravo, avertissement ou erreur expliquée. */
   import type { Exercise } from '../lib/content/types';
   import type { GradeResult } from '../lib/grading/grade';
+  import Speak from './Speak.svelte';
 
   let {
     exercise,
@@ -64,8 +65,8 @@
     <p>On écrit : <span class="ro" lang="ro">{result.expected}</span></p>
   {:else if result.correct}
     <p class="titre">Bravo !</p>
-    {#if fullSentence !== result.expected}
-      <p class="ro" lang={exercise.type === 'traduction_ro_fr' ? 'fr' : 'ro'}>{fullSentence}</p>
+    {#if exercise.type === 'traduction_ro_fr' && fullSentence !== result.expected}
+      <p>{fullSentence}</p>
     {/if}
   {:else}
     <p class="titre">Pas tout à fait.</p>
@@ -86,6 +87,8 @@
     <p class="pourquoi">{exercise.explanation}</p>
     <button type="button" class="lien" onclick={onShowRule}>Revoir la fiche</button>
   {/if}
+
+  <p class="ecoute"><span class="ro" lang="ro">{exercise.ro}</span><Speak text={exercise.ro} label="Écouter la phrase" /></p>
 
   <button type="button" class="principal suivant" bind:this={nextButton} onclick={onNext}>{last ? 'Voir le bilan' : 'Continuer'}</button>
 
@@ -128,5 +131,6 @@
   @media (prefers-color-scheme: dark) { .manquant { color: #10141c; } }
   .pourquoi { margin-bottom: 4px; }
   .suivant { margin-top: 16px; }
+  .ecoute { margin: 12px 0 0; }
   .actions { justify-content: center; margin-top: 6px; }
 </style>

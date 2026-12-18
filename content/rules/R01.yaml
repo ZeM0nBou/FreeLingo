@@ -26,6 +26,7 @@ explanation: |
   Le présent roumain traduit aussi « être en train de » : *Citesc.* (Je lis, je suis en train de lire.)
 forms_table:
   caption: Les deux verbes irréguliers les plus utiles
+  ro_columns: [0, 1, 2]
   headers: [Personne, a fi (être), a avea (avoir)]
   rows:
     - [eu (je), sunt, am]
@@ -36,6 +37,7 @@ forms_table:
     - ["ei, ele (ils, elles)", sunt, au]
 more_tables:
   - caption: Verbes en -a (avec ou sans -ez)
+    ro_columns: [0, 1, 2]
     headers: [Personne, a lucra (travailler), a cânta (chanter)]
     rows:
       - [eu, lucr**ez**, cânt]
@@ -45,6 +47,7 @@ more_tables:
       - [voi, lucrați, cântați]
       - ["ei, ele", lucr**ează**, cântă]
   - caption: Verbes en -i (avec ou sans -esc)
+    ro_columns: [0, 1, 2]
     headers: [Personne, a citi (lire), a dormi (dormir)]
     rows:
       - [eu, cit**esc**, dorm]
@@ -54,6 +57,7 @@ more_tables:
       - [voi, citiți, dormiți]
       - ["ei, ele", cit**esc**, dorm]
   - caption: Verbes en -e et en -ea
+    ro_columns: [0, 1, 2]
     headers: [Personne, a merge (aller), a vedea (voir)]
     rows:
       - [eu, merg, văd]

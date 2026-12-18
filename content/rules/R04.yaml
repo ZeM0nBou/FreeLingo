@@ -29,6 +29,7 @@ explanation: |
   - féminin et neutre : **-le** → *case* → *casele*, *cărți* → *cărțile*, *scaune* → *scaunele*.
 forms_table:
   caption: Les terminaisons du pluriel
+  ro_columns: [1, 2, 3]
   headers: [Genre et fin du mot, Singulier, Pluriel, « Les… »]
   rows:
     - [masculin (consonne), pom, pom**i**, pomi**i**]
@@ -44,6 +45,7 @@ forms_table:
     - [neutre, tren, tren**uri**, trenuri**le**]
 more_tables:
   - caption: Les consonnes qui changent devant -i
+    ro_columns: [2]
     headers: [Avant, Devient, Exemples]
     rows:
       - [t, ț, "student → studenți ; carte → cărți"]
@@ -53,6 +55,7 @@ more_tables:
       - [c (son « k »), "c (son « tch »)", "pisică → pisici (chat)"]
       - [g (son « g »), "g (son « dj »)", "coleg → colegi (collègue)"]
   - caption: Les voyelles qui changent (alternances)
+    ro_columns: [1, 2]
     headers: [Changement, Singulier, Pluriel, Traduction]
     rows:
       - [ia → ie, băiat, băieți, garçon]
@@ -65,6 +68,7 @@ more_tables:
       - [oa → o, floare, flori, fleur]
       - [o → oa, telefon, telefoane, téléphone]
   - caption: Pluriels irréguliers à apprendre par cœur
+    ro_columns: [0, 1, 2]
     headers: [Singulier, Pluriel, « Les… », Traduction]
     rows:
       - [om, oameni, oamenii, "homme, personne"]

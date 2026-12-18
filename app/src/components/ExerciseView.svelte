@@ -2,6 +2,7 @@
   /** Affiche un exercice et recueille la réponse. */
   import type { Exercise, Word } from '../lib/content/types';
   import { shuffle } from '../lib/session';
+  import Speak from './Speak.svelte';
   import TextAnswer from './TextAnswer.svelte';
 
   let {
@@ -54,9 +55,9 @@
       {gapParts[0]}<span class="trou">{exercise.type === 'choix_multiple' ? (chosen ?? '…') : text || '…'}</span>{gapParts.slice(1).join('___')}
     </p>
   {:else if exercise.type === 'transformation'}
-    <p class="phrase ro" lang="ro">{exercise.prompt} <span class="fleche">→</span> …</p>
+    <p class="phrase ro" lang="ro">{exercise.prompt}<Speak text={exercise.prompt ?? ''} /> <span class="fleche">→</span> …</p>
   {:else if exercise.type === 'traduction_ro_fr'}
-    <p class="phrase ro" lang="ro">{exercise.ro}</p>
+    <p class="phrase ro" lang="ro">{exercise.ro}<Speak text={exercise.ro} /></p>
   {:else if exercise.type === 'traduction_fr_ro'}
     <p class="phrase">{exercise.fr}</p>
   {/if}
@@ -133,7 +134,7 @@
       {#if showHelp}
         <ul>
           {#each helpWords as w (w.id)}
-            <li><span class="ro" lang="ro">{w.lemma}</span> : {w.translations.join(', ')}</li>
+            <li><span class="ro" lang="ro">{w.lemma}</span><Speak text={w.lemma} /> : {w.translations.join(', ')}</li>
           {/each}
         </ul>
         <p class="muted petit">Cette réponse comptera comme aidée.</p>
