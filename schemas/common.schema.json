@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://freelingo.local/schemas/common.schema.json",
+  "title": "Définitions partagées",
+  "$defs": {
+    "rule_id": {
+      "type": "string",
+      "pattern": "^R[0-9]{2}$",
+      "description": "Id de règle permanent, ex. R02."
+    },
+    "word_id": {
+      "type": "string",
+      "pattern": "^W[0-9]{4}$",
+      "description": "Id de mot permanent, ex. W0001."
+    },
+    "exercise_id": {
+      "type": "string",
+      "pattern": "^E[0-9]{5}$",
+      "description": "Id d'exercice permanent, ex. E00001."
+    },
+    "nonempty_text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "iso_datetime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
+      "description": "Date ISO 8601 complète (UTC conseillé)."
+    }
+  }
+}

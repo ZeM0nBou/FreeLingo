@@ -1,0 +1,200 @@
+"""Vérifie que les schémas JSON sont valides et qu'ils acceptent / rejettent ce qu'il faut."""
+
+import copy
+import json
+from pathlib import Path
+
+import pytest
+from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
+
+ROOT = Path(__file__).resolve().parents[2]
+SCHEMAS = ROOT / "schemas"
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def _load(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _registry() -> Registry:
+    resources = []
+    for f in SCHEMAS.glob("*.schema.json"):
+        schema = _load(f)
+        resources.append((schema["$id"], Resource.from_contents(schema)))
+    return Registry().with_resources(resources)
+
+
+REGISTRY = _registry()
+
+
+def validator(name: str) -> Draft202012Validator:
+    return Draft202012Validator(
+        _load(SCHEMAS / f"{name}.schema.json"),
+        registry=REGISTRY,
+        format_checker=Draft202012Validator.FORMAT_CHECKER,
+    )
+
+
+def errors(name: str, data) -> list[str]:
+    return [e.message for e in validator(name).iter_errors(data)]
+
+
+@pytest.fixture
+def rule():
+    return _load(FIXTURES / "rule_valid.json")
+
+
+@pytest.fixture
+def words():
+    return _load(FIXTURES / "words_valid.json")
+
+
+@pytest.fixture
+def exercises():
+    return _load(FIXTURES / "exercises_valid.json")
+
+
+@pytest.fixture
+def progress():
+    return _load(FIXTURES / "progress_valid.json")
+
+
+def bundle(rule, words, exercises):
+    valid_only = []
+    for ex in exercises:
+        if ex["status"] == "valide":
+            ex = copy.deepcopy(ex)
+            ex.pop("review", None)
+            valid_only.append(ex)
+    return {
+        "format": "freelingo-content",
+        "schema_version": 1,
+        "content_version": "test",
+        "generated_at": "2026-12-18T10:00:00Z",
+        "rules": [rule],
+        "words": words,
+        "exercises": valid_only,
+    }
+
+
+# --- Les schémas eux-mêmes -------------------------------------------------
+
+
+@pytest.mark.parametrize("path", sorted(SCHEMAS.glob("*.schema.json")), ids=lambda p: p.name)
+def test_schema_is_valid_draft_2020_12(path):
+    Draft202012Validator.check_schema(_load(path))
+
+
+# --- Données valides --------------------------------------------------------
+
+
+def test_valid_rule(rule):
+    assert errors("rule", rule) == []
+
+
+def test_valid_words(words):
+    for w in words:
+        assert errors("word", w) == [], w["id"]
+
+
+def test_valid_exercises(exercises):
+    for ex in exercises:
+        assert errors("exercise", ex) == [], ex["id"]
+
+
+def test_valid_bundle(rule, words, exercises):
+    assert errors("content-bundle", bundle(rule, words, exercises)) == []
+
+
+def test_valid_progress(progress):
+    assert errors("progress-export", progress) == []
+
+
+# --- Données volontairement fausses ----------------------------------------
+
+
+def test_rule_needs_exactly_five_examples(rule):
+    rule["examples"] = rule["examples"][:4]
+    assert errors("rule", rule)
+    rule["examples"] = rule["examples"] * 2
+    assert errors("rule", rule)
+
+
+def test_rule_id_format(rule):
+    rule["id"] = "R2"
+    assert errors("rule", rule)
+
+
+def test_noun_requires_gender(words):
+    noun = words[0]
+    del noun["gender"]
+    assert errors("word", noun)
+
+
+def test_verb_must_not_have_gender(words):
+    verb = words[2]
+    verb["gender"] = "m"
+    assert errors("word", verb)
+
+
+def test_bad_gender_value(words):
+    words[0]["gender"] = "x"
+    assert errors("word", words[0])
+
+
+def test_exercise_unknown_status(exercises):
+    exercises[0]["status"] = "ok"
+    assert errors("exercise", exercises[0])
+
+
+def test_exercise_needs_an_accepted_answer(exercises):
+    exercises[0]["accepted_answers"] = []
+    assert errors("exercise", exercises[0])
+
+
+def test_gap_exercise_needs_a_gap(exercises):
+    exercises[0]["prompt"] = "Casa este mare."
+    assert errors("exercise", exercises[0])
+
+
+def test_multiple_choice_needs_choices(exercises):
+    del exercises[2]["choices"]
+    assert errors("exercise", exercises[2])
+
+
+def test_ordering_needs_tokens(exercises):
+    del exercises[3]["tokens"]
+    assert errors("exercise", exercises[3])
+
+
+def test_exercise_rejects_unknown_field(exercises):
+    exercises[0]["phrase"] = "x"
+    assert errors("exercise", exercises[0])
+
+
+def test_bundle_rejects_non_valid_exercise(rule, words, exercises):
+    b = bundle(rule, words, exercises)
+    b["exercises"].append({**exercises[1]})  # statut a_relire
+    assert errors("content-bundle", b)
+
+
+def test_bundle_rejects_review_data(rule, words, exercises):
+    b = bundle(rule, words, exercises)
+    b["exercises"][0]["review"] = {"lexicon": "ok"}
+    assert errors("content-bundle", b)
+
+
+def test_progress_rejects_unknown_error_type(progress):
+    progress["answers"][0]["error_type"] = "faute"
+    assert errors("progress-export", progress)
+
+
+def test_progress_rejects_bad_date(progress):
+    progress["answers"][0]["date"] = "hier"
+    assert errors("progress-export", progress)
+
+
+def test_progress_requires_format_marker(progress):
+    progress["format"] = "autre-appli"
+    assert errors("progress-export", progress)

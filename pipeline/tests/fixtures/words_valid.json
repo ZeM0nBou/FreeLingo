@@ -1,0 +1,28 @@
+[
+  {
+    "id": "W0001",
+    "lemma": "băiat",
+    "translations": ["garçon"],
+    "category": "nom",
+    "gender": "m",
+    "forms": { "sg.indef": "băiat", "sg.def": "băiatul", "pl.indef": "băieți", "pl.def": "băieții" },
+    "available_from_rule": "R02"
+  },
+  {
+    "id": "W0002",
+    "lemma": "casă",
+    "translations": ["maison"],
+    "category": "nom",
+    "gender": "f",
+    "forms": { "sg.indef": "casă", "sg.def": "casa", "pl.indef": "case", "pl.def": "casele" },
+    "available_from_rule": "R02"
+  },
+  {
+    "id": "W0003",
+    "lemma": "a citi",
+    "translations": ["lire"],
+    "category": "verbe",
+    "forms": { "pres.1sg": "citesc", "pres.3sg": "citește" },
+    "available_from_rule": "R01"
+  }
+]

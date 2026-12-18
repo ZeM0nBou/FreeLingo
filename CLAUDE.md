@@ -1,0 +1,89 @@
+# FreeLingo : règles du projet
+
+PWA personnelle, de type Duolingo, pour apprendre la **grammaire roumaine** quand on est francophone. Usage familial, sans compte ni serveur. **Interface en français.**
+
+Le plan détaillé, l'arborescence et les décisions techniques sont dans `docs/architecture.md`. Le cahier des charges d'origine est dans `docs/cahier-des-charges.md`.
+
+## Méthode de travail
+
+- Avancer **étape par étape** (liste en bas de ce fichier). À la fin de chaque étape : lancer les tests, résumer ce qui marche et ce qui ne marche pas, puis **attendre la validation** de l'utilisateur avant l'étape suivante.
+- **Ne jamais inventer un résultat de vérification.** Si une source (lexique, API, relecteur) est indisponible, le dire et marquer les phrases concernées `a_relire`. Un contrôle non fait s'écrit `non_fait`, jamais `ok`.
+- Répondre et documenter en français.
+
+## Architecture : deux parties séparées
+
+1. `content/` et `pipeline/` : la source du contenu, écrite à la main en YAML, et des scripts Python qui la valident et produisent du JSON.
+2. `app/` : la PWA (Vite, TypeScript, Svelte, vite-plugin-pwa, Dexie, ts-fsrs). Elle ne lit **que** le JSON produit (`app/public/content/content.json`).
+- **Aucun appel à une IA ou à une API de traduction depuis l'appli.**
+- Le contrat entre les deux parties est fixé par `schemas/*.schema.json` (JSON Schema 2020-12). Tout changement de format passe d'abord par le schéma et ses tests.
+- L'appli doit fonctionner **entièrement hors ligne** après la première ouverture, sur mobile comme sur PC.
+
+## Données : règles intangibles
+
+- **Les ids sont permanents** : `R01`, `W0001`, `E00001`. On ne les modifie jamais et on ne les réutilise jamais, même quand on corrige une phrase. Un exercice retiré passe en `rejete` et son id va dans `retired_exercise_ids`. Tous les ids émis sont listés dans `content/registre_ids.json`.
+- **La progression est stockée à part du contenu** (base IndexedDB distincte). Une mise à jour du contenu ne doit **jamais** l'effacer. Un exercice disparu du contenu garde son historique.
+- Les formats sont versionnés : `schema_version` dans le bundle et dans l'export, version Dexie avec des fonctions de migration. Toute évolution de format s'accompagne d'une migration et d'un test.
+- L'accès aux données de progression passe par l'interface `ProgressStore` (pas de Dexie ailleurs), pour pouvoir ajouter une synchronisation plus tard.
+
+## Qualité du contenu : la priorité du projet
+
+Mieux vaut 100 phrases sûres que 1 000 douteuses.
+
+1. Les fiches de règles sont écrites en premier et **relues par l'utilisateur** (`review_status: valide`) avant toute génération de phrases pour cette règle.
+2. Écrire la phrase **roumaine d'abord**, puis la traduire en français naturel.
+3. N'utiliser que des mots (`available_from_rule`) et des règles déjà introduits. Varier les thèmes, les personnes et les structures.
+4. Validation automatique (`pipeline/validate.py`) :
+   - mots et formes présents dans le vocabulaire autorisé **et** dans un lexique de référence (Wiktionnaire via kaikki.org ; RoMorphoDict ou dexonline si disponibles) ;
+   - genre, accord et conjugaison cohérents ;
+   - règle visée réellement présente dans la phrase ;
+   - ș et ț à virgule partout, jamais ş/ţ à cédille ; pas de doublons.
+5. Contre-traduction roumain → français avec Google Cloud Translation, **sans lui montrer notre traduction**. En cas d'écart de sens, statut `a_relire`. Cette étape est **facultative** : sans clé, le pipeline fonctionne et indique `back_translation: non_fait`. Les résultats sont mis en cache (`pipeline/cache/`). Le script s'arrête avant **400 000 caractères par mois**.
+6. Relecture par le sous-agent `relecteur-roumain` (`.claude/agents/`), qui démarre avec un contexte vierge. Le moindre doute donne `a_relire`.
+7. **Seuls les exercices `valide` entrent dans l'appli.**
+8. Le pipeline produit une page de relecture simple (roumain, français, règle, remarques) à montrer à un roumanophone.
+
+## Secrets
+
+- La clé API est dans `.env`, qui n'est **jamais commité** et que Claude ne lit pas. Un hook bloque `.env` ; `.env.example` documente les variables.
+
+## Exercices et correction des réponses
+
+Types d'exercice : choix multiple, phrase à trou, mots à remettre dans l'ordre, transformation, traduction roumain → français, traduction français → roumain au clavier.
+
+- Chaque leçon commence par la fiche de la règle, qui reste consultable pendant les exercices.
+- Après une erreur, expliquer **pourquoi** en renvoyant à la règle, pas seulement donner la bonne réponse.
+- Avant de comparer une réponse :
+  - ignorer la casse, la ponctuation finale et les espaces en trop ;
+  - normaliser ş/ţ (cédille) en ș/ț (virgule).
+- Diacritiques oubliés : la réponse est acceptée avec un avertissement, **sauf** si les diacritiques distinguent deux formes visées par l'exercice (`diacritics_strict`, ex. *casă* / *casa*).
+- Accepter les variantes légitimes : pronom sujet omis ou présent, synonymes, ordre des mots, tu ou vous selon le contexte. Elles figurent dans `accepted_answers`, ou sont dérivées par des règles de correction testées.
+- Afficher les boutons ă â î ș ț au-dessus du champ de saisie.
+- Proposer les boutons « Ma réponse était correcte » et « Signaler ». Ils sont enregistrés dans une liste exportable.
+
+## Progression
+
+- Sauvegarde locale automatique après chaque réponse, et demande de stockage persistant (`navigator.storage.persist()`).
+- Export et import de la progression en un fichier JSON (`schemas/progress-export.schema.json`), avec confirmation avant d'écraser des données.
+- Rappel discret si le dernier export date de plus de 30 jours.
+- Plusieurs profils locaux, sans mot de passe.
+- FSRS planifie les révisions. Les règles au taux d'erreur élevé reviennent plus souvent.
+- Écran de statistiques : réussite par règle, exercices à revoir aujourd'hui.
+
+## Hors périmètre (pour l'instant)
+
+Notifications, comptes, synchronisation, audio, classements, publication sur un store.
+
+## Commandes
+
+- Tests du pipeline : `python3 -m pytest pipeline/tests -q`
+- Tests de l'appli (à partir de l'étape 2) : `cd app && npm test`
+
+## Étapes
+
+1. Plan, arborescence, schémas JSON et `CLAUDE.md`
+2. Appli minimale avec la règle 2 et 10 exercices écrits à la main : leçon, correction, sauvegarde
+3. Pipeline de validation, testé avec des phrases volontairement fausses
+4. Les 5 fiches de règles, pour relecture
+5. Génération et validation d'environ 40 exercices par règle
+6. Révisions FSRS, profils, statistiques, export et import
+7. Mode hors ligne, installation sur mobile, déploiement

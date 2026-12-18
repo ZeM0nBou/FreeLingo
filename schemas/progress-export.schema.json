@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://freelingo.local/schemas/progress-export.schema.json",
+  "title": "Export de la progression (fichier JSON téléchargé par l'utilisateur)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "schema_version", "exported_at", "profiles", "answers", "cards", "flags"],
+  "properties": {
+    "format": { "const": "freelingo-progress" },
+    "schema_version": { "type": "integer", "minimum": 1, "description": "Version du schéma de progression ; l'import migre les versions plus anciennes." },
+    "exported_at": { "$ref": "common.schema.json#/$defs/iso_datetime" },
+    "app_version": { "type": "string" },
+    "content_version": { "type": "string" },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "created_at"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "$ref": "common.schema.json#/$defs/nonempty_text" },
+          "created_at": { "$ref": "common.schema.json#/$defs/iso_datetime" },
+          "last_export_at": { "$ref": "common.schema.json#/$defs/iso_datetime" }
+        }
+      }
+    },
+    "answers": { "type": "array", "items": { "$ref": "answer.schema.json" } },
+    "cards": {
+      "type": "array",
+      "description": "État FSRS par profil et par exercice.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["profile_id", "exercise_id", "fsrs"],
+        "properties": {
+          "profile_id": { "type": "string", "minLength": 1 },
+          "exercise_id": { "$ref": "common.schema.json#/$defs/exercise_id" },
+          "fsrs": {
+            "type": "object",
+            "description": "Carte ts-fsrs sérialisée (dates en ISO). Champs supplémentaires tolérés pour suivre les versions de la bibliothèque.",
+            "required": ["due", "state"],
+            "properties": {
+              "due": { "$ref": "common.schema.json#/$defs/iso_datetime" },
+              "state": { "type": "integer", "minimum": 0, "maximum": 3 },
+              "stability": { "type": "number" },
+              "difficulty": { "type": "number" },
+              "reps": { "type": "integer", "minimum": 0 },
+              "lapses": { "type": "integer", "minimum": 0 },
+              "last_review": { "$ref": "common.schema.json#/$defs/iso_datetime" }
+            }
+          }
+        }
+      }
+    },
+    "flags": {
+      "type": "array",
+      "description": "Contestations (« Ma réponse était correcte ») et signalements, exportables.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "profile_id", "date", "exercise_id", "kind"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "profile_id": { "type": "string", "minLength": 1 },
+          "date": { "$ref": "common.schema.json#/$defs/iso_datetime" },
+          "exercise_id": { "$ref": "common.schema.json#/$defs/exercise_id" },
+          "kind": { "enum": ["contestation", "signalement"] },
+          "answer": { "type": "string" },
+          "comment": { "type": "string" }
+        }
+      }
+    }
+  }
+}
