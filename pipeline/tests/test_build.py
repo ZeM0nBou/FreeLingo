@@ -37,7 +37,8 @@ def test_le_contenu_du_depot_se_construit(content_copy, tmp_path):
 
 
 def test_seuls_les_exercices_valides_sont_publies_sans_relecture(content_copy, tmp_path):
-    source = yaml.safe_load(exercises_file(content_copy).read_text(encoding="utf-8"))
+    source = [e for f in sorted((content_copy / "exercises").glob("*.yaml"))
+              for e in yaml.safe_load(f.read_text(encoding="utf-8"))]
     bundle = build(content_copy, tmp_path / "out.json")
     published = {e["id"] for e in bundle["exercises"]}
     assert published == {e["id"] for e in source if e["status"] == "valide"}
