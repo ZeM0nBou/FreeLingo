@@ -7,6 +7,10 @@
   import type { ProgressStore } from '../lib/storage/types';
   import ExerciseView from './ExerciseView.svelte';
   import Feedback from './Feedback.svelte';
+  import { saveSettings, settings } from '../lib/settings.svelte';
+  import { speechSupported } from '../lib/speech.svelte';
+
+  const canSpeak = speechSupported();
 
   let {
     rule,
@@ -132,6 +136,19 @@
   <div class="progression" role="progressbar" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={index + (result ? 1 : 0)}>
     <div style:width="{((index + (result || done ? 1 : 0)) / Math.max(queue.length, 1)) * 100}%"></div>
   </div>
+  {#if canSpeak}
+    <button
+      type="button"
+      class="discret"
+      aria-pressed={settings.autoSpeak}
+      aria-label={settings.autoSpeak ? 'Lecture automatique activée' : 'Lecture automatique coupée'}
+      title="Lire la phrase après chaque exercice"
+      onclick={() => {
+        settings.autoSpeak = !settings.autoSpeak;
+        saveSettings();
+      }}>{settings.autoSpeak ? '🔊' : '🔇'}</button
+    >
+  {/if}
   <button type="button" class="discret" onclick={onShowRule}>Fiche</button>
 </header>
 

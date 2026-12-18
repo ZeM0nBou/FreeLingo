@@ -3,6 +3,8 @@
   import type { Exercise } from '../lib/content/types';
   import type { GradeResult } from '../lib/grading/grade';
   import Speak from './Speak.svelte';
+  import { speak } from '../lib/speech.svelte';
+  import { settings } from '../lib/settings.svelte';
 
   let {
     exercise,
@@ -34,6 +36,11 @@
   let flagOpen = $state(false);
   let comment = $state('');
   const ok = $derived(result.correct || overridden);
+
+  // La phrase correcte est lue dès que la correction s'affiche (réglable dans la séance).
+  $effect(() => {
+    if (settings.autoSpeak) speak(exercise.ro, undefined, { auto: true });
+  });
 
   // Sur ordinateur : « Entrée » passe à l'exercice suivant.
   let nextButton: HTMLButtonElement | undefined = $state();

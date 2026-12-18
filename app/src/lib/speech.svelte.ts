@@ -34,9 +34,16 @@ export function findRomanianVoice(voices: readonly SpeechSynthesisVoice[]): Spee
   return ro.find((v) => v.localService) ?? ro[0] ?? null;
 }
 
+let noticeShown = false;
+
+/**
+ * Lit `text` en roumain. Avec `auto` (lecture automatique), le message « pas de voix roumaine »
+ * ne s'affiche qu'une fois, pour ne pas revenir à chaque exercice.
+ */
 export function speak(
   text: string,
   synth: SpeechSynthesis | undefined = globalThis.speechSynthesis,
+  { auto = false }: { auto?: boolean } = {},
 ): SpeakResult {
   if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return 'non_disponible';
   const spoken = cleanForSpeech(text);
@@ -45,7 +52,8 @@ export function speak(
   const voice = findRomanianVoice(voices);
   // Liste de voix connue mais sans roumain : mieux vaut prévenir que lire avec une voix française.
   if (voices.length > 0 && !voice) {
-    speechNotice.text = NO_VOICE_HELP;
+    if (!auto || !noticeShown) speechNotice.text = NO_VOICE_HELP;
+    noticeShown = true;
     return 'pas_de_voix';
   }
   const u = new SpeechSynthesisUtterance(spoken);

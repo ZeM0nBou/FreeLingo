@@ -71,3 +71,16 @@ describe('speak', () => {
     expect(speak('Casa', undefined)).toBe('non_disponible');
   });
 });
+
+describe('lecture automatique', () => {
+  it("ne répète pas l'avis de voix absente à chaque exercice", async () => {
+    vi.resetModules(); // module neuf : l'avis n'a encore jamais été montré
+    const { speak, speechNotice } = await import('../src/lib/speech.svelte');
+    const s = synth([voice('fr-FR')]);
+    speak('Casa', s, { auto: true });
+    expect(speechNotice.text).toContain('Roumain');
+    speechNotice.text = '';
+    speak('Casa', s, { auto: true });
+    expect(speechNotice.text).toBe('');
+  });
+});
