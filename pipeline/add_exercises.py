@@ -66,7 +66,10 @@ def derived_variants(ro: str) -> list[str]:
     """Variantes roumaines toujours correctes : pronom sujet omis, « e » pour « este »."""
     out = [ro]
     words = ro.split()
-    if len(words) >= 2 and words[0].lower() in SUBJECT_PRONOUNS:
+    # « voi » n'est le pronom « vous » que devant un verbe en -ți (voi mergeți, voi ați fost) :
+    # dans « Voi merge » (j'irai), c'est l'auxiliaire du futur, qu'on ne peut pas omettre.
+    is_vous = words[0].lower() != "voi" or (len(words) >= 2 and words[1].lower().endswith("ți"))
+    if len(words) >= 2 and words[0].lower() in SUBJECT_PRONOUNS and is_vous:
         rest = words[1:]
         out.append(" ".join([rest[0][:1].upper() + rest[0][1:], *rest[1:]]))
     for s in list(out):

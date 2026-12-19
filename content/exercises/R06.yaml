@@ -8,11 +8,11 @@
   fr: Ma mère est à la maison.
   accepted_answers: [Mama mea este acasă., Mama mea e acasă.]
   explanation: 'Le possessif se place après le nom, qui prend l''article défini : mama mea. Mama est féminin singulier, donc mea.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00215
   rule_id: R06
@@ -23,11 +23,11 @@
   fr: Mon père travaille beaucoup.
   accepted_answers: [Tatăl meu lucrează mult., Tatăl meu muncește mult.]
   explanation: 'Tată prend l''article -l : tatăl. Masculin singulier, donc meu.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00216
   rule_id: R06
@@ -38,11 +38,11 @@
   fr: Mon frère a deux enfants.
   accepted_answers: [Fratele meu are doi copii.]
   explanation: Fratele (le frère) + meu, masculin singulier.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00217
   rule_id: R06
@@ -53,11 +53,11 @@
   fr: Ma sœur habite en ville.
   accepted_answers: [Sora mea locuiește în oraș., Sora mea locuiește la oraș.]
   explanation: Soră devient sora (la sœur) ; féminin singulier, donc mea.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00218
   rule_id: R06
@@ -68,14 +68,12 @@
   fr: Nos enfants sont à l'école.
   accepted_answers: [Copiii noștri sunt la școală.]
   explanation: Copiii (les enfants) est masculin pluriel, donc noștri.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
-    notes:
-    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
   diacritics_strict: true
 - id: E00219
   rule_id: R06
@@ -86,11 +84,11 @@
   fr: Où sont tes clés ?
   accepted_answers: ['Unde sunt cheile tale?']
   explanation: Cheile (les clés) est féminin pluriel, donc tale.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00220
   rule_id: R06
@@ -101,11 +99,11 @@
   fr: Leur maison est grande.
   accepted_answers: [Casa lor este mare., Casa lor e mare.]
   explanation: 'Lor (leur) ne change jamais : casa lor, copiii lor.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00221
   rule_id: R06
@@ -116,11 +114,11 @@
   fr: Vos amis sont ici.
   accepted_answers: [Prietenii voștri sunt aici., Prietenii dumneavoastră sunt aici.]
   explanation: 'Prietenii est masculin pluriel : voștri (vous, plusieurs personnes). Pour une seule personne qu''on vouvoie : dumneavoastră.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00222
   rule_id: R06
@@ -128,17 +126,15 @@
   type: traduction_fr_ro
   instruction: Traduis en roumain.
   ro: Bunica noastră gătește o supă.
-  fr: Notre grand-mère cuisine une soupe.
+  fr: Notre grand-mère prépare une soupe.
   accepted_answers: [Bunica noastră gătește o supă., Bunica noastră face o supă.]
   explanation: Bunica (la grand-mère) est féminin singulier, donc noastră.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
-    notes:
-    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
   diacritics_strict: true
 - id: E00223
   rule_id: R06
@@ -149,11 +145,11 @@
   fr: Mes parents habitent ici.
   accepted_answers: [Părinții mei locuiesc aici.]
   explanation: Părinții (les parents) est masculin pluriel, donc mei.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00224
   rule_id: R06
@@ -164,14 +160,12 @@
   fr: Ton téléphone est sur la table.
   accepted_answers: [Telefonul tău este pe masă., Telefonul tău e pe masă.]
   explanation: 'Telefon est neutre : au singulier, il se comporte comme un masculin, donc tău.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
-    notes:
-    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
   diacritics_strict: true
 - id: E00225
   rule_id: R06
@@ -182,14 +176,12 @@
   fr: Notre voiture est neuve.
   accepted_answers: [Mașina noastră este nouă., Mașina noastră e nouă.]
   explanation: Mașina est féminin singulier, donc noastră ; l'adjectif nouă s'accorde aussi au féminin.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
-    notes:
-    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
   diacritics_strict: true
 - id: E00226
   rule_id: R06
@@ -200,11 +192,11 @@
   fr: Mon fils dort.
   accepted_answers: [Fiul meu doarme.]
   explanation: Fiu devient fiul (le fils) ; masculin singulier, donc meu.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00227
   rule_id: R06
@@ -215,11 +207,11 @@
   fr: Sa maison est petite.
   accepted_answers: [Sa maison est petite., Sa maison à elle est petite.]
   explanation: 'Ei : la maison d''elle. Le français dit « sa » ; le roumain précise que la propriétaire est une femme.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00228
   rule_id: R06
@@ -230,11 +222,11 @@
   fr: Son chien est grand.
   accepted_answers: [Son chien est grand., Son chien à lui est grand., Son chien est gros.]
   explanation: 'Lui : le chien de lui (le propriétaire est un homme).'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00229
   rule_id: R06
@@ -243,13 +235,13 @@
   instruction: Traduis en français.
   ro: Surorile mele sunt aici.
   fr: Mes sœurs sont ici.
-  accepted_answers: [Mes sœurs sont ici.]
+  accepted_answers: [Mes sœurs sont ici., Mes sœurs sont là.]
   explanation: Surorile (les sœurs) est féminin pluriel, donc mele.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00230
   rule_id: R06
@@ -258,13 +250,13 @@
   instruction: Traduis en français.
   ro: Unde este camera ta?
   fr: Où est ta chambre ?
-  accepted_answers: ['Où est ta chambre ?', 'Où est ta pièce ?']
+  accepted_answers: ['Où est ta chambre ?', 'Où est ta pièce ?', 'Où se trouve ta chambre ?', 'Elle est où, ta chambre ?']
   explanation: Camera (la chambre) est féminin singulier, donc ta.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00231
   rule_id: R06
@@ -275,11 +267,11 @@
   fr: Notre enfant lit très bien.
   accepted_answers: [Notre enfant lit très bien.]
   explanation: Copilul est masculin singulier, donc nostru.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00232
   rule_id: R06
@@ -288,13 +280,13 @@
   instruction: Traduis en français.
   ro: Prietena mea are o pisică.
   fr: Mon amie a un chat.
-  accepted_answers: [Mon amie a un chat., Ma copine a un chat., Mon amie a une chatte., Ma copine a une chatte.]
+  accepted_answers: [Mon amie a un chat., Ma copine a un chat., Mon amie a une chatte., Ma copine a une chatte., Ma petite amie a un chat., Ma petite copine a un chat., Ma petite amie a une chatte.]
   explanation: Prietena (l'amie) est féminin singulier, donc mea.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00233
   rule_id: R06
@@ -303,14 +295,16 @@
   instruction: Traduis en français.
   ro: Vecinii noștri sunt foarte buni.
   fr: Nos voisins sont très gentils.
-  accepted_answers: [Nos voisins sont très gentils., Nos voisins sont très bons.]
+  accepted_answers: [Nos voisins sont très gentils., Nos voisins sont très bons., Nos voisins sont très sympas., Nos voisins sont très sympathiques., Nos voisins sont très aimables.]
   explanation: 'Vecinii est masculin pluriel : noștri, et l''adjectif buni.'
   status: a_relire
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: doute
     human: non_fait
+    notes:
+    - 'Relecteur : « foarte buni » dit d''une personne est peut-être peu naturel (un natif dirait plutôt « amabili », absent du vocabulaire).'
 - id: E00234
   rule_id: R06
   word_ids: [W0030, W0138, W0082, W0119]
@@ -318,13 +312,13 @@
   instruction: Traduis en français.
   ro: Mătușa lor locuiește acolo.
   fr: Leur tante habite là-bas.
-  accepted_answers: [Leur tante habite là-bas., Leur tante vit là-bas.]
+  accepted_answers: [Leur tante habite là-bas., Leur tante vit là-bas., Leur tante habite là., Leur tante vit là.]
   explanation: Lor (leur) ne change pas, quel que soit le nom.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00235
   rule_id: R06
@@ -332,15 +326,15 @@
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « Ma mère cuisine dans la cuisine ».
   ro: Mama mea gătește în bucătărie.
-  fr: Ma mère cuisine dans la cuisine.
+  fr: Ma mère prépare à manger dans la cuisine.
   tokens: [Mama, mea, gătește, în, bucătărie]
-  accepted_answers: [Mama mea gătește în bucătărie.]
+  accepted_answers: [Mama mea gătește în bucătărie., În bucătărie gătește mama mea.]
   explanation: 'Le possessif suit le nom à l''article défini : mama mea.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00236
   rule_id: R06
@@ -350,13 +344,13 @@
   ro: Unde este telefonul meu?
   fr: Où est mon téléphone ?
   tokens: [Unde, este, telefonul, meu]
-  accepted_answers: ['Unde este telefonul meu?']
+  accepted_answers: ['Unde este telefonul meu?', 'Telefonul meu unde este?']
   explanation: 'Telefonul meu : le possessif après le nom. Telefon est neutre, masculin au singulier : meu.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00237
   rule_id: R06
@@ -366,13 +360,13 @@
   ro: Frații tăi sunt acasă.
   fr: Tes frères sont à la maison.
   tokens: [Frații, tăi, sunt, acasă]
-  accepted_answers: [Frații tăi sunt acasă.]
+  accepted_answers: [Frații tăi sunt acasă., Acasă sunt frații tăi.]
   explanation: Frații (les frères) est masculin pluriel, donc tăi.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00238
   rule_id: R06
@@ -384,11 +378,11 @@
   tokens: [Fiica, noastră, are, un, câine]
   accepted_answers: [Fiica noastră are un câine.]
   explanation: Fiica (la fille) est féminin singulier, donc noastră.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00239
   rule_id: R06
@@ -398,13 +392,13 @@
   ro: Bunicii lor sunt aici.
   fr: Leurs grands-parents sont ici.
   tokens: [Bunicii, lor, sunt, aici]
-  accepted_answers: [Bunicii lor sunt aici.]
+  accepted_answers: [Bunicii lor sunt aici., Aici sunt bunicii lor.]
   explanation: 'Lor ne change pas : bunicii lor.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00240
   rule_id: R06
@@ -416,11 +410,11 @@
   tokens: [Soțul, ei, lucrează, mult]
   accepted_answers: [Soțul ei lucrează mult.]
   explanation: 'Ei : le mari d''elle.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00241
   rule_id: R06
@@ -432,11 +426,11 @@
   prompt: Fratele ___ este student.
   accepted_answers: [meu]
   explanation: 'Fratele est masculin singulier : meu.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00242
   rule_id: R06
@@ -448,11 +442,11 @@
   prompt: Sora ___ este acasă.
   accepted_answers: [ta]
   explanation: 'Sora est féminin singulier : ta.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00243
   rule_id: R06
@@ -464,11 +458,11 @@
   prompt: Copiii ___ dorm.
   accepted_answers: [noștri]
   explanation: 'Copiii est masculin pluriel : noștri.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00244
   rule_id: R06
@@ -480,11 +474,11 @@
   prompt: Cheile ___ sunt pe masă.
   accepted_answers: [mele]
   explanation: 'Cheile est féminin pluriel : mele.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00245
   rule_id: R06
@@ -496,11 +490,11 @@
   prompt: Casa ___ este mare.
   accepted_answers: [lor]
   explanation: Leur se dit lor, qui ne change jamais.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00246
   rule_id: R06
@@ -512,11 +506,11 @@
   prompt: Mama ___ gătește.
   accepted_answers: [voastră, dumneavoastră]
   explanation: 'Mama est féminin singulier : voastră (vous, plusieurs personnes). En vouvoyant une seule personne : dumneavoastră.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00247
   rule_id: R06
@@ -529,11 +523,11 @@
   choices: [tăi, ta, tău, tale]
   accepted_answers: [tăi]
   explanation: 'Prietenii est masculin pluriel : tăi.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00248
   rule_id: R06
@@ -546,11 +540,11 @@
   choices: [meu, mei, mele, mea]
   accepted_answers: [mea]
   explanation: 'Bunica est féminin singulier : mea.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00249
   rule_id: R06
@@ -563,11 +557,11 @@
   choices: [noastre, noștri, nostru, noastră]
   accepted_answers: [noastre]
   explanation: 'Telefon est neutre : au pluriel, il se comporte comme un féminin, donc noastre.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00250
   rule_id: R06
@@ -580,11 +574,11 @@
   choices: [ea, ei, lor, lui]
   accepted_answers: [ei]
   explanation: 'Le chien d''elle : ei. Lui serait le chien d''un homme ; ea est le pronom sujet « elle ».'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00251
   rule_id: R06
@@ -597,11 +591,11 @@
   choices: [el, lui, lor, ei]
   accepted_answers: [lui]
   explanation: 'La maison de lui : lui. Ei serait la maison d''une femme ; el est le pronom sujet « il ».'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00252
   rule_id: R06
@@ -614,11 +608,11 @@
   choices: [Frați, Fratele, Frate]
   accepted_answers: [Fratele]
   explanation: 'Devant le possessif, le nom prend l''article défini : fratele meu.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00253
   rule_id: R06
@@ -630,11 +624,11 @@
   prompt: sora mea
   accepted_answers: [surorile mele]
   explanation: 'Soră → surori, avec l''article : surorile ; le possessif devient mele (féminin pluriel).'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00254
   rule_id: R06
@@ -646,11 +640,11 @@
   prompt: fratele tău
   accepted_answers: [frații tăi]
   explanation: 'Frate → frați, avec l''article : frații ; le possessif devient tăi (masculin pluriel).'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00255
   rule_id: R06
@@ -662,9 +656,9 @@
   prompt: telefonul nostru
   accepted_answers: [telefoanele noastre]
   explanation: 'Telefon est neutre : au pluriel, féminin, donc noastre.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait

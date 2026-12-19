@@ -78,3 +78,10 @@ def test_formes_contractees_et_pleines():
     assert "Vreau să-l văd." in ae.derived_variants("Vreau să îl văd.")
     # « nu » suivi d'un autre mot ne change pas
     assert ae.derived_variants("Nu merg.") == ["Nu merg."]
+
+
+def test_voi_auxiliaire_du_futur_jamais_omis():
+    import add_exercises as ae
+    assert ae.derived_variants("Voi veni la tine.") == ["Voi veni la tine."]
+    assert "Ați fost acolo?" in ae.derived_variants("Voi ați fost acolo?")
+    assert "Mergeți acasă." in ae.derived_variants("Voi mergeți acasă.")

@@ -6,13 +6,13 @@
   instruction: Traduis en roumain.
   ro: Te sun mâine.
   fr: Je t'appelle demain.
-  accepted_answers: [Te sun mâine., Mâine te sun., Eu te sun mâine., O să te sun mâine.]
+  accepted_answers: [Te sun mâine., Mâine te sun., Eu te sun mâine., O să te sun mâine., Mâine o să te sun., Eu o să te sun mâine.]
   explanation: 'Le pronom te se place devant le verbe : te sun.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00343
   rule_id: R09
@@ -23,11 +23,11 @@
   fr: Je t'aime.
   accepted_answers: [Te iubesc., Eu te iubesc.]
   explanation: Te (te) se place devant le verbe, comme en français.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00344
   rule_id: R09
@@ -38,11 +38,11 @@
   fr: Je vois maman.
   accepted_answers: [O văd pe mama., Eu o văd pe mama.]
   explanation: 'Devant une personne précise, on met pe et on reprend le pronom : o văd pe mama.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00345
   rule_id: R09
@@ -51,13 +51,13 @@
   instruction: Traduis en roumain.
   ro: Nu-l găsesc.
   fr: Je ne le trouve pas.
-  accepted_answers: [Nu-l găsesc., Nu îl găsesc.]
+  accepted_answers: [Nu-l găsesc., Nu îl găsesc., Eu nu-l găsesc., Eu nu îl găsesc.]
   explanation: 'Îl (le) devient -l après nu : nu-l găsesc. Nu îl găsesc est juste aussi.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00346
   rule_id: R09
@@ -68,11 +68,11 @@
   fr: Je l'ai vu hier.
   accepted_answers: [L-am văzut ieri., Ieri l-am văzut., Eu l-am văzut ieri.]
   explanation: 'Au passé composé, îl devient l- et se colle à l''auxiliaire : l-am văzut.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00347
   rule_id: R09
@@ -83,11 +83,11 @@
   fr: Je l'ai vue hier.
   accepted_answers: [Am văzut-o ieri., Ieri am văzut-o., Eu am văzut-o ieri.]
   explanation: 'Au passé composé, o (la) se place après le participe : am văzut-o.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00348
   rule_id: R09
@@ -98,14 +98,12 @@
   fr: Il nous aide beaucoup.
   accepted_answers: [El ne ajută mult., Ne ajută mult.]
   explanation: 'Ne (nous) se place devant le verbe : ne ajută.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
-    notes:
-    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
   diacritics_strict: true
 - id: E00349
   rule_id: R09
@@ -116,12 +114,13 @@
   fr: Je vous attends à la maison.
   accepted_answers: [Vă aștept acasă., Eu vă aștept acasă.]
   explanation: Vă (vous) se place devant le verbe.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
+  diacritics_strict: true
 - id: E00350
   rule_id: R09
   word_ids: [W0073, W0129, W0159, W0069]
@@ -131,11 +130,11 @@
   fr: Je veux te voir.
   accepted_answers: [Vreau să te văd., Eu vreau să te văd.]
   explanation: 'Avec să, le pronom se place entre să et le verbe : să te văd.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00351
   rule_id: R09
@@ -146,11 +145,11 @@
   fr: J'aime mes enfants.
   accepted_answers: [Îi iubesc pe copiii mei., Eu îi iubesc pe copiii mei.]
   explanation: 'Devant des personnes précises : pe + reprise du pronom îi (masculin pluriel).'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00352
   rule_id: R09
@@ -159,13 +158,13 @@
   instruction: Traduis en roumain.
   ro: Mama ne așteaptă.
   fr: Maman nous attend.
-  accepted_answers: [Mama ne așteaptă.]
+  accepted_answers: [Mama ne așteaptă., Ne așteaptă mama.]
   explanation: 'Ne (nous) se place devant le verbe : ne așteaptă.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00353
   rule_id: R09
@@ -176,11 +175,11 @@
   fr: Je connais tes sœurs.
   accepted_answers: [Le cunosc pe surorile tale., Eu le cunosc pe surorile tale.]
   explanation: 'Devant des personnes précises : pe + reprise du pronom le (féminin pluriel).'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00354
   rule_id: R09
@@ -191,11 +190,11 @@
   fr: Tu m'as appelé ?
   accepted_answers: ['M-ai sunat?', 'Tu m-ai sunat?']
   explanation: 'Au passé composé, mă devient m- devant ai : m-ai sunat.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00355
   rule_id: R09
@@ -204,13 +203,13 @@
   instruction: Traduis en français.
   ro: O cunosc.
   fr: Je la connais.
-  accepted_answers: [Je la connais.]
+  accepted_answers: [Je la connais., Ils la connaissent., Elles la connaissent.]
   explanation: 'O : la (féminin), devant le verbe.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00356
   rule_id: R09
@@ -221,11 +220,11 @@
   fr: J'attends papa.
   accepted_answers: [J'attends papa., J'attends mon père.]
   explanation: 'Pe + reprise du pronom îl : on attend une personne précise.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00357
   rule_id: R09
@@ -234,13 +233,14 @@
   instruction: Traduis en français.
   ro: Te-am sunat ieri.
   fr: Je t'ai appelé hier.
-  accepted_answers: [Je t'ai appelé hier., Je t'ai appelée hier., 'Hier, je t''ai appelé.', 'Hier, je t''ai appelée.', Je t'ai téléphoné hier., Nous t'avons appelé hier., Nous t'avons appelée hier.]
+  accepted_answers: [Je t'ai appelé hier., Je t'ai appelée hier., 'Hier, je t''ai appelé.', 'Hier, je t''ai appelée.', Je t'ai téléphoné hier., Nous t'avons appelé hier., Nous t'avons appelée hier., 'Hier,
+      je t''ai téléphoné.', Nous t'avons téléphoné hier., 'Hier, nous t''avons appelé.', 'Hier, nous t''avons appelée.']
   explanation: 'Te-am : te + am, collés au passé composé.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00358
   rule_id: R09
@@ -249,13 +249,13 @@
   instruction: Traduis en français.
   ro: Nu le găsesc.
   fr: Je ne les trouve pas.
-  accepted_answers: [Je ne les trouve pas.]
+  accepted_answers: [Je ne les trouve pas., Ils ne les trouvent pas., Elles ne les trouvent pas.]
   explanation: 'Le : les (féminin ou neutre pluriel).'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00359
   rule_id: R09
@@ -264,13 +264,14 @@
   instruction: Traduis en français.
   ro: Ne-a ajutat mult.
   fr: Il nous a beaucoup aidés.
-  accepted_answers: [Il nous a beaucoup aidés., Elle nous a beaucoup aidés., Il nous a beaucoup aidé., Elle nous a beaucoup aidé., Il nous a beaucoup aidées., Elle nous a beaucoup aidées.]
+  accepted_answers: [Il nous a beaucoup aidés., Elle nous a beaucoup aidés., Il nous a beaucoup aidé., Elle nous a beaucoup aidé., Il nous a beaucoup aidées., Elle nous a beaucoup aidées., Ça nous a beaucoup
+      aidés., Cela nous a beaucoup aidés.]
   explanation: 'Ne-a : ne + a, collés au passé composé.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00360
   rule_id: R09
@@ -281,11 +282,11 @@
   fr: Je veux le voir.
   accepted_answers: [Je veux le voir.]
   explanation: 'Să-l : îl devient -l après să.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00361
   rule_id: R09
@@ -296,11 +297,11 @@
   fr: Tu m'aimes ?
   accepted_answers: ['Tu m''aimes ?', 'Est-ce que tu m''aimes ?', 'M''aimes-tu ?']
   explanation: Mă (me) se place devant le verbe.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00362
   rule_id: R09
@@ -309,13 +310,13 @@
   instruction: Traduis en français.
   ro: I-am văzut acasă.
   fr: Je les ai vus à la maison.
-  accepted_answers: [Je les ai vus à la maison., Nous les avons vus à la maison.]
+  accepted_answers: [Je les ai vus à la maison., Nous les avons vus à la maison., Je les ai vus chez moi., Nous les avons vus chez nous., Je les ai vus chez eux., Nous les avons vus chez eux.]
   explanation: 'I-am : îi devient i- au passé composé (les, masculin pluriel).'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00363
   rule_id: R09
@@ -325,13 +326,13 @@
   ro: O sun pe bunica mâine.
   fr: J'appelle grand-mère demain.
   tokens: [O, sun, pe, bunica, mâine]
-  accepted_answers: [O sun pe bunica mâine., Mâine o sun pe bunica., O sun mâine pe bunica.]
+  accepted_answers: [O sun pe bunica mâine., Mâine o sun pe bunica., O sun mâine pe bunica., Pe bunica o sun mâine.]
   explanation: 'O … pe bunica : devant une personne précise, pe et reprise du pronom.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00364
   rule_id: R09
@@ -343,11 +344,11 @@
   tokens: [Te, așteptăm, acasă]
   accepted_answers: [Te așteptăm acasă.]
   explanation: Te se place devant le verbe.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00365
   rule_id: R09
@@ -359,11 +360,11 @@
   tokens: [Nu, te, văd]
   accepted_answers: [Nu te văd.]
   explanation: 'La négation nu vient avant le pronom : nu te văd.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00366
   rule_id: R09
@@ -373,13 +374,13 @@
   ro: L-ai văzut pe fratele meu?
   fr: As-tu vu mon frère ?
   tokens: [L-ai, văzut, pe, fratele, meu]
-  accepted_answers: ['L-ai văzut pe fratele meu?']
+  accepted_answers: ['L-ai văzut pe fratele meu?', 'Pe fratele meu l-ai văzut?']
   explanation: 'L-ai : îl + ai au passé composé, avec pe devant la personne.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00367
   rule_id: R09
@@ -389,16 +390,14 @@
   ro: Copiii ne ajută mult.
   fr: Les enfants nous aident beaucoup.
   tokens: [Copiii, ne, ajută, mult]
-  accepted_answers: [Copiii ne ajută mult.]
+  accepted_answers: [Copiii ne ajută mult., Ne ajută mult copiii., Ne ajută copiii mult.]
   explanation: Ne se place devant le verbe.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
-    notes:
-    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
   diacritics_strict: true
 - id: E00368
   rule_id: R09
@@ -410,14 +409,12 @@
   tokens: [Vreau, să, vă, văd, mâine]
   accepted_answers: [Vreau să vă văd mâine., Mâine vreau să vă văd.]
   explanation: Avec să, le pronom se place entre să et le verbe.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
-    notes:
-    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
   diacritics_strict: true
 - id: E00369
   rule_id: R09
@@ -429,11 +426,11 @@
   prompt: Unde e telefonul? Nu ___ găsesc.
   accepted_answers: [îl]
   explanation: 'Telefon est neutre, donc masculin au singulier : îl. On dit aussi nu-l găsesc.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00370
   rule_id: R09
@@ -445,11 +442,11 @@
   prompt: Am două mere. ___ mănânc.
   accepted_answers: [Le]
   explanation: 'Măr (pomme) est neutre : au pluriel, féminin, donc le.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00371
   rule_id: R09
@@ -461,11 +458,11 @@
   prompt: ___ iubesc, mamă!
   accepted_answers: [Te]
   explanation: Te (te) devant le verbe.
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00372
   rule_id: R09
@@ -477,11 +474,11 @@
   prompt: ___ aștept pe fratele meu.
   accepted_answers: [Îl]
   explanation: 'Devant une personne précise (masculin) : îl … pe fratele meu.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00373
   rule_id: R09
@@ -493,11 +490,11 @@
   prompt: Mama? Am văzut-___ ieri.
   accepted_answers: [o]
   explanation: 'Au passé composé, o (la) se place après le participe : am văzut-o.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00374
   rule_id: R09
@@ -505,15 +502,15 @@
   type: phrase_a_trou
   instruction: Complète avec le bon pronom.
   ro: Bunicii ne așteaptă.
-  fr: Les grands-parents nous attendent.
+  fr: Nos grands-parents nous attendent.
   prompt: Bunicii ___ așteaptă.
   accepted_answers: [ne]
   explanation: 'Ne : nous, devant le verbe.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00375
   rule_id: R09
@@ -526,11 +523,11 @@
   choices: [îl, o, îi, le]
   accepted_answers: [o]
   explanation: 'Carte est féminin en roumain : o, même si « livre » est masculin en français.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00376
   rule_id: R09
@@ -543,11 +540,11 @@
   choices: [îi, o, îl, le]
   accepted_answers: [îl]
   explanation: 'Câine est masculin singulier : îl.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00377
   rule_id: R09
@@ -560,11 +557,11 @@
   choices: [Îi, Le, O, Îl]
   accepted_answers: [O]
   explanation: 'Sora est féminin singulier : o … pe sora mea.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00378
   rule_id: R09
@@ -577,11 +574,11 @@
   choices: [O am văzut, Am o văzut, Am văzut-o]
   accepted_answers: [Am văzut-o]
   explanation: 'Au passé composé, o (la) se place après le participe : am văzut-o.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00379
   rule_id: R09
@@ -594,11 +591,11 @@
   choices: [Îl, Le, O, Îi]
   accepted_answers: [Îi]
   explanation: 'Copiii est masculin pluriel : îi.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00380
   rule_id: R09
@@ -611,11 +608,11 @@
   choices: [Îi, O, Îl, Le]
   accepted_answers: [Le]
   explanation: 'Fetele est féminin pluriel : le.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00381
   rule_id: R09
@@ -627,11 +624,11 @@
   prompt: Văd casa.
   accepted_answers: [O văd.]
   explanation: 'Casa est féminin singulier : o, devant le verbe.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00382
   rule_id: R09
@@ -643,11 +640,11 @@
   prompt: Citesc cartea.
   accepted_answers: [O citesc.]
   explanation: 'Carte est féminin en roumain : o.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00383
   rule_id: R09
@@ -659,11 +656,11 @@
   prompt: Am văzut filmul.
   accepted_answers: [L-am văzut.]
   explanation: 'Film est neutre, masculin au singulier : îl, qui devient l- devant am.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
 - id: E00384
   rule_id: R09
@@ -675,9 +672,9 @@
   prompt: Cumpăr pâinea.
   accepted_answers: [O cumpăr.]
   explanation: 'Pâine est féminin : o.'
-  status: a_relire
+  status: valide
   review:
     lexicon: ok
     back_translation: non_fait
-    reviewer: non_fait
+    reviewer: ok
     human: non_fait
