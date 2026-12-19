@@ -75,6 +75,8 @@
   }
 
   onMount(async () => {
+    history.replaceState({ view: { name: 'accueil' }, depth: 0 } satisfies NavState, '');
+    window.addEventListener('popstate', onPopState);
     try {
       content = await loadContent();
       await loadProfiles(localStorage.getItem(CURRENT_PROFILE_KEY));
@@ -92,11 +94,43 @@
     return () => clearTimeout(t);
   });
 
-  function go(v: View) {
+  /**
+   * Navigation reliée à l'historique du navigateur : le bouton « retour » du téléphone ramène à l'écran
+   * précédent au lieu de fermer l'appli. L'accueil est la première entrée ; chaque écran ouvert en ajoute une.
+   */
+  interface NavState {
+    view: View;
+    depth: number;
+    overlay?: string;
+  }
+  let depth = 0;
+
+  function show(v: View, overlay: string | null = null) {
     view = v;
     now = new Date();
-    sheetOverlay = null;
+    sheetOverlay = overlay;
     window.scrollTo({ top: 0 });
+  }
+
+  function go(v: View) {
+    if (v.name === 'accueil') {
+      show(v);
+      // revenir à la première entrée plutôt qu'empiler un nouvel accueil
+      if (depth > 0) history.go(-depth);
+      depth = 0;
+      return;
+    }
+    show(v);
+    depth += 1;
+    history.pushState({ view: $state.snapshot(v), depth } satisfies NavState, '');
+  }
+
+  function onPopState(e: PopStateEvent) {
+    const st = e.state as NavState | null;
+    if (!st?.view) return;
+    depth = st.depth;
+    if (st.view.name !== view.name || JSON.stringify(st.view) !== JSON.stringify(view)) show(st.view, st.overlay ?? null);
+    else sheetOverlay = st.overlay ?? null;
   }
 
   function buildFor(ruleId: string) {
@@ -143,7 +177,13 @@
 
   function showSheet(ruleId: string) {
     sheetOverlay = ruleId;
+    depth += 1;
+    history.pushState({ view: $state.snapshot(view), depth, overlay: ruleId } satisfies NavState, '');
     window.scrollTo({ top: 0 });
+  }
+
+  function closeSheet() {
+    if (sheetOverlay !== null) history.back();
   }
 </script>
 
@@ -218,10 +258,10 @@
   {/key}
   {#if sheetOverlay}
     {@const overlayRule = rulesById.get(sheetOverlay)}
-    <button type="button" class="discret" onclick={() => (sheetOverlay = null)}>← Retour à l'exercice</button>
+    <button type="button" class="discret" onclick={closeSheet}>← Retour à l'exercice</button>
     {#if overlayRule}<RuleSheet rule={overlayRule} glossary={content.glossary} />{/if}
     <div class="bas">
-      <button type="button" class="principal" onclick={() => (sheetOverlay = null)}>Retour à l'exercice</button>
+      <button type="button" class="principal" onclick={closeSheet}>Retour à l'exercice</button>
     </div>
   {/if}
 {:else if view.name === 'stats'}

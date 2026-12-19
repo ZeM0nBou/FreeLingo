@@ -126,6 +126,7 @@ Les clés sont en minuscules et séparées par des points :
 - Filtres par niveau en haut de l'accueil (plusieurs choix possibles ; aucun choix = toutes les leçons). Le choix est mémorisé dans `localStorage` (`freelingo-niveaux`).
 - Statistiques, Sauvegarde et Profils sont des icônes en haut de l'accueil.
 - Une séance quittée avant la première réponse ne laisse aucune trace : seules les réponses sont enregistrées.
+- Bouton « retour » du téléphone : chaque écran ouvert (et la fiche ouverte pendant un exercice) ajoute une entrée à l'historique du navigateur ; « retour » ramène à l'écran précédent. Depuis l'accueil, il quitte l'appli.
 
 ### Séances
 - Une séance dure environ 5 minutes, soit 8 exercices, mélange de nouveautés et de révisions. À la fin, l'appli propose « Encore une ».
