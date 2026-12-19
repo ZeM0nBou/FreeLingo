@@ -26,7 +26,7 @@ explanation: |
   La négation se met devant l'auxiliaire : *Nu am mâncat.* À l'oral, on contracte souvent : *N-am mâncat.* (Je n'ai pas mangé.) *N-a venit.* (Il n'est pas venu.)
 forms_table:
   caption: L'auxiliaire change, le participe reste le même
-  ro_columns: [1, 2, 3]
+  target_columns: [1, 2, 3]
   headers: [Personne, Auxiliaire, a lucra (travailler), a merge (aller)]
   rows:
     - [eu, am, am lucrat, am mers]
@@ -37,7 +37,7 @@ forms_table:
     - ["ei, ele", au, au lucrat, au mers]
 more_tables:
   - caption: Auxiliaire du passé et présent d'a avea
-    ro_columns: [1, 2]
+    target_columns: [1, 2]
     headers: [Personne, Passé composé, Présent d'a avea]
     rows:
       - [eu, am mâncat, am]
@@ -47,7 +47,7 @@ more_tables:
       - [voi, "**ați** mâncat", "**aveți**"]
       - ["ei, ele", au mâncat, au]
   - caption: Participes à connaître
-    ro_columns: [0, 1]
+    target_columns: [0, 1]
     headers: [Infinitif, Participe, Français]
     rows:
       - [a fi, fost, être]
@@ -86,16 +86,16 @@ typical_errors:
     right: Am văzut.
     why: "A vedea a un participe irrégulier : văzut."
 examples:
-  - ro: Ieri am lucrat mult.
-    fr: Hier, j'ai beaucoup travaillé.
-  - ro: Copiii au mâncat tot.
-    fr: Les enfants ont tout mangé.
-  - ro: Ea a venit acasă.
-    fr: Elle est venue à la maison.
-  - ro: Ați fost la bunici?
-    fr: Vous êtes allés chez les grands-parents ?
-  - ro: N-am văzut filmul.
-    fr: Je n'ai pas vu le film.
+  - target: Ieri am lucrat mult.
+    translation: Hier, j'ai beaucoup travaillé.
+  - target: Copiii au mâncat tot.
+    translation: Les enfants ont tout mangé.
+  - target: Ea a venit acasă.
+    translation: Elle est venue à la maison.
+  - target: Ați fost la bunici?
+    translation: Vous êtes allés chez les grands-parents ?
+  - target: N-am văzut filmul.
+    translation: Je n'ai pas vu le film.
 pronunciation:
   - grapheme: ați
     simple: "« atz » : le ț se dit « ts » et le i final s'entend à peine"

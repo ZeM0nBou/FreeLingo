@@ -28,59 +28,71 @@ FreeLingo/
 │   └── agents/relecteur-roumain.md ✅ relecteur au contexte vierge
 ├── schemas/                      ✅ contrat pipeline ↔ appli (JSON Schema 2020-12)
 │   ├── common / rule / word / exercise
-│   ├── content-bundle            ce que l'appli lit
+│   ├── course                    description d'un cours (content/<langue>/langue.yaml)
+│   ├── content-bundle            ce que l'appli lit (un par cours)
+│   ├── courses-index             liste des cours publiés (app/public/content/index.json)
 │   ├── glossary                  termes techniques expliqués simplement
 │   └── answer / progress-export  historique et sauvegarde
 ├── docs/
 │   ├── architecture.md           ✅ ce document
 │   ├── cahier-des-charges.md     ✅
 │   └── relecture/                (ét. 3) pages HTML de relecture générées
-├── content/                      source écrite à la main, en YAML
+├── content/                      source écrite à la main, en YAML, un dossier par langue apprise
 │   ├── README.md                 ✅
-│   ├── rules/R01.yaml … R09.yaml (ét. 2 pour R02, ét. 4 pour R01 à R05, après l'étape 7 pour R06 à R09)
-│   ├── words.yaml                (ét. 2) vocabulaire autorisé, environ 200 mots
-│   ├── glossaire.yaml            (ét. 2) termes techniques et explications simples
-│   ├── exercises/R02.yaml …      (ét. 2 puis 5)
-│   └── registre_ids.json         tous les ids jamais émis
+│   └── ro/                       cours de roumain (depuis le français)
+│       ├── langue.yaml           description du cours : langue source, nom, voix, clavier, caractères interdits
+│       ├── CLAUDE.md             règles propres au roumain (lues par Claude quand il travaille dans ce dossier)
+│       ├── rules/R01.yaml … R09.yaml
+│       ├── words.yaml            vocabulaire autorisé
+│       ├── glossaire.yaml        termes techniques et explications simples
+│       ├── lexique_homographes.yaml  exceptions justifiées du lexique de référence
+│       ├── exercises/R01.yaml …
+│       └── registre_ids.json     tous les ids jamais émis pour cette langue
 ├── pipeline/
 │   ├── requirements.txt          ✅
 │   ├── tests/                    ✅ pytest
-│   ├── validate.py               (ét. 3) schémas, lexique, accords, règle visée, ș/ț, doublons
+│   ├── core.py                   outils communs : découpage des phrases, vocabulaire, rapports
+│   ├── validate.py               contrôles communs (schémas, ids, vocabulaire, cohérence, doublons, diacritiques)
+│   ├── langs/                    contrôles propres à chaque langue (voir « Plusieurs langues »)
+│   │   ├── generic.py            valeurs par défaut d'une langue sans module
+│   │   └── ro/                   roumain : règle visée, accords, lexique rospell + spaCy, réponses dérivées
 │   ├── back_translate.py         contre-traduction facultative (LibreTranslate), cache, plafond mensuel
-│   ├── build.py                  (ét. 3) → app/public/content/content.json, exercices `valide` seulement
-│   ├── review_page.py            (ét. 3) → page de relecture remplissable, retours exportés en JSON
-│   ├── lexicon.py                téléchargement et interrogation du lexique de référence (cache non commité)
+│   ├── build.py                  → app/public/content/<langue>.json + index.json, exercices `valide` seulement
+│   ├── review_page.py            → pages de relecture remplissables (une par cours), retours exportés en JSON
+│   ├── lexicon.py                téléchargement des lexiques de référence (cache non commité)
+│   ├── add_exercises.py          brouillon compact → exercices complets
 │   ├── apply_review.py           relit les retours de la page de relecture humaine
 │   └── cache/                    ignoré par git
 └── app/                          (ét. 2)
     ├── package.json, vite.config.ts, index.html
-    ├── public/content/content.json  généré par le pipeline, jamais édité à la main
+    ├── public/content/*.json     générés par le pipeline (index.json + un fichier par cours), jamais édités à la main
     └── src/
         ├── lib/content/          chargement du bundle, types TS issus des schémas
         ├── lib/grading/          normalisation, diacritiques, variantes, type d'erreur
         ├── lib/storage/          interface ProgressStore, implémentation Dexie, migrations
         ├── lib/srs/              (ét. 6) ts-fsrs et pondération par taux d'erreur
-        ├── components/           fiche de règle, un composant par type d'exercice, clavier ă â î ș ț
+        ├── lib/course.svelte.ts  cours ouvert : langue, voix, clavier, caractères à remplacer
+        ├── components/           fiche de règle, un composant par type d'exercice, clavier de lettres spéciales
         └── routes/               accueil, leçon, révisions, statistiques, profils, réglages
 ```
 
 ## Décisions
 
 ### Contenu source en YAML, sortie en JSON
-Le YAML est plus lisible et plus facile à relire en diff pour des phrases. Le pipeline le valide contre les mêmes schémas que le JSON, puis produit un bundle JSON unique pour l'appli.
+Le YAML est plus lisible et plus facile à relire en diff pour des phrases. Le pipeline le valide contre les mêmes schémas que le JSON, puis produit un bundle JSON par cours pour l'appli.
 
 ### Ids
 - Formats : `R01` (règle), `W0001` (mot), `E00001` (exercice).
-- Le registre `content/registre_ids.json` liste tous les ids jamais émis. `validate.py` échoue si un id disparaît du registre ou si un nouvel id en réutilise un ancien.
+- Le registre `content/<langue>/registre_ids.json` liste tous les ids jamais émis pour cette langue. `validate.py` échoue si un id disparaît du registre ou si un nouvel id en réutilise un ancien.
 - Corriger une phrase garde le même id. Si le sens de l'exercice change, on crée plutôt un nouvel id et on passe l'ancien en `rejete`.
 
 ### Séparation contenu et progression
-- Le contenu est un fichier statique (`content.json`) mis en cache par le service worker. Il n'est jamais copié dans la base de progression.
+- Le contenu est fait de fichiers statiques (`index.json` et un `<langue>.json` par cours) mis en cache par le service worker. Il n'est jamais copié dans la base de progression.
 - La progression vit dans sa propre base IndexedDB (`freelingo-progress`), indexée par `profile_id`, `exercise_id` et `rule_id`. Charger un nouveau contenu n'y touche pas.
 - Les exercices de `retired_exercise_ids` ne sont plus proposés, mais leur historique reste.
 
 ### Versions et migrations
-- `content-bundle.schema_version` : format du bundle. L'appli refuse un bundle d'une version plus récente que celle qu'elle connaît.
+- `content-bundle.schema_version` : format du bundle. L'appli refuse un bundle d'une version plus récente que celle qu'elle connaît. Version 2 : champs `target` / `translation` (au lieu de `ro` / `fr`), types `traduction_cible_source` / `traduction_source_cible`, description du cours (`course`).
 - Base Dexie : `db.version(n).stores(...).upgrade(...)`. Chaque nouvelle version a sa migration et un test.
 - `progress-export.schema_version` : l'import migre les fichiers anciens vers la version courante avant de les écrire.
 
@@ -91,7 +103,7 @@ Les clés sont en minuscules et séparées par des points :
 - **adjectifs** : `m.sg`, `f.sg`, `m.pl`, `f.pl`.
 
 ### Correction des réponses (dans l'appli, `lib/grading`)
-1. Normalisation : NFC, ş/ţ → ș/ț, minuscules, espaces réduits, ponctuation finale retirée.
+1. Normalisation : NFC, caractères interdits du cours remplacés (roumain : ş/ţ → ș/ț), minuscules, espaces réduits, ponctuation finale retirée.
 2. Comparaison exacte avec chaque réponse de `accepted_answers`, puis avec les variantes dérivées : pronom sujet omis ou présent, tu/vous pour les traductions vers le français.
 3. Sinon, comparaison sans diacritiques :
    - si `diacritics_strict` vaut `false`, la réponse est juste avec un avertissement ;
@@ -105,14 +117,18 @@ Les clés sont en minuscules et séparées par des points :
   - `libretranslate` : une instance auto-hébergée sur le serveur de l'utilisateur, gratuite et sans carte bancaire. La qualité roumain → français y est moyenne, souvent avec un passage par l'anglais. Elle sert à repérer de gros écarts de sens, pas à juger la finesse d'une phrase ;
   - `google` : écarté pour l'instant, car il exige une carte bancaire.
 - L'adresse et la clé éventuelle sont lues dans `.env`.
-- Le cache est indexé par l'empreinte de la phrase roumaine, et un compteur mensuel est persisté, avec un plafond configurable.
-- Seule la phrase roumaine est envoyée, jamais notre traduction.
+- Le cache est indexé par l'empreinte de la phrase (et la paire de langues, hors roumain → français), et un compteur mensuel est persisté, avec un plafond configurable.
+- Seule la phrase dans la langue apprise est envoyée, jamais notre traduction.
 
-### Plusieurs langues (prévu, pas encore développé)
-- Un bundle par langue (`content/ro/…`, puis `content/xx/…`), chacun avec son champ `language`.
-- Les ids `R01`, `W0001` et `E00001` sont uniques dans une langue. Les réponses, cartes FSRS et signalements portent tous `language`, donc deux langues ne se mélangent jamais.
-- Un profil peut apprendre plusieurs langues.
-- Tant qu'il n'y a que le roumain, le contenu reste à plat dans `content/`. On le déplacera dans `content/ro/` quand une deuxième langue arrivera. Les ids ne changeront pas.
+### Plusieurs langues
+Le guide pas à pas est dans `docs/ajouter-une-langue.md`.
+- **Un cours = une langue apprise**, enseignée depuis une langue source (`source_language`). Il y a au plus un cours par langue apprise : son code (`ro`, `es`…) est le nom du dossier `content/<langue>/` et la clé de la progression.
+- Les ids `R01`, `W0001` et `E00001` sont uniques dans un cours. Les réponses, cartes FSRS et signalements portent tous `language`, donc deux cours ne se mélangent jamais. Un profil peut suivre plusieurs cours.
+- Champs neutres : `target` est la phrase dans la langue apprise (écrite en premier), `translation` sa traduction dans la langue source.
+- `content/<langue>/langue.yaml` décrit le cours : nom affiché, langue source, voix de synthèse (`speech_lang`), lettres du clavier (`keyboard`), caractères interdits et leur remplacement (`forbidden_characters`), consignes par défaut.
+- **Pipeline** : les contrôles communs (`validate.py`) valent pour toutes les langues. Les contrôles linguistiques (règle visée, accords, lexique de référence, réponses dérivées) sont dans `pipeline/langs/<langue>/`. Une langue sans module n'a que les contrôles communs : le rapport annonce les contrôles non faits, et le relecteur (sous-agent) reste obligatoire pour qu'un exercice soit `valide`.
+- **Appli** : `index.json` liste les cours qui ont au moins un exercice publié. S'il y en a plusieurs, l'accueil propose le choix de la langue ; le choix est gardé sur l'appareil. La voix, le clavier et la comparaison des réponses suivent le cours ouvert.
+- L'interface de l'appli reste en français. Un cours depuis une autre langue source fonctionne (consignes, fiches et traductions sont dans le contenu), mais les boutons et messages sont en français tant que l'interface n'est pas traduite.
 
 ### Maîtrise d'une règle et niveaux européens
 - Une règle est **acquise** après au moins 24 réponses (3 séances de 8), avec au moins 80 % de réussite sur les 16 dernières (les 2 dernières séances), dont au moins 8 justes sans aide.
@@ -159,7 +175,7 @@ Les clés sont en minuscules et séparées par des points :
 - Plus tard, en option : un envoi automatique vers le serveur de l'utilisateur, branché sur l'interface `ProgressStore`. Il est hors périmètre pour l'instant.
 
 ### Hors ligne et installation (étape 7)
-- `vite-plugin-pwa` (mode `generateSW`) : le service worker met en cache l'appli, les icônes et `content.json`. Après la première ouverture, tout fonctionne sans réseau. La page de relecture n'est pas mise en cache.
+- `vite-plugin-pwa` (mode `generateSW`) : le service worker met en cache l'appli, les icônes et les fichiers de contenu. Après la première ouverture, tout fonctionne sans réseau. La page de relecture n'est pas mise en cache.
 - Mise à jour : `registerType: 'prompt'`. Quand une nouvelle version (code ou contenu) est prête, l'accueil affiche « Mettre à jour » ; rien ne se recharge en pleine séance. L'appli vérifie les mises à jour toutes les heures si elle reste ouverte.
 - Installation : manifeste (`display: standalone`, icônes 192, 512 et « maskable »). Sur Android, Chrome propose l'installation ; l'accueil affiche aussi un bouton « Installer » quand le navigateur le permet. Icônes générées par `node app/scripts/icons.cjs`.
 - `navigator.storage.persist()` est demandé au démarrage.
@@ -175,13 +191,13 @@ Les clés sont en minuscules et séparées par des points :
 - **rospell** (paquet npm `dictionary-ro`, dictionnaire Hunspell de LibreOffice et Firefox) : la forme existe-t-elle en roumain ?
 - **table de lemmes de spaCy** (paquet PyPI `spacy-lookups-data`, MIT, 300 000 formes) : à quel mot de base se rattache la forme (*băieții* → *băiat*) ?
 
-`pipeline/lexicon.py --fetch` les télécharge dans `pipeline/cache/lexicon/` en vérifiant leur empreinte SHA-256, et note la date et la source. Rien n'est commité (licences et taille). Limites connues : rospell ne connaît pas certains mots familiers (*tati*), et la table de lemmes se trompe sur quelques mots courts ambigus (*o*, *să*). On ne vérifie donc le rattachement que pour les noms, verbes et adjectifs. Une forme absente donne `lexicon: echec`, et l'exercice part en relecture.
+`pipeline/lexicon.py --fetch` les télécharge dans `pipeline/cache/lexicon/ro/` en vérifiant leur empreinte SHA-256, et note la date et la source. Rien n'est commité (licences et taille). Limites connues : rospell ne connaît pas certains mots familiers (*tati*), et la table de lemmes se trompe sur quelques mots courts ambigus (*o*, *să*). On ne vérifie donc le rattachement que pour les noms, verbes et adjectifs. Une forme absente donne `lexicon: echec`, et l'exercice part en relecture.
 
-La table de lemmes ne garde qu'un mot de base par forme : *fete* (filles) y est rattaché à *a făta*, *mâncați* (vous mangez) au participe *mâncat*. Ces homographes sont listés, avec leur justification, dans `content/lexique_homographes.yaml`, relu par le sous-agent. L'exception ne vaut que si la table donne exactement le mot noté : si elle change, la forme repart en relecture.
+La table de lemmes ne garde qu'un mot de base par forme : *fete* (filles) y est rattaché à *a făta*, *mâncați* (vous mangez) au participe *mâncat*. Ces homographes sont listés, avec leur justification, dans `content/ro/lexique_homographes.yaml`, relu par le sous-agent. L'exception ne vaut que si la table donne exactement le mot noté : si elle change, la forme repart en relecture.
 
 ### Ordre des formes et diacritiques (étape 5)
 
-Un nom est disponible dès R01 sous sa forme simple ; l'article défini n'est permis qu'à partir de R02, le pluriel à partir de R03, le subjonctif à partir de R05 (`FORM_MIN_RULE`). `diacritics_strict` n'est exigé que si l'oubli d'un signe donne une autre forme **déjà enseignée** à cette règle (en R01, *masina* pour *mașină* reste toléré, car *mașina* n'est vue qu'en R02).
+Un nom est disponible dès R01 sous sa forme simple ; l'article défini n'est permis qu'à partir de R02, le pluriel à partir de R03, le subjonctif à partir de R05 (`FORM_MIN_RULE` dans `pipeline/langs/ro/`). `diacritics_strict` n'est exigé que si l'oubli d'un signe donne une autre forme **déjà enseignée** à cette règle (en R01, *masina* pour *mașină* reste toléré, car *mașina* n'est vue qu'en R02).
 
 ### Écrire des exercices (étape 5)
 
@@ -200,6 +216,6 @@ Dans l'appli, les phrases à trou et les choix multiples affichent leur sens en 
 Structure (schémas, ids, registre, ș/ț), vocabulaire autorisé et disponible à la règle, cohérence de l'exercice (trou, étiquettes, bon choix unique), règle visée présente, accords simples (*un*/*o* et genre, adjectif et nom, sujet et verbe, verbe après *să*), doublons, `diacritics_strict`, lexique, contre-traduction. Les accords sont contrôlés par des règles simples : ils repèrent les erreurs grossières, pas toutes les fautes. La relecture (sous-agent puis humaine) reste nécessaire.
 
 ### Lecture à voix haute
-- `app/src/lib/speech.svelte.ts` utilise la synthèse vocale de l'appareil (Web Speech API), en `ro-RO`, un peu ralentie. Aucun service externe : sur Android, c'est le moteur Google du téléphone, qui marche hors ligne une fois la voix roumaine installée.
+- `app/src/lib/speech.svelte.ts` utilise la synthèse vocale de l'appareil (Web Speech API), dans la langue du cours (`speech_lang`, `ro-RO` pour le roumain), un peu ralentie. Aucun service externe : sur Android, c'est le moteur Google du téléphone, qui marche hors ligne une fois la voix roumaine installée.
 - S'il existe des voix mais aucune roumaine, l'appli ne lit pas avec une voix française : elle explique comment installer la voix roumaine.
 - On ne lit jamais la phrase roumaine attendue avant la réponse (traduction français → roumain, trous) : seulement après la correction.

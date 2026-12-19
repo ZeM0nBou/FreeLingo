@@ -32,7 +32,7 @@
     "language": {
       "type": "string",
       "pattern": "^[a-z]{2,3}$",
-      "description": "Code ISO 639 de la langue apprise, ex. ro."
+      "description": "Code ISO 639 d'une langue, ex. ro (roumain), fr (français)."
     }
   }
 }

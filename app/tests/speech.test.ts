@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanForSpeech, findRomanianVoice, speak, speechNotice } from '../src/lib/speech.svelte';
+import { ROMANIAN, setCourse } from '../src/lib/course.svelte';
+import { cleanForSpeech, findVoice, speak, speechNotice } from '../src/lib/speech.svelte';
 
 class FakeUtterance {
   lang = '';
@@ -22,7 +23,10 @@ beforeEach(() => {
   vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance);
   speechNotice.text = '';
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  setCourse(ROMANIAN);
+});
 
 describe('cleanForSpeech', () => {
   it('retire mise en forme, parenthèses et flèches', () => {
@@ -34,13 +38,13 @@ describe('cleanForSpeech', () => {
   });
 });
 
-describe('findRomanianVoice', () => {
+describe('findVoice', () => {
   it('préfère une voix roumaine locale', () => {
-    const v = findRomanianVoice([voice('fr-FR'), voice('ro-RO', false), voice('ro_RO')]);
+    const v = findVoice([voice('fr-FR'), voice('ro-RO', false), voice('ro_RO')]);
     expect(v?.lang).toBe('ro_RO');
   });
   it('rien si aucune voix roumaine', () => {
-    expect(findRomanianVoice([voice('fr-FR')])).toBeNull();
+    expect(findVoice([voice('fr-FR')])).toBeNull();
   });
 });
 
@@ -65,6 +69,15 @@ describe('speak', () => {
     const s = synth([]);
     expect(speak('Casa', s)).toBe('ok');
     expect((s.speak.mock.calls[0][0] as FakeUtterance).lang).toBe('ro-RO');
+  });
+
+  it('lit dans la langue du cours ouvert', () => {
+    setCourse({ language: 'es', source_language: 'fr', name: 'Espagnol', speech_lang: 'es-ES' });
+    const s = synth([voice('ro-RO'), voice('es-MX'), voice('es-ES')]);
+    expect(speak('Hola', s)).toBe('ok');
+    const u = s.speak.mock.calls[0][0] as FakeUtterance;
+    expect(u.lang).toBe('es-ES');
+    expect((u.voice as SpeechSynthesisVoice).lang).toBe('es-ES');
   });
 
   it('non disponible sans synthèse vocale', () => {

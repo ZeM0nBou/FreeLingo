@@ -10,8 +10,8 @@
     "word_ids",
     "type",
     "instruction",
-    "ro",
-    "fr",
+    "target",
+    "translation",
     "accepted_answers",
     "explanation",
     "status"
@@ -37,25 +37,25 @@
         "phrase_a_trou",
         "remise_en_ordre",
         "transformation",
-        "traduction_ro_fr",
-        "traduction_fr_ro"
+        "traduction_cible_source",
+        "traduction_source_cible"
       ]
     },
     "instruction": {
       "$ref": "common.schema.json#/$defs/nonempty_text",
-      "description": "Consigne affichée, en français."
+      "description": "Consigne affichée, dans la langue source du cours (le français pour le roumain)."
     },
-    "ro": {
+    "target": {
       "$ref": "common.schema.json#/$defs/nonempty_text",
-      "description": "Phrase roumaine complète et correcte (écrite en premier)."
+      "description": "Phrase complète et correcte dans la langue apprise (écrite en premier)."
     },
-    "fr": {
+    "translation": {
       "$ref": "common.schema.json#/$defs/nonempty_text",
-      "description": "Traduction française naturelle."
+      "description": "Traduction naturelle dans la langue source du cours."
     },
     "prompt": {
       "$ref": "common.schema.json#/$defs/nonempty_text",
-      "description": "Texte présenté à l'élève quand il diffère de ro/fr : phrase à trou (avec ___), forme à transformer."
+      "description": "Texte présenté à l'élève quand il diffère de target/translation : phrase à trou (avec ___), forme à transformer."
     },
     "choices": {
       "type": "array",

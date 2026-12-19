@@ -10,7 +10,7 @@ function seeded(seed: number) {
 }
 
 const make = (id: string, type: Exercise['type']): Exercise => ({
-  id, type, rule_id: 'R02', word_ids: ['W0001'], instruction: '', ro: '', fr: '',
+  id, type, rule_id: 'R02', word_ids: ['W0001'], instruction: '', target: '', translation: '',
   accepted_answers: ['x'], explanation: '', status: 'valide',
 });
 
@@ -19,8 +19,8 @@ describe('séance', () => {
     make('E00001', 'phrase_a_trou'), make('E00002', 'phrase_a_trou'),
     make('E00003', 'choix_multiple'), make('E00004', 'choix_multiple'),
     make('E00005', 'transformation'), make('E00006', 'transformation'),
-    make('E00007', 'remise_en_ordre'), make('E00008', 'traduction_ro_fr'),
-    make('E00009', 'traduction_fr_ro'), make('E00010', 'traduction_fr_ro'),
+    make('E00007', 'remise_en_ordre'), make('E00008', 'traduction_cible_source'),
+    make('E00009', 'traduction_source_cible'), make('E00010', 'traduction_source_cible'),
   ];
 
   it('mélange sans perdre ni dupliquer', () => {
@@ -50,8 +50,8 @@ describe('séances avec révisions', () => {
   const pool = [
     make('E00001', 'phrase_a_trou'), make('E00002', 'phrase_a_trou'),
     make('E00003', 'choix_multiple'), make('E00004', 'transformation'),
-    make('E00005', 'traduction_fr_ro'), make('E00006', 'remise_en_ordre'),
-    make('E00007', 'traduction_ro_fr'), make('E00008', 'choix_multiple'),
+    make('E00005', 'traduction_source_cible'), make('E00006', 'remise_en_ordre'),
+    make('E00007', 'traduction_cible_source'), make('E00008', 'choix_multiple'),
     make('E00009', 'phrase_a_trou'), make('E00010', 'transformation'),
   ];
   const due = (id: string) => ({ exercise_id: id, rule_id: 'R02' });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canonical, fixRomanianLetters, onlyMissingDiacritics, stripDiacritics, tokens } from '../src/lib/grading/normalize';
+import { canonical, fixLetters, onlyMissingDiacritics, stripDiacritics, tokens } from '../src/lib/grading/normalize';
 
 describe('normalisation', () => {
   it('traite œ et oe comme identiques', () => {
@@ -7,7 +7,9 @@ describe('normalisation', () => {
   });
 
   it('remplace les cédilles par des virgules', () => {
-    expect(fixRomanianLetters('Ştiu, ţară, ş, ţ')).toBe('Știu, țară, ș, ț');
+    expect(fixLetters('Ştiu, ţară, ş, ţ')).toBe('Știu, țară, ș, ț');
+    // un autre cours (turc…) garde ses ş : seuls les caractères interdits du cours sont remplacés
+    expect(fixLetters('aşa', {})).toBe('aşa');
   });
 
   it('ignore casse, ponctuation finale et espaces en trop', () => {

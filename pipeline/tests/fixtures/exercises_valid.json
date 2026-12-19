@@ -2,54 +2,84 @@
   {
     "id": "E00001",
     "rule_id": "R02",
-    "word_ids": ["W0002"],
+    "word_ids": [
+      "W0002"
+    ],
     "type": "phrase_a_trou",
     "instruction": "Complète avec la forme définie de « casă ».",
-    "ro": "Casa este mare.",
-    "fr": "La maison est grande.",
+    "target": "Casa este mare.",
+    "translation": "La maison est grande.",
     "prompt": "___ este mare.",
-    "accepted_answers": ["Casa"],
+    "accepted_answers": [
+      "Casa"
+    ],
     "diacritics_strict": true,
     "explanation": "Le nom féminin en -ă prend l'article défini -a : casă → casa (voir la fiche R02).",
     "status": "valide",
-    "review": { "lexicon": "ok", "back_translation": "non_fait", "reviewer": "ok", "notes": [] }
+    "review": {
+      "lexicon": "ok",
+      "back_translation": "non_fait",
+      "reviewer": "ok",
+      "notes": []
+    }
   },
   {
     "id": "E00002",
     "rule_id": "R02",
-    "word_ids": ["W0001", "W0003"],
-    "type": "traduction_fr_ro",
+    "word_ids": [
+      "W0001",
+      "W0003"
+    ],
+    "type": "traduction_source_cible",
     "instruction": "Traduis en roumain.",
-    "ro": "Băiatul citește.",
-    "fr": "Le garçon lit.",
-    "accepted_answers": ["Băiatul citește."],
+    "target": "Băiatul citește.",
+    "translation": "Le garçon lit.",
+    "accepted_answers": [
+      "Băiatul citește."
+    ],
     "explanation": "« Le garçon » se dit băiatul : l'article défini -ul se colle à la fin du nom masculin (voir la fiche R02).",
     "status": "a_relire"
   },
   {
     "id": "E00003",
     "rule_id": "R02",
-    "word_ids": ["W0001"],
+    "word_ids": [
+      "W0001"
+    ],
     "type": "choix_multiple",
     "instruction": "Choisis la forme qui veut dire « le garçon ».",
-    "ro": "Băiatul citește.",
-    "fr": "Le garçon lit.",
+    "target": "Băiatul citește.",
+    "translation": "Le garçon lit.",
     "prompt": "___ citește.",
-    "choices": ["Băiatul", "Băiat", "Băiata"],
-    "accepted_answers": ["Băiatul"],
+    "choices": [
+      "Băiatul",
+      "Băiat",
+      "Băiata"
+    ],
+    "accepted_answers": [
+      "Băiatul"
+    ],
     "explanation": "Nom masculin terminé par une consonne : on ajoute -ul (voir la fiche R02).",
     "status": "valide"
   },
   {
     "id": "E00004",
     "rule_id": "R02",
-    "word_ids": ["W0001", "W0003"],
+    "word_ids": [
+      "W0001",
+      "W0003"
+    ],
     "type": "remise_en_ordre",
     "instruction": "Remets les mots dans l'ordre.",
-    "ro": "Băiatul citește.",
-    "fr": "Le garçon lit.",
-    "tokens": ["Băiatul", "citește"],
-    "accepted_answers": ["Băiatul citește."],
+    "target": "Băiatul citește.",
+    "translation": "Le garçon lit.",
+    "tokens": [
+      "Băiatul",
+      "citește"
+    ],
+    "accepted_answers": [
+      "Băiatul citește."
+    ],
     "explanation": "Sujet puis verbe, comme en français (voir la fiche R02).",
     "status": "valide"
   }

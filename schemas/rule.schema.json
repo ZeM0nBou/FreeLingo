@@ -45,7 +45,7 @@
     },
     "explanation": {
       "$ref": "common.schema.json#/$defs/nonempty_text",
-      "description": "Explication en français (Markdown simple)."
+      "description": "Explication dans la langue source du cours (Markdown simple)."
     },
     "forms_table": {
       "$ref": "#/$defs/table"
@@ -95,14 +95,14 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "ro",
-          "fr"
+          "target",
+          "translation"
         ],
         "properties": {
-          "ro": {
+          "target": {
             "$ref": "common.schema.json#/$defs/nonempty_text"
           },
-          "fr": {
+          "translation": {
             "$ref": "common.schema.json#/$defs/nonempty_text"
           },
           "note": {
@@ -143,7 +143,7 @@
           },
           "simple": {
             "$ref": "common.schema.json#/$defs/nonempty_text",
-            "description": "Comparaison avec un son français."
+            "description": "Comparaison avec un son de la langue source."
           },
           "ipa": {
             "$ref": "common.schema.json#/$defs/nonempty_text",
@@ -195,10 +195,10 @@
             }
           }
         },
-        "ro_columns": {
+        "target_columns": {
           "type": "array",
           "uniqueItems": true,
-          "description": "Colonnes (à partir de 0) écrites en roumain : l'appli peut les lire à voix haute.",
+          "description": "Colonnes (à partir de 0) écrites dans la langue apprise : l'appli peut les lire à voix haute.",
           "items": {
             "type": "integer",
             "minimum": 0

@@ -7,12 +7,12 @@
   "required": ["id", "lemma", "translations", "category", "forms", "available_from_rule"],
   "properties": {
     "id": { "$ref": "common.schema.json#/$defs/word_id" },
-    "lemma": { "$ref": "common.schema.json#/$defs/nonempty_text", "description": "Lemme roumain (ș/ț à virgule)." },
+    "lemma": { "$ref": "common.schema.json#/$defs/nonempty_text", "description": "Forme de base dans la langue apprise (pour le roumain : ș/ț à virgule)." },
     "translations": {
       "type": "array",
       "minItems": 1,
       "items": { "$ref": "common.schema.json#/$defs/nonempty_text" },
-      "description": "Traductions françaises ; la première est la principale, les suivantes sont des synonymes acceptés."
+      "description": "Traductions dans la langue source ; la première est la principale, les suivantes sont des synonymes acceptés."
     },
     "category": {
       "enum": ["nom", "verbe", "adjectif", "adverbe", "pronom", "preposition", "conjonction", "numeral", "determinant", "interjection", "expression"]

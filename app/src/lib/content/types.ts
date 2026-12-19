@@ -8,8 +8,8 @@ export interface Table {
   caption?: string;
   headers: string[];
   rows: string[][];
-  /** Colonnes écrites en roumain (lues à voix haute). */
-  ro_columns?: number[];
+  /** Colonnes écrites dans la langue apprise (lues à voix haute). */
+  target_columns?: number[];
 }
 
 export interface Rule {
@@ -23,7 +23,7 @@ export interface Rule {
   more_tables?: Table[];
   exceptions: string[];
   typical_errors: { wrong: string; right: string; why: string }[];
-  examples: { ro: string; fr: string; note?: string }[];
+  examples: { target: string; translation: string; note?: string }[];
   review_status: 'brouillon' | 'a_relire' | 'valide';
   pronunciation?: { grapheme: string; simple: string; ipa: string; example: string }[];
   glossary_terms?: string[];
@@ -44,8 +44,10 @@ export type ExerciseType =
   | 'phrase_a_trou'
   | 'remise_en_ordre'
   | 'transformation'
-  | 'traduction_ro_fr'
-  | 'traduction_fr_ro';
+  /** Traduire une phrase de la langue apprise vers la langue de l'apprenant (roumain → français). */
+  | 'traduction_cible_source'
+  /** Traduire vers la langue apprise (français → roumain). */
+  | 'traduction_source_cible';
 
 export interface Exercise {
   id: ExerciseId;
@@ -53,8 +55,10 @@ export interface Exercise {
   word_ids: WordId[];
   type: ExerciseType;
   instruction: string;
-  ro: string;
-  fr: string;
+  /** Phrase dans la langue apprise. */
+  target: string;
+  /** Sa traduction dans la langue de l'apprenant. */
+  translation: string;
   prompt?: string;
   choices?: string[];
   tokens?: string[];
@@ -72,10 +76,32 @@ export interface GlossaryEntry {
   example?: string;
 }
 
+/** Un cours : une langue apprise, enseignée depuis une langue source (schemas/course.schema.json). */
+export interface Course {
+  language: string;
+  source_language: string;
+  /** Nom affiché, ex. « Roumain ». */
+  name: string;
+  /** Langue de la synthèse vocale, ex. ro-RO. */
+  speech_lang: string;
+  /** Lettres proposées au-dessus du champ de saisie. */
+  keyboard?: string[];
+  /** Caractères remplacés avant de comparer une réponse (roumain : ş → ș). */
+  forbidden_characters?: Record<string, string>;
+}
+
+/** Liste des cours publiés (app/public/content/index.json, schemas/courses-index.schema.json). */
+export interface CoursesIndex {
+  format: 'freelingo-courses';
+  schema_version: number;
+  courses: { language: string; source_language: string; name: string; content_version: string; file: string }[];
+}
+
 export interface ContentBundle {
   format: 'freelingo-content';
   schema_version: number;
   language: string;
+  course: Course;
   content_version: string;
   generated_at: string;
   rules: Rule[];

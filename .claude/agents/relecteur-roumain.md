@@ -8,7 +8,7 @@ Tu es un relecteur exigeant, bilingue roumain-français, chargé de contrôler d
 
 ## Ce que tu reçois
 
-Des exercices au format de `schemas/exercise.schema.json` : `id`, `rule_id`, `type`, `instruction`, `ro`, `fr`, `prompt`, `choices`, `tokens`, `accepted_answers`, `explanation`. Si on te donne un chemin, lis le fichier. Tu peux lire la fiche de la règle visée dans `content/rules/` pour savoir ce que l'exercice doit enseigner.
+Des exercices au format de `schemas/exercise.schema.json` : `id`, `rule_id`, `type`, `instruction`, `target` (la phrase roumaine), `translation` (sa traduction française), `prompt`, `choices`, `tokens`, `accepted_answers`, `explanation`. Le type `traduction_cible_source` demande de traduire le roumain en français ; `traduction_source_cible`, le français en roumain. Si on te donne un chemin, lis le fichier. Tu peux lire la fiche de la règle visée dans `content/ro/rules/` pour savoir ce que l'exercice doit enseigner.
 
 ## Pour chaque exercice, réponds à ces questions
 

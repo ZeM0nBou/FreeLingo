@@ -3,7 +3,9 @@
 
 - « À corriger » : review.human = a_corriger, la remarque est ajoutée aux notes, l'exercice repasse en `a_relire`.
 - « Correct » : review.human = ok (le statut ne change pas : les autres contrôles décident).
-- Si la phrase roumaine a changé depuis la relecture, le retour est ignoré et signalé.
+- Si la phrase relue a changé depuis la relecture, le retour est ignoré et signalé.
+
+Le cours est donné par le champ « language » du fichier (content/<langue>/).
 
 Usage : python3 pipeline/apply_review.py retours.json
 """
@@ -27,6 +29,7 @@ class ReviewError(Exception):
 
 
 def apply(feedback: dict, content_dir: Path) -> list[str]:
+    """content_dir : dossier du cours (content/<langue>/)."""
     problems = errors("review-feedback", feedback)
     if problems:
         raise ReviewError("fichier de retours invalide :\n" + "\n".join(problems))
@@ -42,8 +45,9 @@ def apply(feedback: dict, content_dir: Path) -> list[str]:
             if fb is None:
                 continue
             found.add(ex["id"])
-            if fb["ro"].strip() != ex["ro"].strip():
-                log.append(f"{ex['id']} : ignoré, la phrase a changé depuis la relecture (« {fb['ro']} » → « {ex['ro']} »)")
+            seen = fb.get("target", fb.get("ro", ""))  # « ro » : fichiers de la version 1
+            if seen.strip() != ex["target"].strip():
+                log.append(f"{ex['id']} : ignoré, la phrase a changé depuis la relecture (« {seen} » → « {ex['target']} »)")
                 continue
             review = ex.setdefault("review", {})
             review.setdefault("lexicon", "non_fait")
@@ -72,10 +76,14 @@ def apply(feedback: dict, content_dir: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Applique les retours de relecture humaine")
     parser.add_argument("fichier", type=Path)
-    parser.add_argument("--content", type=Path, default=ROOT / "content")
+    parser.add_argument("--content", type=Path, default=ROOT / "content", help="dossier qui contient un sous-dossier par langue")
     args = parser.parse_args()
     try:
-        log = apply(json.loads(args.fichier.read_text(encoding="utf-8")), args.content)
+        feedback = json.loads(args.fichier.read_text(encoding="utf-8"))
+        course_dir = args.content / str(feedback.get("language", ""))
+        if not (course_dir / "langue.yaml").is_file():
+            raise ReviewError(f"cours « {feedback.get('language')} » introuvable dans {args.content}")
+        log = apply(feedback, course_dir)
     except (ReviewError, json.JSONDecodeError) as e:
         print(e, file=sys.stderr)
         return 1

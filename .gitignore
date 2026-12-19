@@ -23,5 +23,5 @@ coverage/
 .DS_Store
 
 # Bundle de contenu : produit par pipeline/build.py (npm run content)
-app/public/content/content.json
+app/public/content/*.json
 app/public/relecture/

@@ -29,7 +29,7 @@ explanation: |
   - féminin et neutre : **-le** → *case* → *casele*, *cărți* → *cărțile*, *scaune* → *scaunele*.
 forms_table:
   caption: Les terminaisons du pluriel
-  ro_columns: [1, 2, 3]
+  target_columns: [1, 2, 3]
   headers: [Genre et fin du mot, Singulier, Pluriel, « Les… »]
   rows:
     - [masculin (consonne), pom, pom**i**, pomi**i**]
@@ -45,7 +45,7 @@ forms_table:
     - [neutre, tren, tren**uri**, trenuri**le**]
 more_tables:
   - caption: Les consonnes qui changent devant -i
-    ro_columns: [2]
+    target_columns: [2]
     headers: [Avant, Devient, Exemples]
     rows:
       - [t, ț, "student → studenți ; carte → cărți"]
@@ -55,7 +55,7 @@ more_tables:
       - [c (son « k »), "c (son « tch »)", "pisică → pisici (chat)"]
       - [g (son « g »), "g (son « dj »)", "coleg → colegi (collègue)"]
   - caption: Les voyelles qui changent (alternances)
-    ro_columns: [1, 2]
+    target_columns: [1, 2]
     headers: [Changement, Singulier, Pluriel, Traduction]
     rows:
       - [ia → ie, băiat, băieți, garçon]
@@ -68,7 +68,7 @@ more_tables:
       - [oa → o, floare, flori, fleur]
       - [o → oa, telefon, telefoane, téléphone]
   - caption: Pluriels irréguliers à apprendre par cœur
-    ro_columns: [0, 1, 2]
+    target_columns: [0, 1, 2]
     headers: [Singulier, Pluriel, « Les… », Traduction]
     rows:
       - [om, oameni, oamenii, "homme, personne"]
@@ -97,16 +97,16 @@ typical_errors:
     right: familiile
     why: "Le pluriel est familii ; « les familles » ajoute -le à ce pluriel : familiile."
 examples:
-  - ro: Băieții citesc.
-    fr: Les garçons lisent.
-  - ro: Am două cărți noi.
-    fr: J'ai deux livres neufs.
-  - ro: Fetele sunt acasă.
-    fr: Les filles sont à la maison.
-  - ro: Copiii dorm.
-    fr: Les enfants dorment.
-  - ro: Avem doi câini și două pisici.
-    fr: Nous avons deux chiens et deux chats.
+  - target: Băieții citesc.
+    translation: Les garçons lisent.
+  - target: Am două cărți noi.
+    translation: J'ai deux livres neufs.
+  - target: Fetele sunt acasă.
+    translation: Les filles sont à la maison.
+  - target: Copiii dorm.
+    translation: Les enfants dorment.
+  - target: Avem doi câini și două pisici.
+    translation: Nous avons deux chiens et deux chats.
 pronunciation:
   - grapheme: -i final
     simple: "après une consonne, presque muet : il adoucit juste la consonne. C'est ainsi qu'on entend le pluriel."

@@ -8,6 +8,7 @@
     "format",
     "schema_version",
     "language",
+    "course",
     "content_version",
     "generated_at",
     "rules",
@@ -22,10 +23,14 @@
     "schema_version": {
       "type": "integer",
       "minimum": 1,
-      "description": "Version du format du bundle."
+      "description": "Version du format du bundle. 2 : champs target/translation, description du cours."
     },
     "language": {
       "$ref": "common.schema.json#/$defs/language"
+    },
+    "course": {
+      "$ref": "course.schema.json",
+      "description": "Description du cours (langue source, nom, voix, clavier). course.language = language."
     },
     "content_version": {
       "type": "string",

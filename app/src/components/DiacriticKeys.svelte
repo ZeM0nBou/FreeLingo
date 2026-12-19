@@ -1,11 +1,13 @@
 <script lang="ts">
-  /** Boutons ă â î ș ț au-dessus du champ de saisie. */
+  /** Lettres spéciales du cours (roumain : ă â î ș ț) au-dessus du champ de saisie. */
+  import { course } from '../lib/course.svelte';
+
   let { onKey }: { onKey: (ch: string) => void } = $props();
-  const keys = ['ă', 'â', 'î', 'ș', 'ț'];
+  const keys = $derived(course.keyboard ?? []);
   let upper = $state(false);
 </script>
 
-<div class="touches" role="group" aria-label="Lettres roumaines">
+<div class="touches" role="group" aria-label={`Lettres spéciales (${course.name})`}>
   {#each keys as k (k)}
     {@const ch = upper ? k.toUpperCase() : k}
     <!-- mousedown empêché : le champ garde le focus et la position du curseur -->

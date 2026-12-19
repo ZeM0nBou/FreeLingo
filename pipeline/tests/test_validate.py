@@ -13,8 +13,10 @@ import pytest
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import langs  # noqa: E402
 import validate as v  # noqa: E402
-from lexicon import Lexicon  # noqa: E402
+from langs import ro  # noqa: E402
+from langs.ro.lexicon import Lexicon  # noqa: E402
 from schemas_util import ROOT  # noqa: E402
 
 
@@ -22,8 +24,9 @@ from schemas_util import ROOT  # noqa: E402
 
 @pytest.fixture
 def content(tmp_path):
-    dst = tmp_path / "content"
-    shutil.copytree(ROOT / "content", dst)
+    """Copie du cours de roumain (content/ro/) dans un dossier temporaire ; renvoie le dossier du cours."""
+    dst = tmp_path / "content" / "ro"
+    shutil.copytree(ROOT / "content" / "ro", dst)
     return dst
 
 
@@ -32,18 +35,18 @@ def base_exercise(**changes):
         "id": "E09000",
         "rule_id": "R02",
         "word_ids": ["W0001", "W0003"],
-        "type": "traduction_fr_ro",
+        "type": "traduction_source_cible",
         "instruction": "Traduis en roumain.",
-        "ro": "Băiatul citește.",
-        "fr": "Le garçon lit.",
+        "target": "Băiatul citește.",
+        "translation": "Le garçon lit.",
         "accepted_answers": ["Băiatul citește."],
         "explanation": "Explication.",
         "status": "valide",
         "review": {"lexicon": "non_fait", "back_translation": "non_fait", "reviewer": "ok", "human": "non_fait"},
     }
     ex.update(changes)
-    if "ro" in changes and "accepted_answers" not in changes and ex["type"] == "traduction_fr_ro":
-        ex["accepted_answers"] = [changes["ro"]]
+    if "target" in changes and "accepted_answers" not in changes and ex["type"] == "traduction_source_cible":
+        ex["accepted_answers"] = [changes["target"]]
     return ex
 
 
@@ -54,7 +57,7 @@ def add_exercises(content_dir: Path, *exercises):
     v.dump_exercises(path, items)
     reg_path = content_dir / "registre_ids.json"
     reg = json.loads(reg_path.read_text(encoding="utf-8"))
-    reg["ro"]["exercises"] += [e["id"] for e in exercises if e["id"] not in reg["ro"]["exercises"]]
+    reg["exercises"] += [e["id"] for e in exercises if e["id"] not in reg["exercises"]]
     reg_path.write_text(json.dumps(reg, ensure_ascii=False), encoding="utf-8")
 
 
@@ -73,7 +76,7 @@ class FakeSpell:
 
 
 def fake_lexicon(extra_unknown=(), lemmas=None):
-    content = v.load_content(ROOT / "content")
+    content = v.load_content(ROOT / "content" / "ro")
     known = set()
     for w in content["words"]:
         for f in list((w.get("forms") or {}).values()) + [w["lemma"]]:
@@ -85,7 +88,7 @@ def fake_lexicon(extra_unknown=(), lemmas=None):
 # --------------------------------------------------------------------------- le contenu réel passe
 
 def test_le_contenu_reel_ne_leve_aucune_erreur():
-    problems, reports, _ = v.validate(ROOT / "content")
+    problems, reports, _ = v.validate(ROOT / "content" / "ro")
     assert problems == []
     assert {i: [x.message for x in r.issues] for i, r in reports.items() if r.issues} == {}
 
@@ -99,7 +102,7 @@ def test_phrase_juste_sans_fausse_alerte(content):
 # --------------------------------------------------------------------------- vocabulaire
 
 def test_mot_invente_refuse(content):
-    add_exercises(content, base_exercise(ro="Băiatul citește o cartul."))
+    add_exercises(content, base_exercise(target="Băiatul citește o cartul."))
     msgs, _ = messages(content)
     assert any("« cartul » n'est pas dans le vocabulaire" in m for m in msgs)
 
@@ -113,9 +116,9 @@ def test_mot_pas_encore_introduit_refuse(content):
         encoding="utf-8",
     )
     reg = json.loads((content / "registre_ids.json").read_text(encoding="utf-8"))
-    reg["ro"]["words"].append("W0900")
+    reg["words"].append("W0900")
     (content / "registre_ids.json").write_text(json.dumps(reg, ensure_ascii=False), encoding="utf-8")
-    add_exercises(content, base_exercise(ro="Copacul citește."))
+    add_exercises(content, base_exercise(target="Copacul citește."))
     msgs, _ = messages(content)
     assert any("« copacul » n'est disponible qu'à partir de R04" in m for m in msgs)
 
@@ -129,7 +132,7 @@ def test_variante_acceptee_aussi_controlee(content):
 # --------------------------------------------------------------------------- règle visée
 
 def test_regle_visee_absente(content):
-    add_exercises(content, base_exercise(ro="Un băiat citește."))
+    add_exercises(content, base_exercise(target="Un băiat citește."))
     msgs, _ = messages(content)
     assert any("la règle visée (R02) n'apparaît pas" in m for m in msgs)
 
@@ -137,31 +140,31 @@ def test_regle_visee_absente(content):
 # --------------------------------------------------------------------------- accords et conjugaison
 
 def test_article_indefini_et_genre(content):
-    add_exercises(content, base_exercise(ro="Băiatul are un casă."))
+    add_exercises(content, base_exercise(target="Băiatul are un casă."))
     msgs, _ = messages(content)
     assert any("« un casă »" in m for m in msgs)
 
 
 def test_article_indefini_feminin_juste(content):
-    add_exercises(content, base_exercise(ro="Băiatul are o casă."))
+    add_exercises(content, base_exercise(target="Băiatul are o casă."))
     msgs, _ = messages(content)
     assert msgs == []
 
 
 def test_adjectif_mal_accorde(content):
-    add_exercises(content, base_exercise(ro="Cartea este nou."))
+    add_exercises(content, base_exercise(target="Cartea este nou."))
     msgs, _ = messages(content)
     assert any("l'adjectif « nou »" in m for m in msgs)
 
 
 def test_adjectif_bien_accorde(content):
-    add_exercises(content, base_exercise(ro="Cartea este nouă."))
+    add_exercises(content, base_exercise(target="Cartea este nouă."))
     msgs, _ = messages(content)
     assert msgs == []
 
 
 def test_nom_sujet_et_verbe_a_la_mauvaise_personne(content):
-    add_exercises(content, base_exercise(ro="Băiatul citesc."))
+    add_exercises(content, base_exercise(target="Băiatul citesc."))
     msgs, _ = messages(content)
     assert any("conjugaison : « băiatul citesc »" in m for m in msgs)
 
@@ -174,9 +177,9 @@ def test_pronom_et_verbe(content):
         encoding="utf-8",
     )
     reg = json.loads((content / "registre_ids.json").read_text(encoding="utf-8"))
-    reg["ro"]["words"].append("W0901")
+    reg["words"].append("W0901")
     (content / "registre_ids.json").write_text(json.dumps(reg, ensure_ascii=False), encoding="utf-8")
-    add_exercises(content, base_exercise(ro="Eu citește cartea."))
+    add_exercises(content, base_exercise(target="Eu citește cartea."))
     msgs, _ = messages(content)
     assert any("« eu citește »" in m for m in msgs)
 
@@ -188,13 +191,13 @@ def test_subjonctif_apres_sa():
              "forms": {"pres.3sg": "merge", "subj.3": "meargă"}},
             {"id": "W2", "lemma": "să", "category": "conjonction", "available_from_rule": "R05", "forms": {}},
         ],
-        {},
+        {}, ro.FORM_MIN_RULE, ro.INFINITIVE_MARKER,
     )
     wrong = v.ExerciseReport("x")
-    v.check_agreement("Să merge.", vocab, wrong)
+    ro.check_agreement("Să merge.", vocab, wrong)
     assert any("après « să »" in i.message for i in wrong.issues)
     right = v.ExerciseReport("y")
-    v.check_agreement("Să meargă.", vocab, right)
+    ro.check_agreement("Să meargă.", vocab, right)
     assert right.issues == []
 
 
@@ -234,7 +237,7 @@ def test_doublon(content):
 def test_diacritiques_strict_exige_si_confusion(content):
     add_exercises(
         content,
-        base_exercise(type="transformation", prompt="casa", ro="casă", fr="une maison",
+        base_exercise(type="transformation", prompt="casa", target="casă", translation="une maison",
                       word_ids=["W0002"], accepted_answers=["casă"]),
     )
     msgs, rep = messages(content)
@@ -244,17 +247,17 @@ def test_diacritiques_strict_exige_si_confusion(content):
 
 def test_diacritiques_pas_strict_si_forme_pas_encore_vue(content):
     # en R01, mașina (article défini) n'est pas encore enseigné : « masina » reste toléré
-    add_exercises(content, base_exercise(rule_id="R01", type="traduction_fr_ro", ro="Am o mașină.",
-                                         fr="J'ai une voiture.", word_ids=["W0010", "W0022", "W0049"],
+    add_exercises(content, base_exercise(rule_id="R01", type="traduction_source_cible", target="Am o mașină.",
+                                         translation="J'ai une voiture.", word_ids=["W0010", "W0022", "W0049"],
                                          accepted_answers=["Am o mașină."]))
     _, rep = messages(content)
     assert not rep.needs_strict
 
 
 def test_cedille_refusee(content):
-    add_exercises(content, base_exercise(ro="Băiatul cite\u015fte."))
+    add_exercises(content, base_exercise(target="Băiatul cite\u015fte."))
     problems, _, _ = v.validate(content)
-    assert any("cédille" in p for p in problems)
+    assert any("interdit « ş »" in p for p in problems)
 
 
 # --------------------------------------------------------------------------- lexique de référence
@@ -286,7 +289,7 @@ def test_forme_rattachee_a_un_autre_mot(content):
 
 def test_homographe_liste_accepte(content):
     # forme listée comme homographe (ex. « fete » : la table donne a făta) : acceptée
-    add_exercises(content, base_exercise(ro="Băiatul citește."))
+    add_exercises(content, base_exercise(target="Băiatul citește."))
     (content / "lexique_homographes.yaml").write_text(
         "- {forme: băiatul, mot: băiat, table: bătaie, raison: test}\n", encoding="utf-8")
     _, rep = messages(content, lexicon=fake_lexicon(lemmas={"băiatul": "bătaie", "citește": "citi"}))
@@ -314,7 +317,7 @@ def test_ecart_ou_echec_bloquent():
 
 
 def test_write_repasse_en_relecture_un_exercice_faux(content):
-    add_exercises(content, base_exercise(ro="Băiatul citește o cartul."))
+    add_exercises(content, base_exercise(target="Băiatul citește o cartul."))
     _, reports, _ = v.validate(content)
     v.write_back(content, reports)
     items = yaml.safe_load((content / "exercises" / "R02.yaml").read_text(encoding="utf-8"))
@@ -328,8 +331,8 @@ def test_write_repasse_en_relecture_un_exercice_faux(content):
 
 
 def test_mode_rapide_bloque_une_erreur(content, monkeypatch, capsys):
-    add_exercises(content, base_exercise(ro="Băiatul citește o cartul."))
-    monkeypatch.setattr(sys, "argv", ["validate.py", "--content", str(content), "--quick", "x"])
+    add_exercises(content, base_exercise(target="Băiatul citește o cartul."))
+    monkeypatch.setattr(sys, "argv", ["validate.py", "--content", str(content.parent), "--quick", "x"])
     assert v.main() == 1
     assert "cartul" in capsys.readouterr().err
 
@@ -350,7 +353,7 @@ def small_vocab():
             {"id": "W5", "lemma": "ea", "category": "pronom", "available_from_rule": "R01", "forms": {}},
             {"id": "W6", "lemma": "și", "category": "conjonction", "available_from_rule": "R01", "forms": {}},
         ],
-        {"R01": 1, "R02": 2, "R03": 3},
+        {"R01": 1, "R02": 2, "R03": 3}, ro.FORM_MIN_RULE, ro.INFINITIVE_MARKER,
     )
 
 
@@ -365,7 +368,7 @@ def test_forme_definie_pas_avant_r02():
 
 def check(sentence):
     rep = v.ExerciseReport("x")
-    v.check_agreement(sentence, small_vocab(), rep)
+    ro.check_agreement(sentence, small_vocab(), rep)
     return [i.message for i in rep.issues]
 
 
@@ -388,20 +391,20 @@ def test_adjectif_apres_coordination_non_verifie():
 # --------------------------------------------------------------------------- leçons R06 à R09
 
 def real_vocab():
-    content = v.load_content(ROOT / "content")
-    return v.Vocabulary(content["words"], {r["id"]: r["order"] for r in content["rules"]})
+    content = v.load_content(ROOT / "content" / "ro")
+    return v.make_vocabulary(content, langs.load("ro"))
 
 
 def check_real(sentence, order=9):
     rep = v.ExerciseReport("x")
-    v.check_agreement(sentence, real_vocab(), rep, order)
+    ro.check_agreement(sentence, real_vocab(), rep, order)
     return [i.message for i in rep.issues]
 
 
 def detect(rule_id, sentence, order=9):
     vocab = real_vocab()
     toks = v.subtokens(sentence)
-    return v.detect_rule(rule_id, [vocab.analyses(t, order) or vocab.analyses(t) for t in toks], toks)
+    return ro.detect_rule(rule_id, [vocab.analyses(t, order) or vocab.analyses(t) for t in toks], toks)
 
 
 def test_mots_a_trait_d_union_coupes():
@@ -483,5 +486,55 @@ def test_phrases_separees_controlees_a_part():
 
 
 def test_trou_controle_dans_sa_phrase():
-    ex = {"type": "phrase_a_trou", "ro": "Sora ta este acasă.", "prompt": "Sora ___ este acasă.", "accepted_answers": ["ta"]}
-    assert v.romanian_sentences(ex) == ["Sora ta este acasă.", "Sora ta este acasă."]
+    ex = {"type": "phrase_a_trou", "target": "Sora ta este acasă.", "prompt": "Sora ___ este acasă.", "accepted_answers": ["ta"]}
+    assert v.target_sentences(ex) == ["Sora ta este acasă.", "Sora ta este acasă."]
+
+
+# --------------------------------------------------------------------------- cours sans module de langue
+
+def minimal_course(root: Path, code="es") -> Path:
+    """Un petit cours d'espagnol, sans module pipeline/langs/es/ : seuls les contrôles communs."""
+    d = root / code
+    (d / "rules").mkdir(parents=True)
+    (d / "exercises").mkdir()
+    (d / "langue.yaml").write_text(
+        f"language: {code}\nsource_language: fr\nname: Espagnol\nspeech_lang: es-ES\nkeyboard: [ñ, á]\n", encoding="utf-8")
+    rule = yaml.safe_load((ROOT / "content" / "ro" / "rules" / "R01.yaml").read_text(encoding="utf-8"))
+    rule.update(id="R01", order=1, prerequisites=[], review_status="valide")
+    (d / "rules" / "R01.yaml").write_text(yaml.safe_dump(rule, allow_unicode=True), encoding="utf-8")
+    words = [
+        {"id": "W0001", "lemma": "niño", "translations": ["enfant"], "category": "nom", "gender": "m",
+         "available_from_rule": "R01", "forms": {"sg.def": "el niño"}},
+        {"id": "W0002", "lemma": "comer", "translations": ["manger"], "category": "verbe",
+         "available_from_rule": "R01", "forms": {"pres.3sg": "come"}},
+    ]
+    (d / "words.yaml").write_text(yaml.safe_dump(words, allow_unicode=True), encoding="utf-8")
+    ex = base_exercise(id="E00001", rule_id="R01", word_ids=["W0001", "W0002"], target="El niño come.",
+                       translation="L'enfant mange.")
+    (d / "exercises" / "R01.yaml").write_text(yaml.safe_dump([ex], allow_unicode=True, sort_keys=False), encoding="utf-8")
+    (d / "registre_ids.json").write_text(
+        json.dumps({"rules": ["R01"], "words": ["W0001", "W0002"], "exercises": ["E00001"]}), encoding="utf-8")
+    return d
+
+
+def test_cours_sans_module_controles_communs_seulement(tmp_path):
+    d = minimal_course(tmp_path)
+    problems, reports, content = v.validate(d)
+    assert problems == []
+    rep = reports["E00001"]
+    # pas de détecteur de règle : ce n'est pas un doute, c'est un contrôle non fait (annoncé dans le rapport)
+    assert rep.issues == []
+    assert rep.lexicon == "non_fait"
+    assert "Pas de lexique de référence" in rep.lexicon_notes[0]
+    assert "Contrôles non faits" in v.report_text(problems, reports, content)
+    assert v.decide_status({"status": "a_relire", "review": {"reviewer": "ok"}}, rep) == "valide"
+
+
+def test_cours_sans_module_controle_le_vocabulaire(tmp_path):
+    d = minimal_course(tmp_path)
+    path = d / "exercises" / "R01.yaml"
+    items = yaml.safe_load(path.read_text(encoding="utf-8"))
+    items[0]["target"] = items[0]["accepted_answers"][0] = "El niño bebe."
+    path.write_text(yaml.safe_dump(items, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    _, reports, _ = v.validate(d)
+    assert any("« bebe » n'est pas dans le vocabulaire" in i.message for i in reports["E00001"].issues)

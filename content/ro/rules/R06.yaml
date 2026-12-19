@@ -25,7 +25,7 @@ explanation: |
   Pour le vouvoiement, on utilise *dumneavoastră*, qui ne change pas : *casa dumneavoastră* (votre maison, en vouvoyant une personne).
 forms_table:
   caption: "Les possessifs : la forme dépend de la chose possédée (les neutres suivent le masculin au singulier, le féminin au pluriel)"
-  ro_columns: [1, 2, 3, 4]
+  target_columns: [1, 2, 3, 4]
   headers: [Possesseur, "tatăl… (m. sg.)", "mama… (f. sg.)", "frații… (m. pl.)", "surorile… (f. pl.)"]
   rows:
     - [moi, meu, mea, mei, mele]
@@ -37,7 +37,7 @@ forms_table:
     - ["eux, elles", lor, lor, lor, lor]
 more_tables:
   - caption: La famille avec les possessifs
-    ro_columns: [0]
+    target_columns: [0]
     headers: [Roumain, Français]
     rows:
       - [tatăl meu, mon père]
@@ -54,7 +54,7 @@ more_tables:
       - [bunica mea, ma grand-mère]
       - [bunicii mei, mes grands-parents (ou mes grands-pères)]
   - caption: Un même nom, des possesseurs différents
-    ro_columns: [0, 2]
+    target_columns: [0, 2]
     headers: [Roumain, Français, Avec une fille (féminin)]
     rows:
       - [băiatul meu, mon garçon, fata mea]
@@ -65,7 +65,7 @@ more_tables:
       - [băiatul vostru, votre garçon, fata voastră]
       - [băiatul lor, leur garçon, fata lor]
   - caption: Les neutres
-    ro_columns: [0, 1]
+    target_columns: [0, 1]
     headers: [Singulier (comme un masculin), Pluriel (comme un féminin), Traduction]
     rows:
       - [telefonul meu, telefoanele mele, "mon téléphone, mes téléphones"]
@@ -93,16 +93,16 @@ typical_errors:
     right: casa ei
     why: "Lui et ei dépendent du possesseur : ei pour une femme, lui pour un homme."
 examples:
-  - ro: Mama mea este acasă.
-    fr: Ma mère est à la maison.
-  - ro: Fratele meu are doi copii.
-    fr: Mon frère a deux enfants.
-  - ro: Unde sunt cheile tale?
-    fr: Où sont tes clés ?
-  - ro: Casa lor este mare.
-    fr: Leur maison est grande.
-  - ro: Prietenii noștri vin mâine.
-    fr: Nos amis viennent demain.
+  - target: Mama mea este acasă.
+    translation: Ma mère est à la maison.
+  - target: Fratele meu are doi copii.
+    translation: Mon frère a deux enfants.
+  - target: Unde sunt cheile tale?
+    translation: Où sont tes clés ?
+  - target: Casa lor este mare.
+    translation: Leur maison est grande.
+  - target: Prietenii noștri vin mâine.
+    translation: Nos amis viennent demain.
 pronunciation:
   - grapheme: mea
     simple: "m + « éa » glissé, en une seule syllabe"

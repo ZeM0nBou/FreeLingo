@@ -1,16 +1,17 @@
 /** Normalisation des réponses avant comparaison. */
-
-const CEDILLA_TO_COMMA: Record<string, string> = { 'ş': 'ș', 'ţ': 'ț', 'Ş': 'Ș', 'Ţ': 'Ț' };
+import { course } from '../course.svelte';
 
 /** Ponctuation ignorée dans la comparaison (on garde l'apostrophe et le trait d'union : « într-o »). */
 const PUNCTUATION = /[.,!?;:…"«»“”„()\[\]]/g;
 
-/** Remplace les ş/ţ à cédille par ș/ț à virgule, et unifie les apostrophes. */
-export function fixRomanianLetters(s: string): string {
-  return s
-    .normalize('NFC')
-    .replace(/[şţŞŢ]/g, (c) => CEDILLA_TO_COMMA[c])
-    .replace(/[’‘`´]/g, "'");
+/**
+ * Remplace les caractères interdits du cours par leur forme correcte (roumain : ş/ţ à cédille → ș/ț à virgule),
+ * et unifie les apostrophes.
+ */
+export function fixLetters(s: string, replacements: Record<string, string> = course.forbidden_characters ?? {}): string {
+  let out = s.normalize('NFC');
+  for (const [bad, good] of Object.entries(replacements)) out = out.split(bad).join(good);
+  return out.replace(/[’‘`´]/g, "'");
 }
 
 /**
@@ -18,7 +19,7 @@ export function fixRomanianLetters(s: string): string {
  * espaces réduits. Deux réponses de même forme canonique sont considérées identiques.
  */
 export function canonical(s: string): string {
-  return fixRomanianLetters(s)
+  return fixLetters(s)
     .toLowerCase()
     .replace(/œ/g, 'oe') // « soeur » tapé sans ligature = « sœur »
     .replace(/æ/g, 'ae')

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://freelingo.local/schemas/course.schema.json",
+  "title": "Description d'un cours (content/<langue>/langue.yaml)",
+  "description": "Un cours = une langue apprise, enseignée depuis une langue source. Il y a au plus un cours par langue apprise : son code sert de clé à la progression.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "language",
+    "source_language",
+    "name",
+    "speech_lang"
+  ],
+  "properties": {
+    "language": {
+      "$ref": "common.schema.json#/$defs/language",
+      "description": "Langue apprise (nom du dossier dans content/)."
+    },
+    "source_language": {
+      "$ref": "common.schema.json#/$defs/language",
+      "description": "Langue de l'apprenant : traductions, consignes, fiches."
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/nonempty_text",
+      "description": "Nom du cours affiché dans l'appli, dans la langue source (ex. « Roumain »)."
+    },
+    "speech_lang": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$",
+      "description": "Langue de la synthèse vocale (BCP 47), ex. ro-RO."
+    },
+    "keyboard": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2
+      },
+      "description": "Lettres spéciales proposées au-dessus du champ de saisie (ex. ă â î ș ț)."
+    },
+    "forbidden_characters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Caractères interdits dans le contenu, avec leur remplacement (roumain : ş → ș). L'appli les normalise aussi dans les réponses."
+    },
+    "default_instructions": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Consignes par défaut utilisées par add_exercises.py. « {translation} » est remplacé par la traduction.",
+      "properties": {
+        "traduction_source_cible": {
+          "type": "string",
+          "minLength": 1
+        },
+        "traduction_cible_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "remise_en_ordre": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

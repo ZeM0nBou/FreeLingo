@@ -52,7 +52,11 @@ def test_harmless_bash_is_allowed(command):
 
 @pytest.fixture
 def project(tmp_path):
-    (tmp_path / "content").mkdir()
+    (tmp_path / "content" / "ro").mkdir(parents=True)
+    (tmp_path / "content" / "ro" / "langue.yaml").write_text(
+        "language: ro\nforbidden_characters: {ş: ș, ţ: ț, Ş: Ș, Ţ: Ț}\n", encoding="utf-8")
+    (tmp_path / "content" / "es").mkdir()
+    (tmp_path / "content" / "es" / "langue.yaml").write_text("language: es\n", encoding="utf-8")
     return tmp_path
 
 
@@ -62,16 +66,23 @@ def write_payload(path: Path) -> dict:
 
 @pytest.mark.parametrize("bad", ["ş", "ţ", "Ş", "Ţ"])
 def test_cedilla_in_content_is_rejected(project, bad):
-    f = project / "content" / "x.yaml"
-    f.write_text(f"ro: 'a{bad}a'\n", encoding="utf-8")
+    f = project / "content" / "ro" / "x.yaml"
+    f.write_text(f"target: 'a{bad}a'\n", encoding="utf-8")
     result = run_hook("check_content.py", write_payload(f), project)
     assert result.returncode == 2
-    assert "virgule" in result.stderr
+    assert "interdit" in result.stderr
+
+
+def test_caracteres_interdits_propres_a_chaque_cours(project):
+    # « ş » n'est interdit que dans le cours de roumain : un autre cours peut l'employer (turc…)
+    f = project / "content" / "es" / "x.yaml"
+    f.write_text("target: 'aşa'\n", encoding="utf-8")
+    assert run_hook("check_content.py", write_payload(f), project).returncode == 0
 
 
 def test_comma_below_is_accepted(project):
-    f = project / "content" / "x.yaml"
-    f.write_text("ro: 'Știu că ești aici.'\n", encoding="utf-8")
+    f = project / "content" / "ro" / "x.yaml"
+    f.write_text("target: 'Știu că ești aici.'\n", encoding="utf-8")
     assert run_hook("check_content.py", write_payload(f), project).returncode == 0
 
 
@@ -86,8 +97,8 @@ def test_validator_failure_is_reported(project):
     (project / "pipeline" / "validate.py").write_text(
         "import sys\nprint('mot inconnu : xyz')\nsys.exit(1)\n", encoding="utf-8"
     )
-    f = project / "content" / "x.yaml"
-    f.write_text("ro: 'Știu.'\n", encoding="utf-8")
+    f = project / "content" / "ro" / "x.yaml"
+    f.write_text("target: 'Știu.'\n", encoding="utf-8")
     result = run_hook("check_content.py", write_payload(f), project)
     assert result.returncode == 2
     assert "mot inconnu" in result.stderr

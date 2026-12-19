@@ -1,9 +1,10 @@
-"""Contre-traduction facultative roumain → français.
+"""Contre-traduction facultative : langue apprise → langue source (roumain → français pour le cours ro).
 
-Seule la phrase roumaine est envoyée au traducteur, jamais notre traduction. On compare ensuite
-le résultat à notre français : un gros écart de sens donne « ecart », donc l'exercice part en relecture.
+Seule la phrase dans la langue apprise est envoyée au traducteur, jamais notre traduction. On compare ensuite
+le résultat à notre traduction : un gros écart de sens donne « ecart », donc l'exercice part en relecture.
 La comparaison est volontairement simple (mots pleins en commun) : elle repère les contresens,
-pas les nuances.
+pas les nuances. Les mots vides ignorés sont ceux du français : pour une autre langue source,
+la comparaison reste possible mais moins fine.
 
 Configuration (variables d'environnement, ou fichier .env à la racine, jamais commité) :
   BACK_TRANSLATION_PROVIDER            aucun (défaut) | libretranslate
@@ -48,7 +49,7 @@ class Result:
 class Provider:
     name = "aucun"
 
-    def translate(self, text: str) -> str:  # pragma: no cover - interface
+    def translate(self, text: str, source: str = "ro", target: str = "fr") -> str:  # pragma: no cover - interface
         raise NotImplementedError
 
 
@@ -60,8 +61,8 @@ class LibreTranslate(Provider):
         self.api_key = api_key
         self.timeout = timeout
 
-    def translate(self, text: str) -> str:
-        payload = {"q": text, "source": "ro", "target": "fr", "format": "text"}
+    def translate(self, text: str, source: str = "ro", target: str = "fr") -> str:
+        payload = {"q": text, "source": source, "target": target, "format": "text"}
         if self.api_key:
             payload["api_key"] = self.api_key
         req = urllib.request.Request(
@@ -129,25 +130,28 @@ class BackTranslator:
         self.cache_file.write_text(json.dumps(self.cache, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         self.usage_file.write_text(json.dumps(self.usage, indent=1) + "\n", encoding="utf-8")
 
-    def check(self, ro: str, ours_fr: str) -> Result:
-        key = hashlib.sha256(ro.strip().encode()).hexdigest()
+    def check(self, text: str, ours: str, source: str = "ro", target: str = "fr") -> Result:
+        """text : phrase dans la langue apprise (source de la traduction) ; ours : notre traduction (langue target)."""
+        # le cache roumain → français garde ses anciennes clés ; les autres paires sont préfixées
+        prefix = "" if (source, target) == ("ro", "fr") else f"{source}>{target}:"
+        key = hashlib.sha256((prefix + text.strip()).encode()).hexdigest()
         cached = self.cache.get(key)
         if cached is None:
             if self.provider is None:
                 return Result("non_fait")
             month = self.now().strftime("%Y-%m")
             used = self.usage.get(month, 0)
-            if used + len(ro) > self.monthly_limit:
+            if used + len(text) > self.monthly_limit:
                 return Result("non_fait", "plafond mensuel de caractères atteint")
             try:
-                translation = self.provider.translate(ro)
+                translation = self.provider.translate(text, source, target)
             except Exception as e:  # réseau, service arrêté… : le contrôle n'est pas fait
                 return Result("non_fait", f"traducteur indisponible ({type(e).__name__})")
-            self.usage[month] = used + len(ro)
+            self.usage[month] = used + len(text)
             cached = {"provider": self.provider.name, "fr": translation, "date": self.now().strftime("%Y-%m-%d")}
             self.cache[key] = cached
             self._save()
-        score = similarity(ours_fr, cached["fr"])
+        score = similarity(ours, cached["fr"])
         if score >= SIMILARITY_THRESHOLD:
             return Result("ok", translation=cached["fr"])
         return Result("ecart", f"le traducteur comprend « {cached['fr']} »", cached["fr"])

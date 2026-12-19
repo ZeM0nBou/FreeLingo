@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Construit le bundle de contenu lu par l'appli : app/public/content/content.json.
+"""Construit les bundles de contenu lus par l'appli : un fichier par cours, plus un index.
 
-- lit content/ (YAML) ;
+- content/<langue>/ (YAML) → app/public/content/<langue>.json ;
+- app/public/content/index.json liste les cours (langue, nom, langue source, version) ;
 - valide chaque élément avec les schémas ;
-- refuse les ș/ț à cédille et les ids en double ;
+- refuse les caractères interdits du cours (roumain : ş/ţ à cédille) et les ids en double ;
 - ne publie que les exercices au statut « valide », sans leurs données de relecture.
 
-La validation linguistique complète (lexique, accords, règle visée) est l'objet de validate.py (étape 3).
+La validation linguistique complète (lexique, accords, règle visée) est l'objet de validate.py.
 """
 
 import argparse
@@ -22,8 +23,9 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from schemas_util import ROOT, errors  # noqa: E402
 
-BUNDLE_SCHEMA_VERSION = 1
-CEDILLA = "\u015f\u0163\u015e\u0162"
+BUNDLE_SCHEMA_VERSION = 2
+CONTENT_ROOT = ROOT / "content"
+OUT_DIR = ROOT / "app" / "public" / "content"
 
 
 class BuildError(Exception):
@@ -35,24 +37,35 @@ def load_yaml(path: Path):
         return yaml.safe_load(f)
 
 
-def load_content(content_dir: Path) -> dict:
-    rules = [load_yaml(p) for p in sorted((content_dir / "rules").glob("*.yaml"))]
-    words = load_yaml(content_dir / "words.yaml") or []
-    glossary = load_yaml(content_dir / "glossaire.yaml") or []
+def course_dirs(root: Path = CONTENT_ROOT, only: str | None = None) -> list[Path]:
+    """Dossiers de cours : content/<langue>/ avec un langue.yaml."""
+    dirs = sorted(p.parent for p in root.glob("*/langue.yaml"))
+    if only:
+        dirs = [d for d in dirs if d.name == only]
+        if not dirs:
+            raise BuildError(f"cours « {only} » introuvable (content/{only}/langue.yaml)")
+    return dirs
+
+
+def load_content(course_dir: Path) -> dict:
+    course = load_yaml(course_dir / "langue.yaml") if (course_dir / "langue.yaml").is_file() else None
+    rules = [load_yaml(p) for p in sorted((course_dir / "rules").glob("*.yaml"))]
+    words = load_yaml(course_dir / "words.yaml") or [] if (course_dir / "words.yaml").is_file() else []
+    glossary = load_yaml(course_dir / "glossaire.yaml") or [] if (course_dir / "glossaire.yaml").is_file() else []
     exercises = []
-    for p in sorted((content_dir / "exercises").glob("*.yaml")):
+    for p in sorted((course_dir / "exercises").glob("*.yaml")):
         exercises.extend(load_yaml(p) or [])
-    registry_path = content_dir / "registre_ids.json"
+    registry_path = course_dir / "registre_ids.json"
     registry = json.loads(registry_path.read_text(encoding="utf-8")) if registry_path.exists() else None
-    return {"rules": rules, "words": words, "glossary": glossary, "exercises": exercises, "registry": registry}
+    return {"course": course, "dir": course_dir.name, "rules": rules, "words": words, "glossary": glossary,
+            "exercises": exercises, "registry": registry}
 
 
-def check_registry(content: dict, language: str = "ro") -> list[str]:
-    """Chaque id du contenu doit figurer dans content/registre_ids.json ; un id retiré ne revient pas."""
-    registry = content.get("registry")
-    if registry is None:
-        return ["content/registre_ids.json introuvable"]
-    reg = registry.get(language, {})
+def check_registry(content: dict) -> list[str]:
+    """Chaque id du contenu doit figurer dans registre_ids.json ; un id retiré ne revient pas."""
+    reg = content.get("registry")
+    if reg is None:
+        return [f"content/{content.get('dir', '?')}/registre_ids.json introuvable"]
     problems = []
     for key in ("rules", "words", "exercises"):
         known = set(reg.get(key, []))
@@ -68,6 +81,12 @@ def check_registry(content: dict, language: str = "ro") -> list[str]:
 
 def check(content: dict) -> list[str]:
     problems = []
+    course = content.get("course")
+    if course is None:
+        return [f"content/{content.get('dir', '?')}/langue.yaml introuvable"]
+    problems += [f"langue.yaml : {m}" for m in errors("course", course)]
+    if content.get("dir") and course.get("language") != content["dir"]:
+        problems.append(f"langue.yaml : language « {course.get('language')} » ≠ nom du dossier « {content['dir']} »")
     kinds = {"rules": "rule", "words": "word", "glossary": "glossary", "exercises": "exercise"}
     for key, schema in kinds.items():
         seen = set()
@@ -79,14 +98,14 @@ def check(content: dict) -> list[str]:
                 problems.append(f"{key} {ident} : id en double")
             seen.add(ident)
     problems.extend(check_registry(content))
-    text = json.dumps({k: v for k, v in content.items() if k != "registry"}, ensure_ascii=False)
-    for ch in CEDILLA:
-        if ch in text:
-            problems.append(f"caractère à cédille « {ch} » trouvé : utiliser ș/ț à virgule")
+    text = json.dumps({k: content[k] for k in kinds}, ensure_ascii=False)
+    for bad, good in (course.get("forbidden_characters") or {}).items():
+        if bad in text:
+            problems.append(f"caractère interdit « {bad} » trouvé : utiliser « {good} »")
     return problems
 
 
-def make_bundle(content: dict, language: str = "ro", now: datetime | None = None) -> dict:
+def make_bundle(content: dict, now: datetime | None = None) -> dict:
     exercises = []
     for ex in content["exercises"]:
         if ex["status"] != "valide":
@@ -94,19 +113,21 @@ def make_bundle(content: dict, language: str = "ro", now: datetime | None = None
         ex = copy.deepcopy(ex)
         ex.pop("review", None)
         exercises.append(ex)
+    course = content["course"]
     body = {
+        "course": course,
         "rules": sorted(content["rules"], key=lambda r: r["order"]),
         "words": content["words"],
         "exercises": exercises,
         "glossary": content["glossary"],
     }
-    retired = (content.get("registry") or {}).get(language, {}).get("retired_exercise_ids", [])
+    retired = (content.get("registry") or {}).get("retired_exercise_ids", [])
     digest = hashlib.sha256(json.dumps(body, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
     now = now or datetime.now(timezone.utc)
     return {
         "format": "freelingo-content",
         "schema_version": BUNDLE_SCHEMA_VERSION,
-        "language": language,
+        "language": course["language"],
         "content_version": digest,
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         **body,
@@ -114,35 +135,66 @@ def make_bundle(content: dict, language: str = "ro", now: datetime | None = None
     }
 
 
-def build(content_dir: Path, out: Path) -> dict:
-    content = load_content(content_dir)
+def build_course(course_dir: Path, out_dir: Path) -> dict:
+    content = load_content(course_dir)
     problems = check(content)
     if problems:
-        raise BuildError("\n".join(problems))
+        raise BuildError("\n".join(f"[{course_dir.name}] {p}" for p in problems))
     bundle = make_bundle(content)
     problems = errors("content-bundle", bundle)
     if problems:
-        raise BuildError("\n".join(problems))
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(bundle, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        raise BuildError("\n".join(f"[{course_dir.name}] {p}" for p in problems))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / f"{bundle['language']}.json").write_text(json.dumps(bundle, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return bundle
+
+
+def make_index(bundles: list[dict]) -> dict:
+    return {
+        "format": "freelingo-courses",
+        "schema_version": 1,
+        "courses": [
+            {
+                "language": b["language"],
+                "source_language": b["course"]["source_language"],
+                "name": b["course"]["name"],
+                "content_version": b["content_version"],
+                "file": f"{b['language']}.json",
+            }
+            for b in sorted(bundles, key=lambda b: b["course"]["name"])
+        ],
+    }
+
+
+def build(content_root: Path = CONTENT_ROOT, out_dir: Path = OUT_DIR) -> list[dict]:
+    """Construit tous les cours. Un cours sans aucun exercice publié est construit mais pas listé dans l'index."""
+    bundles = [build_course(d, out_dir) for d in course_dirs(content_root)]
+    listed = [b for b in bundles if b["exercises"]]
+    index = make_index(listed)
+    problems = errors("courses-index", index)
+    if problems:
+        raise BuildError("\n".join(problems))
+    (out_dir / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return bundles
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--content", type=Path, default=ROOT / "content")
-    parser.add_argument("--out", type=Path, default=ROOT / "app" / "public" / "content" / "content.json")
+    parser.add_argument("--content", type=Path, default=CONTENT_ROOT, help="dossier qui contient un sous-dossier par langue")
+    parser.add_argument("--out", type=Path, default=OUT_DIR, help="dossier de sortie (un .json par cours + index.json)")
     args = parser.parse_args()
     try:
-        bundle = build(args.content, args.out)
+        bundles = build(args.content, args.out)
     except BuildError as e:
         print(f"Échec de la construction :\n{e}", file=sys.stderr)
         return 1
-    total = len(load_content(args.content)["exercises"])
-    print(
-        f"OK : {len(bundle['rules'])} règle(s), {len(bundle['words'])} mot(s), "
-        f"{len(bundle['exercises'])} exercice(s) publiés sur {total}, version {bundle['content_version']}."
-    )
+    for b in bundles:
+        total = len(load_content(args.content / b["language"])["exercises"])
+        print(
+            f"OK [{b['language']}] {b['course']['name']} : {len(b['rules'])} règle(s), {len(b['words'])} mot(s), "
+            f"{len(b['exercises'])} exercice(s) publiés sur {total}, version {b['content_version']}."
+            + ("" if b["exercises"] else " (pas encore dans l'appli : aucun exercice publié)")
+        )
     return 0
 
 

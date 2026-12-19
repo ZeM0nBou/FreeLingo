@@ -1,0 +1,51 @@
+# Lance tous les tests (pipeline et appli) sur chaque demande de fusion vers main.
+# À exiger dans la règle de protection de main (nom du contrôle : « Tests »).
+name: Tests
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dépendances du pipeline
+        run: pip install -r pipeline/requirements.txt
+      - name: Tests du pipeline
+        run: python3 -m pytest pipeline/tests -q
+      - name: Validation du contenu (lexiques de référence compris)
+        run: |
+          python3 pipeline/lexicon.py --fetch
+          python3 pipeline/validate.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Dépendances de l'appli
+        working-directory: app
+        run: npm ci
+      - name: Tests de l'appli
+        working-directory: app
+        run: |
+          npm test
+          npm run check
+      - name: Construction
+        working-directory: app
+        env:
+          BASE_PATH: /FreeLingo/
+        run: npm run build

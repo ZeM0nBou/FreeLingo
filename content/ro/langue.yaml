@@ -1,0 +1,12 @@
+# Description du cours de roumain (schemas/course.schema.json).
+language: ro
+source_language: fr
+name: Roumain
+speech_lang: ro-RO
+keyboard: [ă, â, î, ș, ț]
+forbidden_characters: {ş: ș, ţ: ț, Ş: Ș, Ţ: Ț}
+# Consignes par défaut de pipeline/add_exercises.py ({translation} : la traduction de la phrase).
+default_instructions:
+  traduction_source_cible: Traduis en roumain.
+  traduction_cible_source: Traduis en français.
+  remise_en_ordre: Remets les mots dans l'ordre pour dire « {translation} ».

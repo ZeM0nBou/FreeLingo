@@ -1,5 +1,6 @@
 <script lang="ts">
   /** Fiche d'une règle : explication, tableau, exceptions, erreurs, exemples, prononciation, glossaire. */
+  import { course } from '../lib/course.svelte';
   import type { GlossaryEntry, Rule } from '../lib/content/types';
   import { inline, renderMarkdown } from '../lib/markdown';
   import Speak from './Speak.svelte';
@@ -42,8 +43,8 @@
             {#each table.rows as row, r (r)}
               <tr>
                 {#each row as cell, c (c)}
-                  {#if table.ro_columns?.includes(c)}
-                    <td lang="ro" class:nowrap={cell.length <= 24}>{@html inline(cell)}<Speak text={cell} compact /></td>
+                  {#if table.target_columns?.includes(c)}
+                    <td lang={course.language} class:nowrap={cell.length <= 24}>{@html inline(cell)}<Speak text={cell} compact /></td>
                   {:else}
                     <td>{@html inline(cell)}</td>
                   {/if}
@@ -61,8 +62,8 @@
     <ul class="exemples">
       {#each rule.examples as ex, i (i)}
         <li>
-          <span class="ro" lang="ro">{ex.ro}</span><Speak text={ex.ro} /><br />
-          <span class="muted">{ex.fr}</span>
+          <span class="ro" lang={course.language}>{ex.target}</span><Speak text={ex.target} /><br />
+          <span class="muted">{ex.translation}</span>
           {#if ex.note}<br /><span class="petit">{@html inline(ex.note)}</span>{/if}
         </li>
       {/each}
@@ -82,7 +83,7 @@
       <ul class="erreurs">
         {#each rule.typical_errors as e, i (i)}
           <li>
-            <span class="barre" lang="ro">{e.wrong}</span> → <span class="ro" lang="ro">{e.right}</span><Speak text={e.right} /><br />
+            <span class="barre" lang={course.language}>{e.wrong}</span> → <span class="ro" lang={course.language}>{e.right}</span><Speak text={e.right} /><br />
             <span class="petit">{@html inline(e.why)}</span>
           </li>
         {/each}
@@ -99,10 +100,10 @@
           <tbody>
             {#each rule.pronunciation as p, i (i)}
               <tr>
-                <td class="ro" lang="ro">{p.grapheme}</td>
+                <td class="ro" lang={course.language}>{p.grapheme}</td>
                 <td>{@html inline(p.simple)}</td>
                 <td class="api">[{p.ipa}]</td>
-                <td lang="ro">{@html inline(p.example)}<Speak text={p.example} compact /></td>
+                <td lang={course.language}>{@html inline(p.example)}<Speak text={p.example} compact /></td>
               </tr>
             {/each}
           </tbody>

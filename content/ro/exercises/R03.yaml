@@ -2,10 +2,10 @@
 - id: E00088
   rule_id: R03
   word_ids: [W0010, W0126, W0056]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Am două telefoane.
-  fr: J'ai deux téléphones.
+  target: Am două telefoane.
+  translation: J'ai deux téléphones.
   accepted_answers: [Am două telefoane., Eu am două telefoane.]
   explanation: 'Telefon est neutre : un telefon, două telefoane. Au pluriel, le neutre prend două, comme un féminin.'
   status: valide
@@ -17,10 +17,10 @@
 - id: E00089
   rule_id: R03
   word_ids: [W0113, W0052, W0011, W0126, W0055]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: În cameră sunt două paturi.
-  fr: Il y a deux lits dans la chambre.
+  target: În cameră sunt două paturi.
+  translation: Il y a deux lits dans la chambre.
   accepted_answers: [În cameră sunt două paturi., Sunt două paturi în cameră.]
   explanation: 'Pat est neutre : un pat, două paturi (pluriel en -uri).'
   status: a_relire
@@ -35,10 +35,10 @@
 - id: E00090
   rule_id: R03
   word_ids: [W0053, W0011, W0018]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Trenul este nou.
-  fr: Le train est neuf.
+  target: Trenul este nou.
+  translation: Le train est neuf.
   accepted_answers: [Trenul este nou., Trenul e nou.]
   explanation: 'Au singulier, le neutre se comporte comme un masculin : trenul, et l''adjectif au masculin, nou.'
   status: valide
@@ -50,10 +50,10 @@
 - id: E00091
   rule_id: R03
   word_ids: [W0028, W0010, W0022, W0065, W0088]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Bunica are un apartament mic.
-  fr: Grand-mère a un petit appartement.
+  target: Bunica are un apartament mic.
+  translation: Grand-mère a un petit appartement.
   accepted_answers: [Bunica are un apartament mic.]
   explanation: 'Apartament est neutre : au singulier, un et l''adjectif au masculin (mic).'
   status: valide
@@ -65,10 +65,10 @@
 - id: E00092
   rule_id: R03
   word_ids: [W0008, W0011, W0018, W0104]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Scaunele sunt noi.
-  fr: Les chaises sont neuves.
+  target: Scaunele sunt noi.
+  translation: Les chaises sont neuves.
   accepted_answers: [Scaunele sunt noi.]
   explanation: 'Au pluriel, le neutre se comporte comme un féminin : scaunele. L''adjectif nou fait noi au pluriel.'
   status: valide
@@ -80,10 +80,10 @@
 - id: E00093
   rule_id: R03
   word_ids: [W0032, W0070, W0126, W0057]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Copiii mănâncă două mere.
-  fr: Les enfants mangent deux pommes.
+  target: Copiii mănâncă două mere.
+  translation: Les enfants mangent deux pommes.
   accepted_answers: [Copiii mănâncă două mere.]
   explanation: 'Măr est neutre : un măr, două mere. Pomme est féminin en français, măr est neutre en roumain.'
   status: valide
@@ -95,10 +95,10 @@
 - id: E00094
   rule_id: R03
   word_ids: [W0010, W0127, W0063]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Avem trei caiete.
-  fr: Nous avons trois cahiers.
+  target: Avem trei caiete.
+  translation: Nous avons trois cahiers.
   accepted_answers: [Avem trei caiete., Noi avem trei caiete.]
   explanation: 'Caiet est neutre : un caiet, două caiete, trei caiete.'
   status: valide
@@ -110,10 +110,10 @@
 - id: E00095
   rule_id: R03
   word_ids: [W0054, W0011, W0089]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Orașul este frumos.
-  fr: La ville est belle.
+  target: Orașul este frumos.
+  translation: La ville est belle.
   accepted_answers: [La ville est belle., La ville est jolie.]
   explanation: 'Oraș est neutre : au singulier, orașul et l''adjectif au masculin (frumos), même si « ville » est féminin en français.'
   status: valide
@@ -125,10 +125,10 @@
 - id: E00096
   rule_id: R03
   word_ids: [W0064, W0011, W0118]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Magazinul este aici.
-  fr: Le magasin est ici.
+  target: Magazinul este aici.
+  translation: Le magasin est ici.
   accepted_answers: [Le magasin est ici., La boutique est ici., Le magasin est là., La boutique est là., 'Le magasin, c''est ici.']
   explanation: 'Magazin est neutre : magazinul (le magasin), comme un masculin au singulier.'
   status: valide
@@ -140,10 +140,10 @@
 - id: E00097
   rule_id: R03
   word_ids: [W0058, W0011, W0021, W0020]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Ouăle sunt pe masă.
-  fr: Les œufs sont sur la table.
+  target: Ouăle sunt pe masă.
+  translation: Les œufs sont sur la table.
   accepted_answers: [Les œufs sont sur la table.]
   explanation: 'Ou est neutre : un ou, două ouă, ouăle (les œufs).'
   status: valide
@@ -155,10 +155,10 @@
 - id: E00098
   rule_id: R03
   word_ids: [W0061, W0011, W0091]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Dulapul este vechi.
-  fr: L'armoire est vieille.
+  target: Dulapul este vechi.
+  translation: L'armoire est vieille.
   accepted_answers: [L'armoire est vieille., Le placard est vieux.]
   explanation: 'Dulap est neutre : au singulier, comme un masculin (dulapul, vechi).'
   status: valide
@@ -170,10 +170,10 @@
 - id: E00099
   rule_id: R03
   word_ids: [W0062, W0011, W0096]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Creioanele sunt roșii.
-  fr: Les crayons sont rouges.
+  target: Creioanele sunt roșii.
+  translation: Les crayons sont rouges.
   accepted_answers: [Les crayons sont rouges.]
   explanation: 'Creion est neutre : un creion, două creioane, creioanele (les crayons).'
   status: valide
@@ -185,10 +185,10 @@
 - id: E00100
   rule_id: R03
   word_ids: [W0059, W0011, W0113, W0061]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Lucrurile sunt în dulap.
-  fr: Les affaires sont dans l'armoire.
+  target: Lucrurile sunt în dulap.
+  translation: Les affaires sont dans l'armoire.
   accepted_answers: [Les affaires sont dans l'armoire., Les choses sont dans l'armoire., Les affaires sont dans le placard., Les choses sont dans le placard.]
   explanation: 'Lucru est neutre : un lucru, două lucruri, lucrurile (les choses, les affaires).'
   status: valide
@@ -200,10 +200,10 @@
 - id: E00101
   rule_id: R03
   word_ids: [W0010, W0126, W0063, W0018, W0104]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Am două caiete noi.
-  fr: J'ai deux nouveaux cahiers.
+  target: Am două caiete noi.
+  translation: J'ai deux nouveaux cahiers.
   accepted_answers: [J'ai deux nouveaux cahiers., J'ai deux cahiers neufs.]
   explanation: 'Caiet est neutre : un caiet, două caiete. L''adjectif nou fait noi au pluriel, pour tous les genres.'
   status: valide
@@ -217,8 +217,8 @@
   word_ids: [W0010, W0126, W0008]
   type: phrase_a_trou
   instruction: Complète avec « deux ».
-  ro: Am două scaune.
-  fr: J'ai deux chaises.
+  target: Am două scaune.
+  translation: J'ai deux chaises.
   prompt: Am ___ scaune.
   accepted_answers: [două]
   explanation: 'Scaun est neutre : au pluriel il prend două, comme un féminin.'
@@ -233,8 +233,8 @@
   word_ids: [W0103, W0010, W0022, W0062]
   type: phrase_a_trou
   instruction: Complète avec « un » ou « une » (un ou o).
-  ro: Ea are un creion.
-  fr: Elle a un crayon.
+  target: Ea are un creion.
+  translation: Elle a un crayon.
   prompt: Ea are ___ creion.
   accepted_answers: [un]
   explanation: 'Creion est neutre : au singulier, il prend un, comme un masculin.'
@@ -249,8 +249,8 @@
   word_ids: [W0055, W0011, W0095]
   type: phrase_a_trou
   instruction: Complète avec « propre » (curat, curată…), à la bonne forme.
-  ro: Patul este curat.
-  fr: Le lit est propre.
+  target: Patul este curat.
+  translation: Le lit est propre.
   prompt: Patul este ___.
   accepted_answers: [curat]
   explanation: 'Pat est neutre : au singulier, l''adjectif est au masculin, curat.'
@@ -265,8 +265,8 @@
   word_ids: [W0065, W0011, W0089]
   type: phrase_a_trou
   instruction: Complète avec « beaux » (frumos).
-  ro: Apartamentele sunt frumoase.
-  fr: Les appartements sont beaux.
+  target: Apartamentele sunt frumoase.
+  translation: Les appartements sont beaux.
   prompt: Apartamentele sunt ___.
   accepted_answers: [frumoase]
   explanation: 'Au pluriel, un neutre se comporte comme un féminin : l''adjectif prend la forme féminine, frumoase.'
@@ -281,8 +281,8 @@
   word_ids: [W0069, W0126, W0053]
   type: phrase_a_trou
   instruction: Complète avec « deux ».
-  ro: Vedem două trenuri.
-  fr: Nous voyons deux trains.
+  target: Vedem două trenuri.
+  translation: Nous voyons deux trains.
   prompt: Vedem ___ trenuri.
   accepted_answers: [două]
   explanation: 'Tren est neutre : două trenuri.'
@@ -297,8 +297,8 @@
   word_ids: [W0063, W0011, W0021, W0060]
   type: phrase_a_trou
   instruction: Complète avec « le cahier » (caiet).
-  ro: Caietul este pe birou.
-  fr: Le cahier est sur le bureau.
+  target: Caietul este pe birou.
+  translation: Le cahier est sur le bureau.
   prompt: ___ este pe birou.
   accepted_answers: [Caietul]
   explanation: 'Caiet est neutre : au singulier, comme un masculin, on ajoute -ul.'
@@ -313,8 +313,8 @@
   word_ids: [W0057, W0011, W0090]
   type: phrase_a_trou
   instruction: Complète avec « bonnes » (bun).
-  ro: Merele sunt bune.
-  fr: Les pommes sont bonnes.
+  target: Merele sunt bune.
+  translation: Les pommes sont bonnes.
   prompt: Merele sunt ___.
   accepted_answers: [bune]
   explanation: 'Măr est neutre : au pluriel, l''adjectif prend la forme féminine, bune.'
@@ -329,8 +329,8 @@
   word_ids: [W0010, W0126, W0058]
   type: choix_multiple
   instruction: Choisis « deux ».
-  ro: Am două ouă.
-  fr: J'ai deux œufs.
+  target: Am două ouă.
+  translation: J'ai deux œufs.
   prompt: Am ___ ouă.
   choices: [doi, două]
   accepted_answers: [două]
@@ -346,8 +346,8 @@
   word_ids: [W0103, W0069, W0022, W0053]
   type: choix_multiple
   instruction: Choisis « un ».
-  ro: Ea vede un tren.
-  fr: Elle voit un train.
+  target: Ea vede un tren.
+  translation: Elle voit un train.
   prompt: Ea vede ___ tren.
   choices: [un, o]
   accepted_answers: [un]
@@ -363,8 +363,8 @@
   word_ids: [W0008, W0011, W0018]
   type: choix_multiple
   instruction: Choisis la bonne forme de « neuf ».
-  ro: Scaunul este nou.
-  fr: La chaise est neuve.
+  target: Scaunul este nou.
+  translation: La chaise est neuve.
   prompt: Scaunul este ___.
   choices: [nou, nouă]
   accepted_answers: [nou]
@@ -380,8 +380,8 @@
   word_ids: [W0055, W0011, W0018, W0104]
   type: choix_multiple
   instruction: Choisis la bonne forme de « neuf ».
-  ro: Paturile sunt noi.
-  fr: Les lits sont neufs.
+  target: Paturile sunt noi.
+  translation: Les lits sont neufs.
   prompt: Paturile sunt ___.
   choices: [nou, nouă, noi]
   accepted_answers: [noi]
@@ -397,8 +397,8 @@
   word_ids: [W0056, W0011, W0088]
   type: choix_multiple
   instruction: Choisis la bonne forme de « petit ».
-  ro: Telefoanele sunt mici.
-  fr: Les téléphones sont petits.
+  target: Telefoanele sunt mici.
+  translation: Les téléphones sont petits.
   prompt: Telefoanele sunt ___.
   choices: [mic, mici, mică]
   accepted_answers: [mici]
@@ -414,8 +414,8 @@
   word_ids: [W0010, W0126, W0061]
   type: choix_multiple
   instruction: Choisis le bon pluriel de dulap (armoire).
-  ro: Am două dulapuri.
-  fr: J'ai deux armoires.
+  target: Am două dulapuri.
+  translation: J'ai deux armoires.
   prompt: Am două ___.
   choices: [dulapuri, dulapi]
   accepted_answers: [dulapuri]
@@ -431,8 +431,8 @@
   word_ids: [W0032, W0010, W0127, W0063]
   type: choix_multiple
   instruction: Choisis le bon pluriel de caiet (cahier).
-  ro: Copilul are trei caiete.
-  fr: L'enfant a trois cahiers.
+  target: Copilul are trei caiete.
+  translation: L'enfant a trois cahiers.
   prompt: Copilul are trei ___.
   choices: [caieți, caiete]
   accepted_answers: [caiete]
@@ -448,8 +448,8 @@
   word_ids: [W0008, W0011, W0095]
   type: choix_multiple
   instruction: Choisis la forme qui veut dire « les chaises ».
-  ro: Scaunele sunt curate.
-  fr: Les chaises sont propres.
+  target: Scaunele sunt curate.
+  translation: Les chaises sont propres.
   prompt: ___ sunt curate.
   choices: [Scaunii, Scaunul, Scaunele]
   accepted_answers: [Scaunele]
@@ -465,8 +465,8 @@
   word_ids: [W0126, W0008]
   type: transformation
   instruction: Mets au pluriel avec « deux » (două).
-  ro: două scaune
-  fr: deux chaises
+  target: două scaune
+  translation: deux chaises
   prompt: un scaun
   accepted_answers: [două scaune]
   explanation: 'Scaun est neutre : două scaune.'
@@ -481,8 +481,8 @@
   word_ids: [W0126, W0053]
   type: transformation
   instruction: Mets au pluriel avec « deux » (două).
-  ro: două trenuri
-  fr: deux trains
+  target: două trenuri
+  translation: deux trains
   prompt: un tren
   accepted_answers: [două trenuri]
   explanation: 'Tren est neutre : două trenuri.'
@@ -497,8 +497,8 @@
   word_ids: [W0126, W0055]
   type: transformation
   instruction: Mets au pluriel avec « deux » (două).
-  ro: două paturi
-  fr: deux lits
+  target: două paturi
+  translation: deux lits
   prompt: un pat
   accepted_answers: [două paturi]
   explanation: 'Pat est neutre : două paturi.'
@@ -513,8 +513,8 @@
   word_ids: [W0126, W0054]
   type: transformation
   instruction: Mets au pluriel avec « deux » (două).
-  ro: două orașe
-  fr: deux villes
+  target: două orașe
+  translation: deux villes
   prompt: un oraș
   accepted_answers: [două orașe]
   explanation: 'Oraș est neutre : două orașe.'
@@ -529,8 +529,8 @@
   word_ids: [W0126, W0056, W0018, W0104]
   type: transformation
   instruction: Mets au pluriel avec « deux » (două).
-  ro: două telefoane noi
-  fr: deux nouveaux téléphones
+  target: două telefoane noi
+  translation: deux nouveaux téléphones
   prompt: un telefon nou
   accepted_answers: [două telefoane noi]
   explanation: 'Telefon est neutre : două telefoane. L''adjectif nou devient noi.'
@@ -545,8 +545,8 @@
   word_ids: [W0126, W0057]
   type: transformation
   instruction: Mets au pluriel avec « deux » (două).
-  ro: două mere
-  fr: deux pommes
+  target: două mere
+  translation: deux pommes
   prompt: un măr
   accepted_answers: [două mere]
   explanation: 'Măr est neutre : două mere (le ă devient e).'
@@ -561,8 +561,8 @@
   word_ids: [W0010, W0022, W0065, W0017]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « J'ai un grand appartement ».
-  ro: Am un apartament mare.
-  fr: J'ai un grand appartement.
+  target: Am un apartament mare.
+  translation: J'ai un grand appartement.
   tokens: [Am, un, apartament, mare]
   accepted_answers: [Am un apartament mare.]
   explanation: 'Apartament est neutre : au singulier, un, comme un masculin.'
@@ -577,8 +577,8 @@
   word_ids: [W0066, W0011, W0113, W0061]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « Les cadeaux sont dans l'armoire ».
-  ro: Cadourile sunt în dulap.
-  fr: Les cadeaux sont dans l'armoire.
+  target: Cadourile sunt în dulap.
+  translation: Les cadeaux sont dans l'armoire.
   tokens: [Cadourile, sunt, în, dulap]
   accepted_answers: [Cadourile sunt în dulap., În dulap sunt cadourile.]
   explanation: 'Cadou est neutre : un cadou, două cadouri, cadourile.'
@@ -593,8 +593,8 @@
   word_ids: [W0027, W0084, W0126, W0066]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « Grand-père achète deux cadeaux ».
-  ro: Bunicul cumpără două cadouri.
-  fr: Grand-père achète deux cadeaux.
+  target: Bunicul cumpără două cadouri.
+  translation: Grand-père achète deux cadeaux.
   tokens: [Bunicul, cumpără, două, cadouri]
   accepted_answers: [Bunicul cumpără două cadouri.]
   explanation: 'Cadou est neutre : au pluriel, două cadouri.'
@@ -610,8 +610,8 @@
   word_ids: [W0032, W0010, W0127, W0062]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « Les enfants ont trois crayons ».
-  ro: Copiii au trei creioane.
-  fr: Les enfants ont trois crayons.
+  target: Copiii au trei creioane.
+  translation: Les enfants ont trois crayons.
   tokens: [Copiii, au, trei, creioane]
   accepted_answers: [Copiii au trei creioane.]
   explanation: 'Creion est neutre : trei creioane.'
@@ -626,8 +626,8 @@
   word_ids: [W0029, W0082, W0113, W0054]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « L'oncle habite en ville ».
-  ro: Unchiul locuiește în oraș.
-  fr: L'oncle habite en ville.
+  target: Unchiul locuiește în oraș.
+  translation: L'oncle habite en ville.
   tokens: [Unchiul, locuiește, în, oraș]
   accepted_answers: [Unchiul locuiește în oraș.]
   explanation: 'Oraș est neutre. Après în, le nom reste sans article : în oraș.'
@@ -640,10 +640,10 @@
 - id: E00128
   rule_id: R03
   word_ids: [W0060, W0011, W0088]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Biroul este mic.
-  fr: Le bureau est petit.
+  target: Biroul este mic.
+  translation: Le bureau est petit.
   accepted_answers: [Le bureau est petit.]
   explanation: 'Birou est neutre : au singulier, comme un masculin (biroul, mic).'
   status: valide
@@ -657,8 +657,8 @@
   word_ids: [W0055, W0011, W0089]
   type: choix_multiple
   instruction: Choisis la bonne forme de « beau ».
-  ro: Paturile sunt frumoase.
-  fr: Les lits sont beaux.
+  target: Paturile sunt frumoase.
+  translation: Les lits sont beaux.
   prompt: Paturile sunt ___.
   choices: [frumoase, frumos, frumoși]
   accepted_answers: [frumoase]
@@ -674,8 +674,8 @@
   word_ids: [W0058, W0011, W0090]
   type: choix_multiple
   instruction: Choisis la bonne forme de « bon ».
-  ro: Ouăle sunt bune.
-  fr: Les œufs sont bons.
+  target: Ouăle sunt bune.
+  translation: Les œufs sont bons.
   prompt: Ouăle sunt ___.
   choices: [buni, bune, bun]
   accepted_answers: [bune]
@@ -689,10 +689,10 @@
 - id: E00213
   rule_id: R03
   word_ids: [W0037, W0010, W0022, W0065, W0089]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Vecinul are un apartament frumos.
-  fr: Le voisin a un bel appartement.
+  target: Vecinul are un apartament frumos.
+  translation: Le voisin a un bel appartement.
   accepted_answers: [Vecinul are un apartament frumos., Vecinul are un frumos apartament.]
   explanation: 'Apartament est neutre : au singulier, un et l''adjectif au masculin, frumos.'
   status: valide

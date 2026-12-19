@@ -1,14 +1,15 @@
 <script lang="ts">
-  /** Champ de saisie, avec les lettres roumaines si la réponse est en roumain. */
+  /** Champ de saisie, avec les lettres spéciales du cours si la réponse est dans la langue apprise. */
+  import { course } from '../lib/course.svelte';
   import DiacriticKeys from './DiacriticKeys.svelte';
 
   let {
     value = $bindable(''),
-    romanian = true,
+    target = true,
     placeholder = '',
     disabled = false,
     onEnter,
-  }: { value?: string; romanian?: boolean; placeholder?: string; disabled?: boolean; onEnter: () => void } = $props();
+  }: { value?: string; target?: boolean; placeholder?: string; disabled?: boolean; onEnter: () => void } = $props();
 
   let input: HTMLInputElement | undefined = $state();
 
@@ -25,7 +26,7 @@
   }
 </script>
 
-{#if romanian && !disabled}
+{#if target && !disabled && (course.keyboard ?? []).length}
   <DiacriticKeys onKey={insert} />
 {/if}
 <input
@@ -34,7 +35,7 @@
   type="text"
   {placeholder}
   {disabled}
-  lang={romanian ? 'ro' : 'fr'}
+  lang={target ? course.language : course.source_language}
   autocomplete="off"
   autocapitalize="off"
   spellcheck="false"

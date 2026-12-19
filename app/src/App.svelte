@@ -6,8 +6,9 @@
   import RuleSheet from './components/RuleSheet.svelte';
   import Session from './components/Session.svelte';
   import Stats from './components/Stats.svelte';
-  import type { ContentBundle, Rule } from './lib/content/types';
-  import { loadContent } from './lib/content/load';
+  import type { ContentBundle, CoursesIndex, Rule } from './lib/content/types';
+  import { CURRENT_COURSE_KEY, loadContent, loadIndex, pickCourse } from './lib/content/load';
+  import { setCourse } from './lib/course.svelte';
   import { downloadExport, needsExportReminder } from './lib/backup';
   import { buildReviewSession, buildRuleSession } from './lib/session';
   import { speechNotice } from './lib/speech.svelte';
@@ -33,6 +34,7 @@
 
   const store = new DexieProgressStore();
   let content = $state<ContentBundle | null>(null);
+  let courses = $state<CoursesIndex['courses']>([]);
   let profiles = $state<Profile[]>([]);
   let profile = $state<Profile | null>(null);
   let answers = $state<AnswerRecord[]>([]);
@@ -74,11 +76,30 @@
     await refreshProgress();
   }
 
+  /** Ouvre un cours : son contenu, sa langue (voix, clavier), et la progression du profil dans ce cours. */
+  async function openCourse(language: string | null) {
+    const entry = pickCourse({ format: 'freelingo-courses', schema_version: 1, courses }, language);
+    const bundle = await loadContent(entry.file);
+    setCourse(bundle.course);
+    content = bundle;
+    localStorage.setItem(CURRENT_COURSE_KEY, bundle.language);
+    await refreshProgress();
+  }
+
+  async function switchCourse(language: string) {
+    try {
+      await openCourse(language);
+    } catch (e) {
+      error = e instanceof Error ? e.message : String(e);
+    }
+  }
+
   onMount(async () => {
     history.replaceState({ view: { name: 'accueil' }, depth: 0 } satisfies NavState, '');
     window.addEventListener('popstate', onPopState);
     try {
-      content = await loadContent();
+      courses = (await loadIndex()).courses;
+      await openCourse(localStorage.getItem(CURRENT_COURSE_KEY));
       await loadProfiles(localStorage.getItem(CURRENT_PROFILE_KEY));
       void requestPersistentStorage();
       startPwa();
@@ -87,7 +108,7 @@
     }
   });
 
-  // Message bref (voix roumaine absente…), masqué au bout de quelques secondes.
+  // Message bref (voix absente…), masqué au bout de quelques secondes.
   $effect(() => {
     if (!speechNotice.text) return;
     const t = setTimeout(() => (speechNotice.text = ''), 9000);
@@ -225,6 +246,8 @@
     onStats={() => go({ name: 'stats' })}
     onProfiles={() => go({ name: 'profils' })}
     onBackup={() => go({ name: 'sauvegarde' })}
+    {courses}
+    onCourse={switchCourse}
   />
   <footer class="muted pied">FreeLingo · contenu {content.content_version}</footer>
 {:else if view.name === 'fiche' && currentRule}

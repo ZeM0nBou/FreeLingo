@@ -19,7 +19,7 @@ explanation: |
   La négation se place devant : *Nu o să plouă* ou, plus familier, *N-o să plouă* (il ne pleuvra pas) ; *Nu voi merge* (je n'irai pas).
 forms_table:
   caption: Les deux futurs d'a merge (aller)
-  ro_columns: [1, 2]
+  target_columns: [1, 2]
   headers: [Personne, "Oral : o să…", "Soutenu : voi…"]
   rows:
     - [eu, o să merg, voi merge]
@@ -30,7 +30,7 @@ forms_table:
     - ["ei, ele", "o să **meargă**", vor merge]
 more_tables:
   - caption: Quelques verbes au futur oral
-    ro_columns: [0, 1, 2]
+    target_columns: [0, 1, 2]
     headers: [Infinitif, Je…, Il/elle…, Français]
     rows:
       - [a fi, o să fiu, o să fie, être]
@@ -42,7 +42,7 @@ more_tables:
       - [a vedea, o să văd, o să vadă, voir]
       - [a citi, o să citesc, o să citească, lire]
   - caption: Le futur soutenu de a fi et a avea
-    ro_columns: [0, 1, 2]
+    target_columns: [0, 1, 2]
     headers: [Personne, a fi, a avea]
     rows:
       - [eu, voi fi, voi avea]
@@ -69,16 +69,16 @@ typical_errors:
     right: Voi merge.
     why: "Après voi, vei, va…, l'infinitif perd son a."
 examples:
-  - ro: Mâine o să plouă.
-    fr: Demain, il va pleuvoir.
-  - ro: O să vin la tine diseară.
-    fr: Je viendrai chez toi ce soir.
-  - ro: Copiii o să doarmă la bunica.
-    fr: Les enfants vont dormir chez grand-mère.
-  - ro: Vom vorbi mâine.
-    fr: Nous parlerons demain.
-  - ro: N-o să fie greu.
-    fr: Ce ne sera pas difficile.
+  - target: Mâine o să plouă.
+    translation: Demain, il va pleuvoir.
+  - target: O să vin la tine diseară.
+    translation: Je viendrai chez toi ce soir.
+  - target: Copiii o să doarmă la bunica.
+    translation: Les enfants vont dormir chez grand-mère.
+  - target: Vom vorbi mâine.
+    translation: Nous parlerons demain.
+  - target: N-o să fie greu.
+    translation: Ce ne sera pas difficile.
 pronunciation:
   - grapheme: o să
     simple: "dit d'un seul souffle : « o-se », le ă comme le e de « petit »"

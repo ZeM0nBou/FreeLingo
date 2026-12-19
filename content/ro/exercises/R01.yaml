@@ -2,10 +2,10 @@
 - id: E00011
   rule_id: R01
   word_ids: [W0100, W0011, W0013]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Eu sunt acasă.
-  fr: Je suis à la maison.
+  target: Eu sunt acasă.
+  translation: Je suis à la maison.
   accepted_answers: [Eu sunt acasă., Sunt acasă., Acasă sunt.]
   explanation: 'A fi (être) avec eu : sunt. Le pronom eu peut être omis, la terminaison suffit.'
   status: valide
@@ -17,10 +17,10 @@
 - id: E00012
   rule_id: R01
   word_ids: [W0103, W0011, W0093]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Ea este obosită.
-  fr: Elle est fatiguée.
+  target: Ea este obosită.
+  translation: Elle est fatiguée.
   accepted_answers: [Ea este obosită., Este obosită., Ea e obosită., E obosită.]
   explanation: 'A fi avec el ou ea : este, ou sa forme courte e. Obosită est au féminin, comme ea.'
   status: valide
@@ -32,10 +32,10 @@
 - id: E00013
   rule_id: R01
   word_ids: [W0104, W0010, W0022, W0049]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Noi avem o mașină.
-  fr: Nous avons une voiture.
+  target: Noi avem o mașină.
+  translation: Nous avons une voiture.
   accepted_answers: [Noi avem o mașină., Avem o mașină., Avem mașină., Noi avem mașină.]
   explanation: 'A avea (avoir) avec noi : avem.'
   status: valide
@@ -47,10 +47,10 @@
 - id: E00014
   rule_id: R01
   word_ids: [W0105, W0010, W0022, W0005]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Voi aveți un câine?
-  fr: Vous avez un chien ?
+  target: Voi aveți un câine?
+  translation: Vous avez un chien ?
   accepted_answers: ['Voi aveți un câine?', 'Aveți un câine?', 'Dumneavoastră aveți un câine?', 'Aveți câine?', 'Voi aveți câine?', 'Dumneavoastră aveți câine?', 'Aveți voi un câine?', 'Aveți voi câine?']
   explanation: 'A avea avec voi : aveți. La question garde l''ordre des mots ; seule l''intonation monte.'
   status: valide
@@ -62,10 +62,10 @@
 - id: E00015
   rule_id: R01
   word_ids: [W0100, W0015, W0115, W0132]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Eu lucrez azi.
-  fr: Je travaille aujourd'hui.
+  target: Eu lucrez azi.
+  translation: Je travaille aujourd'hui.
   accepted_answers: [Eu lucrez azi., Lucrez azi., Azi lucrez., Eu muncesc azi., Muncesc azi., Azi muncesc., Eu azi lucrez., Eu lucrez astăzi., Lucrez astăzi., Astăzi lucrez., Eu muncesc astăzi., Muncesc
       astăzi., Astăzi muncesc., Eu astăzi lucrez., Eu azi muncesc., Eu astăzi muncesc., Azi eu lucrez., Astăzi eu lucrez., Azi eu muncesc., Astăzi eu muncesc.]
   explanation: 'A lucra prend -ez : lucrez (je travaille). A munci se dit aussi.'
@@ -78,10 +78,10 @@
 - id: E00016
   rule_id: R01
   word_ids: [W0102, W0109, W0006]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: El nu doarme.
-  fr: Il ne dort pas.
+  target: El nu doarme.
+  translation: Il ne dort pas.
   accepted_answers: [El nu doarme., Nu doarme.]
   explanation: 'La négation est nu devant le verbe, sans second mot. A dormi avec el : doarme.'
   status: valide
@@ -93,10 +93,10 @@
 - id: E00017
   rule_id: R01
   word_ids: [W0107, W0003, W0022, W0004]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Ele citesc o carte.
-  fr: Elles lisent un livre.
+  target: Ele citesc o carte.
+  translation: Elles lisent un livre.
   accepted_answers: [Ele citesc o carte., Citesc o carte.]
   explanation: 'A citi prend -esc : avec ele, citesc (comme avec eu).'
   status: valide
@@ -108,10 +108,10 @@
 - id: E00018
   rule_id: R01
   word_ids: [W0101, W0079, W0120, W0122]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Tu vorbești foarte bine.
-  fr: Tu parles très bien.
+  target: Tu vorbești foarte bine.
+  translation: Tu parles très bien.
   accepted_answers: [Tu vorbești foarte bine., Vorbești foarte bine.]
   explanation: 'A vorbi prend -esc : avec tu, vorbești.'
   status: valide
@@ -123,10 +123,10 @@
 - id: E00019
   rule_id: R01
   word_ids: [W0116, W0068, W0114, W0042]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Mâine mergem la școală.
-  fr: Demain, nous allons à l'école.
+  target: Mâine mergem la școală.
+  translation: Demain, nous allons à l'école.
   accepted_answers: [Mâine mergem la școală., Noi mergem mâine la școală., Mergem mâine la școală., Mâine noi mergem la școală., Mergem la școală mâine., Noi mâine mergem la școală., Noi mergem la școală
       mâine.]
   explanation: 'A merge avec noi : mergem. La terminaison -em suffit à dire « nous ».'
@@ -139,10 +139,10 @@
 - id: E00020
   rule_id: R01
   word_ids: [W0010, W0022, W0016, W0017]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Am o familie mare.
-  fr: J'ai une grande famille.
+  target: Am o familie mare.
+  translation: J'ai une grande famille.
   accepted_answers: [Am o familie mare., Eu am o familie mare., Am o familie numeroasă., Eu am o familie numeroasă.]
   explanation: 'A avea avec eu : am. L''adjectif se place en général après le nom : o familie mare.'
   status: valide
@@ -154,10 +154,10 @@
 - id: E00021
   rule_id: R01
   word_ids: [W0010, W0022, W0023, W0110, W0031]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Am un frate și o soră.
-  fr: J'ai un frère et une sœur.
+  target: Am un frate și o soră.
+  translation: J'ai un frère et une sœur.
   accepted_answers: [J'ai un frère et une sœur.]
   explanation: 'Am : a avea avec eu (j''ai). Le pronom eu est omis.'
   status: valide
@@ -169,10 +169,10 @@
 - id: E00022
   rule_id: R01
   word_ids: [W0103, W0080, W0022, W0045]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Ea gătește o supă.
-  fr: Elle cuisine une soupe.
+  target: Ea gătește o supă.
+  translation: Elle cuisine une soupe.
   accepted_answers: [Elle cuisine une soupe., Elle fait une soupe., Elle prépare une soupe., Elle fait de la soupe., Elle cuisine de la soupe., Elle est en train de cuisiner une soupe., Elle est en train
       de faire une soupe., Elle est en train de préparer une soupe., Elle prépare de la soupe., Elle est en train de cuisiner de la soupe., Elle est en train de faire de la soupe., Elle est en train de
       préparer de la soupe.]
@@ -186,10 +186,10 @@
 - id: E00023
   rule_id: R01
   word_ids: [W0123, W0011]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Unde ești?
-  fr: Où es-tu ?
+  target: Unde ești?
+  translation: Où es-tu ?
   accepted_answers: ['Où es-tu ?', 'Tu es où ?', 'Où est-ce que tu es ?', 'Où tu es ?']
   explanation: 'Ești : a fi avec tu (tu es). Unde veut dire « où ».'
   status: valide
@@ -201,10 +201,10 @@
 - id: E00024
   rule_id: R01
   word_ids: [W0109, W0011, W0093]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Nu sunt obosit.
-  fr: Je ne suis pas fatigué.
+  target: Nu sunt obosit.
+  translation: Je ne suis pas fatigué.
   accepted_answers: [Je ne suis pas fatigué., Je suis pas fatigué.]
   explanation: 'Nu devant le verbe : la négation. Sunt, sans pronom, veut dire ici « je suis ». Obosit est au masculin : c''est un homme qui parle. Une femme dirait Nu sunt obosită.'
   status: valide
@@ -216,10 +216,10 @@
 - id: E00025
   rule_id: R01
   word_ids: [W0105, W0070, W0117]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Voi mâncați acum?
-  fr: Vous mangez maintenant ?
+  target: Voi mâncați acum?
+  translation: Vous mangez maintenant ?
   accepted_answers: ['Vous mangez maintenant ?', 'Est-ce que vous mangez maintenant ?', 'Mangez-vous maintenant ?', 'Vous êtes en train de manger ?', 'Vous êtes en train de manger maintenant ?', 'Est-ce
       que vous êtes en train de manger ?', 'Est-ce que vous êtes en train de manger maintenant ?']
   explanation: 'Mâncați : a mânca avec voi (vous mangez). A mânca est irrégulier : mănânc (je mange), mais mâncați (vous mangez).'
@@ -232,10 +232,10 @@
 - id: E00026
   rule_id: R01
   word_ids: [W0106, W0082, W0118]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Ei locuiesc aici.
-  fr: Ils habitent ici.
+  target: Ei locuiesc aici.
+  translation: Ils habitent ici.
   accepted_answers: [Ils habitent ici., Ils vivent ici.]
   explanation: 'Locuiesc : a locui avec ei (ils habitent). A locui prend -esc.'
   status: valide
@@ -247,10 +247,10 @@
 - id: E00027
   rule_id: R01
   word_ids: [W0103, W0071, W0022, W0067]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Ea bea un ceai.
-  fr: Elle boit un thé.
+  target: Ea bea un ceai.
+  translation: Elle boit un thé.
   accepted_answers: [Elle boit un thé., Elle boit du thé., Elle est en train de boire un thé., Elle est en train de boire du thé.]
   explanation: 'Bea : a bea avec ea (elle boit).'
   status: valide
@@ -262,10 +262,10 @@
 - id: E00028
   rule_id: R01
   word_ids: [W0101, W0072, W0120, W0089]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Tu cânți foarte frumos.
-  fr: Tu chantes très bien.
+  target: Tu cânți foarte frumos.
+  translation: Tu chantes très bien.
   accepted_answers: [Tu chantes très bien., Tu chantes vraiment bien., Tu chantes très joliment., Tu chantes magnifiquement.]
   explanation: 'Cânți : a cânta avec tu. Frumos veut dire « beau », et aussi « joliment, bien ».'
   status: valide
@@ -277,10 +277,10 @@
 - id: E00029
   rule_id: R01
   word_ids: [W0124, W0075]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Ce faci?
-  fr: Qu'est-ce que tu fais ?
+  target: Ce faci?
+  translation: Qu'est-ce que tu fais ?
   accepted_answers: ['Qu''est-ce que tu fais ?', 'Que fais-tu ?', 'Tu fais quoi ?', 'Comment ça va ?', 'Ça va ?', 'Comment vas-tu ?', 'Qu''est-ce que tu es en train de faire ?', 'Comment tu vas ?']
   explanation: 'Faci : a face (faire) avec tu. Ce faci? se dit aussi pour demander « ça va ? ».'
   status: valide
@@ -294,8 +294,8 @@
   word_ids: [W0104, W0011, W0013]
   type: phrase_a_trou
   instruction: Complète avec le verbe a fi (être).
-  ro: Noi suntem acasă.
-  fr: Nous sommes à la maison.
+  target: Noi suntem acasă.
+  translation: Nous sommes à la maison.
   prompt: Noi ___ acasă.
   accepted_answers: [suntem]
   explanation: 'A fi avec noi : suntem.'
@@ -310,8 +310,8 @@
   word_ids: [W0101, W0010, W0022, W0040]
   type: phrase_a_trou
   instruction: Complète avec le verbe a avea (avoir).
-  ro: Tu ai o pisică.
-  fr: Tu as un chat.
+  target: Tu ai o pisică.
+  translation: Tu as un chat.
   prompt: Tu ___ o pisică.
   accepted_answers: [ai]
   explanation: 'A avea avec tu : ai.'
@@ -326,8 +326,8 @@
   word_ids: [W0106, W0010, W0022, W0065]
   type: phrase_a_trou
   instruction: Complète avec le verbe a avea (avoir).
-  ro: Ei au un apartament.
-  fr: Ils ont un appartement.
+  target: Ei au un apartament.
+  translation: Ils ont un appartement.
   prompt: Ei ___ un apartament.
   accepted_answers: [au]
   explanation: 'A avea avec ei : au.'
@@ -342,8 +342,8 @@
   word_ids: [W0100, W0003, W0022, W0004]
   type: phrase_a_trou
   instruction: Complète avec le verbe a citi (lire).
-  ro: Eu citesc o carte.
-  fr: Je lis un livre.
+  target: Eu citesc o carte.
+  translation: Je lis un livre.
   prompt: Eu ___ o carte.
   accepted_answers: [citesc]
   explanation: 'A citi prend -esc : eu citesc.'
@@ -358,8 +358,8 @@
   word_ids: [W0103, W0015, W0114, W0060]
   type: phrase_a_trou
   instruction: Complète avec le verbe a lucra (travailler).
-  ro: Ea lucrează la birou.
-  fr: Elle travaille au bureau.
+  target: Ea lucrează la birou.
+  translation: Elle travaille au bureau.
   prompt: Ea ___ la birou.
   accepted_answers: [lucrează]
   explanation: 'A lucra prend -ez : avec ea, lucrează.'
@@ -374,8 +374,8 @@
   word_ids: [W0105, W0006, W0117]
   type: phrase_a_trou
   instruction: Complète avec le verbe a dormi (dormir).
-  ro: Voi dormiți acum?
-  fr: Vous dormez maintenant ?
+  target: Voi dormiți acum?
+  translation: Vous dormez maintenant ?
   prompt: Voi ___ acum?
   accepted_answers: [dormiți]
   explanation: 'A dormi avec voi : dormiți.'
@@ -390,8 +390,8 @@
   word_ids: [W0102, W0068, W0114, W0064]
   type: phrase_a_trou
   instruction: Complète avec le verbe a merge (aller).
-  ro: El merge la magazin.
-  fr: Il va au magasin.
+  target: El merge la magazin.
+  translation: Il va au magasin.
   prompt: El ___ la magazin.
   accepted_answers: [merge]
   explanation: 'A merge avec el : merge, comme l''infinitif sans a.'
@@ -406,8 +406,8 @@
   word_ids: [W0100, W0010, W0022, W0056, W0018]
   type: choix_multiple
   instruction: Choisis la bonne forme de a avea (avoir).
-  ro: Eu am un telefon nou.
-  fr: J'ai un nouveau téléphone.
+  target: Eu am un telefon nou.
+  translation: J'ai un nouveau téléphone.
   prompt: Eu ___ un telefon nou.
   choices: [am, ai, are]
   accepted_answers: [am]
@@ -423,8 +423,8 @@
   word_ids: [W0102, W0011, W0098]
   type: choix_multiple
   instruction: Choisis la bonne forme de a fi (être).
-  ro: El este bolnav.
-  fr: Il est malade.
+  target: El este bolnav.
+  translation: Il est malade.
   prompt: El ___ bolnav.
   choices: [este, sunt, ești]
   accepted_answers: [este]
@@ -440,8 +440,8 @@
   word_ids: [W0104, W0079, W0112, W0022, W0033]
   type: choix_multiple
   instruction: Choisis la bonne forme de a vorbi (parler).
-  ro: Noi vorbim cu un prieten.
-  fr: Nous parlons avec un ami.
+  target: Noi vorbim cu un prieten.
+  translation: Nous parlons avec un ami.
   prompt: Noi ___ cu un prieten.
   choices: [vorbiți, vorbim, vorbesc]
   accepted_answers: [vorbim]
@@ -457,8 +457,8 @@
   word_ids: [W0101, W0069, W0022, W0040]
   type: choix_multiple
   instruction: Choisis la bonne forme de a vedea (voir).
-  ro: Tu vezi o pisică?
-  fr: Tu vois un chat ?
+  target: Tu vezi o pisică?
+  translation: Tu vois un chat ?
   prompt: Tu ___ o pisică?
   choices: [văd, vezi, vede]
   accepted_answers: [vezi]
@@ -474,8 +474,8 @@
   word_ids: [W0107, W0075, W0022, W0045]
   type: choix_multiple
   instruction: Choisis la bonne forme de a face (faire).
-  ro: Ele fac o supă.
-  fr: Elles font une soupe.
+  target: Ele fac o supă.
+  translation: Elles font une soupe.
   prompt: Ele ___ o supă.
   choices: [facem, face, fac]
   accepted_answers: [fac]
@@ -491,8 +491,8 @@
   word_ids: [W0100, W0076, W0116]
   type: choix_multiple
   instruction: Choisis la bonne forme de a veni (venir).
-  ro: Eu vin mâine.
-  fr: Je viens demain.
+  target: Eu vin mâine.
+  translation: Je viens demain.
   prompt: Eu ___ mâine.
   choices: [vine, vii, vin]
   accepted_answers: [vin]
@@ -508,8 +508,8 @@
   word_ids: [W0106, W0109, W0078]
   type: choix_multiple
   instruction: Choisis la bonne forme de a ști (savoir).
-  ro: Ei nu știu.
-  fr: Ils ne savent pas.
+  target: Ei nu știu.
+  translation: Ils ne savent pas.
   prompt: Ei nu ___.
   choices: [știe, știm, știu]
   accepted_answers: [știu]
@@ -525,8 +525,8 @@
   word_ids: [W0100, W0011, W0120, W0093]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « Je suis très fatigué ».
-  ro: Eu sunt foarte obosit.
-  fr: Je suis très fatigué.
+  target: Eu sunt foarte obosit.
+  translation: Je suis très fatigué.
   tokens: [Eu, sunt, foarte, obosit]
   accepted_answers: [Eu sunt foarte obosit.]
   explanation: 'A fi avec eu : sunt. Foarte (très) se place devant l''adjectif, comme en français.'
@@ -541,8 +541,8 @@
   word_ids: [W0101, W0010, W0022, W0049, W0018]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « Tu as une nouvelle voiture ? ».
-  ro: Tu ai o mașină nouă?
-  fr: Tu as une nouvelle voiture ?
+  target: Tu ai o mașină nouă?
+  translation: Tu as une nouvelle voiture ?
   tokens: [Tu, ai, o, mașină, nouă]
   accepted_answers: ['Tu ai o mașină nouă?', 'Ai tu o mașină nouă?']
   explanation: 'A avea avec tu : ai. L''adjectif se place après le nom : o mașină nouă.'
@@ -557,8 +557,8 @@
   word_ids: [W0104, W0109, W0070, W0117]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « Nous ne mangeons pas maintenant ».
-  ro: Noi nu mâncăm acum.
-  fr: Nous ne mangeons pas maintenant.
+  target: Noi nu mâncăm acum.
+  translation: Nous ne mangeons pas maintenant.
   tokens: [Noi, nu, mâncăm, acum]
   accepted_answers: [Noi nu mâncăm acum., Acum noi nu mâncăm., Noi acum nu mâncăm.]
   explanation: Nu se place juste devant le verbe.
@@ -573,8 +573,8 @@
   word_ids: [W0103, W0010, W0022, W0023, W0088, W0131]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « Elle a un petit frère ».
-  ro: Ea are un frate mai mic.
-  fr: Elle a un petit frère.
+  target: Ea are un frate mai mic.
+  translation: Elle a un petit frère.
   tokens: [Ea, are, un, frate, mai, mic]
   accepted_answers: [Ea are un frate mai mic.]
   explanation: 'A avea avec ea : are. « Petit frère » se dit un frate mai mic, mot à mot « un frère plus petit ».'
@@ -589,8 +589,8 @@
   word_ids: [W0116, W0083, W0114, W0054]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « Demain, je pars en ville ».
-  ro: Mâine plec la oraș.
-  fr: Demain, je pars en ville.
+  target: Mâine plec la oraș.
+  translation: Demain, je pars en ville.
   tokens: [Mâine, plec, la, oraș]
   accepted_answers: [Mâine plec la oraș., Plec mâine la oraș., Plec la oraș mâine.]
   explanation: 'Plec : a pleca avec eu (je pars), sans pronom.'
@@ -605,8 +605,8 @@
   word_ids: [W0106, W0087, W0022, W0053]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « Ils attendent un train ».
-  ro: Ei așteaptă un tren.
-  fr: Ils attendent un train.
+  target: Ei așteaptă un tren.
+  translation: Ils attendent un train.
   tokens: [Ei, așteaptă, un, tren]
   accepted_answers: [Ei așteaptă un tren.]
   explanation: 'A aștepta avec ei : așteaptă.'
@@ -621,8 +621,8 @@
   word_ids: [W0104, W0015]
   type: transformation
   instruction: Mets la phrase à la forme « nous ».
-  ro: Noi lucrăm.
-  fr: Nous travaillons.
+  target: Noi lucrăm.
+  translation: Nous travaillons.
   prompt: Eu lucrez.
   accepted_answers: [Noi lucrăm., Lucrăm.]
   explanation: 'Avec noi, a lucra perd le -ez : lucrăm.'
@@ -637,8 +637,8 @@
   word_ids: [W0105, W0010, W0022, W0004]
   type: transformation
   instruction: Mets la phrase à la forme voi (vous, pluriel).
-  ro: Voi aveți o carte.
-  fr: Vous avez un livre.
+  target: Voi aveți o carte.
+  translation: Vous avez un livre.
   prompt: Tu ai o carte.
   accepted_answers: [Voi aveți o carte., Aveți o carte.]
   explanation: 'A avea avec voi : aveți.'
@@ -653,8 +653,8 @@
   word_ids: [W0106, W0003]
   type: transformation
   instruction: Mets la phrase au pluriel (« ils »).
-  ro: Ei citesc.
-  fr: Ils lisent.
+  target: Ei citesc.
+  translation: Ils lisent.
   prompt: El citește.
   accepted_answers: [Ei citesc.]
   explanation: 'A citi avec ei : citesc, la même forme qu''avec eu. On garde donc ei : sans lui, citesc pourrait aussi vouloir dire « je lis ».'
@@ -669,8 +669,8 @@
   word_ids: [W0100, W0109, W0011, W0013]
   type: transformation
   instruction: Mets la phrase à la forme négative.
-  ro: Eu nu sunt acasă.
-  fr: Je ne suis pas à la maison.
+  target: Eu nu sunt acasă.
+  translation: Je ne suis pas à la maison.
   prompt: Eu sunt acasă.
   accepted_answers: [Eu nu sunt acasă., Nu sunt acasă.]
   explanation: Il suffit d'ajouter nu devant le verbe.

@@ -4,28 +4,76 @@
   "title": "Retours de relecture humaine (exportés par la page de relecture)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["format", "schema_version", "language", "exported_at", "items"],
+  "required": [
+    "format",
+    "schema_version",
+    "language",
+    "exported_at",
+    "items"
+  ],
   "properties": {
-    "format": { "const": "freelingo-relecture" },
-    "schema_version": { "const": 1 },
-    "language": { "$ref": "common.schema.json#/$defs/language" },
-    "exported_at": { "$ref": "common.schema.json#/$defs/iso_datetime" },
-    "content_version": { "type": "string" },
+    "format": {
+      "const": "freelingo-relecture"
+    },
+    "schema_version": {
+      "enum": [
+        1,
+        2
+      ],
+      "description": "1 : phrase relue dans « ro » (ancien format) ; 2 : dans « target »."
+    },
+    "language": {
+      "$ref": "common.schema.json#/$defs/language"
+    },
+    "exported_at": {
+      "$ref": "common.schema.json#/$defs/iso_datetime"
+    },
+    "content_version": {
+      "type": "string"
+    },
     "items": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["exercise_id", "verdict", "ro"],
+        "required": [
+          "exercise_id",
+          "verdict"
+        ],
         "properties": {
-          "exercise_id": { "$ref": "common.schema.json#/$defs/exercise_id" },
-          "verdict": { "enum": ["ok", "a_corriger"] },
-          "comment": { "type": "string" },
+          "exercise_id": {
+            "$ref": "common.schema.json#/$defs/exercise_id"
+          },
+          "verdict": {
+            "enum": [
+              "ok",
+              "a_corriger"
+            ]
+          },
+          "comment": {
+            "type": "string"
+          },
           "ro": {
             "$ref": "common.schema.json#/$defs/nonempty_text",
-            "description": "Phrase roumaine relue : si elle a changé depuis, le retour est ignoré."
+            "description": "Ancien nom de « target » (fichiers de version 1)."
+          },
+          "target": {
+            "$ref": "common.schema.json#/$defs/nonempty_text",
+            "description": "Phrase relue (langue apprise) : si elle a changé depuis, le retour est ignoré."
           }
-        }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "target"
+            ]
+          },
+          {
+            "required": [
+              "ro"
+            ]
+          }
+        ]
       }
     }
   }

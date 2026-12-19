@@ -3,7 +3,7 @@
 const KEY = 'freelingo-reglages';
 
 interface Settings {
-  /** Lire la phrase roumaine correcte après chaque exercice. */
+  /** Lire la phrase correcte (langue apprise) après chaque exercice. */
   autoSpeak: boolean;
 }
 

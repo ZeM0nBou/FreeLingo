@@ -1,10 +1,10 @@
-# Teste puis publie l'appli sur GitHub Pages.
+# Teste puis publie l'appli sur GitHub Pages, à chaque mise à jour de main.
 # Prérequis (une seule fois) : Settings → Pages → Source : « GitHub Actions ».
 name: Déploiement
 
 on:
   push:
-    branches: [claude/tender-planck-7r7pol]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
         run: pip install -r pipeline/requirements.txt
       - name: Tests du pipeline
         run: python3 -m pytest pipeline/tests -q
-      - name: Validation du contenu (lexique de référence compris)
+      - name: Validation du contenu (lexiques de référence compris)
         run: |
           python3 pipeline/lexicon.py --fetch
           python3 pipeline/validate.py

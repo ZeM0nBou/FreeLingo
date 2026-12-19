@@ -1,5 +1,6 @@
 <script lang="ts">
   /** Retour après une réponse : bravo, avertissement ou erreur expliquée. */
+  import { course } from '../lib/course.svelte';
   import type { Exercise } from '../lib/content/types';
   import type { GradeResult } from '../lib/grading/grade';
   import Speak from './Speak.svelte';
@@ -39,7 +40,7 @@
 
   // La phrase correcte est lue dès que la correction s'affiche (réglable dans la séance).
   $effect(() => {
-    if (settings.autoSpeak) speak(exercise.ro, undefined, { auto: true });
+    if (settings.autoSpeak) speak(exercise.target, undefined, { auto: true });
   });
 
   // Sur ordinateur : « Entrée » passe à l'exercice suivant.
@@ -57,7 +58,7 @@
   }
   // Réponse de référence à afficher : la phrase complète pour les exercices à trou ou à choix
   const fullSentence = $derived(
-    exercise.type === 'traduction_ro_fr' ? exercise.fr : exercise.ro,
+    exercise.type === 'traduction_cible_source' ? exercise.translation : exercise.target,
   );
 </script>
 
@@ -69,10 +70,10 @@
     <p class="muted">L'exercice est ajouté à la liste des contestations, pour être revu.</p>
   {:else if result.correct && result.diacriticsWarning}
     <p class="titre">Accepté, mais attention aux signes !</p>
-    <p>On écrit : <span class="ro" lang="ro">{result.expected}</span></p>
+    <p>On écrit : <span class="ro" lang={course.language}>{result.expected}</span></p>
   {:else if result.correct}
     <p class="titre">Bravo !</p>
-    {#if exercise.type === 'traduction_ro_fr' && fullSentence !== result.expected}
+    {#if exercise.type === 'traduction_cible_source' && fullSentence !== result.expected}
       <p>{fullSentence}</p>
     {/if}
   {:else}
@@ -95,7 +96,7 @@
     <button type="button" class="lien" onclick={onShowRule}>Revoir la fiche</button>
   {/if}
 
-  <p class="ecoute"><span class="ro" lang="ro">{exercise.ro}</span><Speak text={exercise.ro} label="Écouter la phrase" /></p>
+  <p class="ecoute"><span class="ro" lang={course.language}>{exercise.target}</span><Speak text={exercise.target} label="Écouter la phrase" /></p>
 
   <button type="button" class="principal suivant" bind:this={nextButton} onclick={onNext}>{last ? 'Voir le bilan' : 'Continuer'}</button>
 

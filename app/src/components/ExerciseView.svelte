@@ -1,5 +1,6 @@
 <script lang="ts">
   /** Affiche un exercice et recueille la réponse. */
+  import { course, courseNameLower } from '../lib/course.svelte';
   import type { Exercise, Word } from '../lib/content/types';
   import { shuffle } from '../lib/session';
   import Speak from './Speak.svelte';
@@ -51,17 +52,17 @@
   <p class="consigne">{exercise.instruction}</p>
 
   {#if exercise.type === 'phrase_a_trou' || exercise.type === 'choix_multiple'}
-    <p class="phrase ro" lang="ro">
+    <p class="phrase ro" lang={course.language}>
       {gapParts[0]}<span class="trou">{exercise.type === 'choix_multiple' ? (chosen ?? '…') : text || '…'}</span>{gapParts.slice(1).join('___')}
     </p>
-    <!-- le sens en français lève l'ambiguïté (« Vreau să ___ » : qui fait l'action ?) -->
-    <p class="sens muted">{exercise.fr}</p>
+    <!-- la traduction lève l'ambiguïté (« Vreau să ___ » : qui fait l'action ?) -->
+    <p class="sens muted">{exercise.translation}</p>
   {:else if exercise.type === 'transformation'}
-    <p class="phrase ro" lang="ro">{exercise.prompt}<Speak text={exercise.prompt ?? ''} /> <span class="fleche">→</span> …</p>
-  {:else if exercise.type === 'traduction_ro_fr'}
-    <p class="phrase ro" lang="ro">{exercise.ro}<Speak text={exercise.ro} /></p>
-  {:else if exercise.type === 'traduction_fr_ro'}
-    <p class="phrase">{exercise.fr}</p>
+    <p class="phrase ro" lang={course.language}>{exercise.prompt}<Speak text={exercise.prompt ?? ''} /> <span class="fleche">→</span> …</p>
+  {:else if exercise.type === 'traduction_cible_source'}
+    <p class="phrase ro" lang={course.language}>{exercise.target}<Speak text={exercise.target} /></p>
+  {:else if exercise.type === 'traduction_source_cible'}
+    <p class="phrase">{exercise.translation}</p>
   {/if}
 
   {#if exercise.type === 'choix_multiple'}
@@ -71,7 +72,7 @@
           type="button"
           class="choix"
           class:choisi={chosen === c}
-          lang="ro"
+          lang={course.language}
           disabled={locked}
           onclick={() => {
             chosen = c;
@@ -86,7 +87,7 @@
         <button
           type="button"
           class="etiquette posee"
-          lang="ro"
+          lang={course.language}
           disabled={locked}
           onclick={() => (placed = placed.filter((_, p) => p !== pos))}>{exercise.tokens![i]}</button
         >
@@ -99,7 +100,7 @@
         <button
           type="button"
           class="etiquette"
-          lang="ro"
+          lang={course.language}
           disabled={locked || placed.includes(i)}
           onclick={() => (placed = [...placed, i])}>{t}</button
         >
@@ -116,9 +117,9 @@
   {:else if isText}
     <TextAnswer
       bind:value={text}
-      romanian={exercise.type !== 'traduction_ro_fr'}
+      target={exercise.type !== 'traduction_cible_source'}
       disabled={locked}
-      placeholder={exercise.type === 'traduction_ro_fr' ? 'En français…' : 'En roumain…'}
+      placeholder={exercise.type === 'traduction_cible_source' ? 'Ta traduction…' : `En ${courseNameLower()}…`}
       onEnter={() => submit(text)}
     />
     {#if !locked}
@@ -136,7 +137,7 @@
       {#if showHelp}
         <ul>
           {#each helpWords as w (w.id)}
-            <li><span class="ro" lang="ro">{w.lemma}</span><Speak text={w.lemma} /> : {w.translations.join(', ')}</li>
+            <li><span class="ro" lang={course.language}>{w.lemma}</span><Speak text={w.lemma} /> : {w.translations.join(', ')}</li>
           {/each}
         </ul>
         <p class="muted petit">Cette réponse comptera comme aidée.</p>

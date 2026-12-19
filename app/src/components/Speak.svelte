@@ -1,5 +1,5 @@
 <script lang="ts">
-  /** Petit bouton « écouter » pour un texte roumain. Caché si l'appareil ne sait pas lire. */
+  /** Petit bouton « écouter » pour un texte dans la langue apprise. Caché si l'appareil ne sait pas lire. */
   import { speak, speechSupported } from '../lib/speech.svelte';
 
   let { text, label = 'Écouter', compact = false }: { text: string; label?: string; compact?: boolean } = $props();

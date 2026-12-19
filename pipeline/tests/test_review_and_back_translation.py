@@ -18,8 +18,9 @@ from schemas_util import ROOT  # noqa: E402
 
 @pytest.fixture
 def content(tmp_path):
-    dst = tmp_path / "content"
-    shutil.copytree(ROOT / "content", dst)
+    """Copie du cours de roumain ; renvoie son dossier."""
+    dst = tmp_path / "content" / "ro"
+    shutil.copytree(ROOT / "content" / "ro", dst)
     return dst
 
 
@@ -29,7 +30,7 @@ def exercise(content_dir, ex_id):
 
 
 def feedback(items):
-    return {"format": "freelingo-relecture", "schema_version": 1, "language": "ro",
+    return {"format": "freelingo-relecture", "schema_version": 2, "language": "ro",
             "exported_at": "2026-12-18T10:00:00.000Z", "items": items}
 
 
@@ -38,7 +39,8 @@ def feedback(items):
 def test_page_contient_les_exercices_et_echappe_le_html(content):
     data = review_page.page_data(load_content(content))
     assert {it["id"] for it in data["items"]} >= {"E00001", "E00009"}
-    data["items"][0]["ro"] = "</script><script>alert(1)</script>"
+    assert data["name"] == "Roumain" and data["source_language"] == "fr"
+    data["items"][0]["target"] = "</script><script>alert(1)</script>"
     page = review_page.render(data)
     assert "</script><script>alert(1)" not in page
     assert 'name="robots" content="noindex' in page
@@ -47,9 +49,9 @@ def test_page_contient_les_exercices_et_echappe_le_html(content):
 # --------------------------------------------------------------------------- retours humains
 
 def test_retour_a_corriger_repasse_en_relecture(content):
-    ro = exercise(content, "E00002")["ro"]
+    ro = exercise(content, "E00002")["target"]
     log = apply_review.apply(
-        feedback([{"exercise_id": "E00002", "verdict": "a_corriger", "ro": ro, "comment": "On dirait plutôt…"}]), content)
+        feedback([{"exercise_id": "E00002", "verdict": "a_corriger", "target": ro, "comment": "On dirait plutôt…"}]), content)
     ex = exercise(content, "E00002")
     assert ex["status"] == "a_relire"
     assert ex["review"]["human"] == "a_corriger"
@@ -58,16 +60,33 @@ def test_retour_a_corriger_repasse_en_relecture(content):
 
 
 def test_retour_correct(content):
-    ro = exercise(content, "E00002")["ro"]
-    apply_review.apply(feedback([{"exercise_id": "E00002", "verdict": "ok", "ro": ro}]), content)
+    ro = exercise(content, "E00002")["target"]
+    apply_review.apply(feedback([{"exercise_id": "E00002", "verdict": "ok", "target": ro}]), content)
     ex = exercise(content, "E00002")
     assert ex["review"]["human"] == "ok"
     assert ex["status"] == "valide"
 
 
+def test_ancien_fichier_de_retours_avec_ro_accepte(content):
+    # fichiers exportés avant le passage à plusieurs langues : la phrase relue est dans « ro »
+    ro = exercise(content, "E00002")["target"]
+    old = feedback([{"exercise_id": "E00002", "verdict": "ok", "ro": ro}])
+    old["schema_version"] = 1
+    apply_review.apply(old, content)
+    assert exercise(content, "E00002")["review"]["human"] == "ok"
+
+
+def test_page_de_relecture_par_cours(tmp_path, monkeypatch):
+    out = tmp_path / "relecture"
+    monkeypatch.setattr(sys, "argv", ["review_page.py", "--out", str(out)])
+    assert review_page.main() == 0
+    assert (out / "ro" / "index.html").is_file()
+    assert 'href="ro/"' in (out / "index.html").read_text(encoding="utf-8")
+
+
 def test_retour_sur_une_phrase_modifiee_ignore(content):
     log = apply_review.apply(
-        feedback([{"exercise_id": "E00002", "verdict": "a_corriger", "ro": "Une ancienne phrase."}]), content)
+        feedback([{"exercise_id": "E00002", "verdict": "a_corriger", "target": "Une ancienne phrase."}]), content)
     assert exercise(content, "E00002")["status"] == "valide"
     assert "ignoré" in log[0]
 
@@ -86,8 +105,9 @@ class FakeProvider:
         self.answers = answers
         self.calls = 0
 
-    def translate(self, text):
+    def translate(self, text, source="ro", target="fr"):
         self.calls += 1
+        self.pair = (source, target)
         if isinstance(self.answers, Exception):
             raise self.answers
         return self.answers[text]
@@ -134,3 +154,14 @@ def test_traducteur_en_panne_non_fait(tmp_path):
 def test_similarite_ignore_les_petits_mots_et_les_accents():
     assert similarity("Le garçon lit un livre.", "Le garcon lit le livre") == 1.0
     assert similarity("La maison est grande.", "Le chien dort.") == 0.0
+
+
+def test_autre_paire_de_langues_cache_separe(tmp_path):
+    p = FakeProvider({"Casa este mare.": "The house is big."})
+    bt = translator(tmp_path, p)
+    assert bt.check("Casa este mare.", "The house is big.", "ro", "en").status == "ok"
+    assert p.pair == ("ro", "en")
+    # la paire roumain → français ne réutilise pas la traduction anglaise
+    p.answers = {"Casa este mare.": "La maison est grande."}
+    assert bt.check("Casa este mare.", "La maison est grande.").status == "ok"
+    assert p.calls == 2

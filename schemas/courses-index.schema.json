@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://freelingo.local/schemas/courses-index.schema.json",
+  "title": "Liste des cours publiés (app/public/content/index.json, produit par le pipeline)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schema_version",
+    "courses"
+  ],
+  "properties": {
+    "format": {
+      "const": "freelingo-courses"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "courses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "language",
+          "source_language",
+          "name",
+          "content_version",
+          "file"
+        ],
+        "properties": {
+          "language": {
+            "$ref": "common.schema.json#/$defs/language"
+          },
+          "source_language": {
+            "$ref": "common.schema.json#/$defs/language"
+          },
+          "name": {
+            "$ref": "common.schema.json#/$defs/nonempty_text"
+          },
+          "content_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}\\.json$"
+          }
+        }
+      }
+    }
+  }
+}

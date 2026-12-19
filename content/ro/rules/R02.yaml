@@ -28,7 +28,7 @@ explanation: |
   Cette fiche ne traite que le singulier. Le pluriel avec article (*casele*, « les maisons ») viendra avec la règle sur les pluriels.
 forms_table:
   caption: L'article défini au singulier
-  ro_columns: [2, 3]
+  target_columns: [2, 3]
   headers: [Fin du mot, Genre, Indéfini, Défini, Traduction]
   rows:
     - [consonne, masculin, un băiat, băiatul, le garçon]
@@ -61,16 +61,16 @@ typical_errors:
     right: Casa mea.
     why: "Le possessif se place après le nom, et le nom prend l'article."
 examples:
-  - ro: Băiatul citește o carte.
-    fr: Le garçon lit un livre.
-  - ro: Casa este mare.
-    fr: La maison est grande.
-  - ro: Câinele doarme acasă.
-    fr: Le chien dort à la maison.
-  - ro: Fratele este acasă.
-    fr: Le frère est à la maison.
-  - ro: Cartea este pe masă.
-    fr: Le livre est sur la table.
+  - target: Băiatul citește o carte.
+    translation: Le garçon lit un livre.
+  - target: Casa este mare.
+    translation: La maison est grande.
+  - target: Câinele doarme acasă.
+    translation: Le chien dort à la maison.
+  - target: Fratele este acasă.
+    translation: Le frère est à la maison.
+  - target: Cartea este pe masă.
+    translation: Le livre est sur la table.
 pronunciation:
   - grapheme: ă
     simple: comme le « e » de « petit »

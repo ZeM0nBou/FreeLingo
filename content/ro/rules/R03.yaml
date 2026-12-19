@@ -23,7 +23,7 @@ explanation: |
   Comme pour le genre en général, le français ne permet pas de deviner : *une chaise* est féminin en français, mais *scaun* est neutre.
 forms_table:
   caption: Les trois genres côte à côte
-  ro_columns: [1, 2, 3, 4]
+  target_columns: [1, 2, 3, 4]
   headers: [Genre, Un / Une, Le / La, Deux, Les]
   rows:
     - [masculin, un băiat, băiatul, doi băieți, băieții]
@@ -32,14 +32,14 @@ forms_table:
     - ["**neutre**", "**un** tren", "tren**ul**", "**două** tren**uri**", "tren**urile**"]
 more_tables:
   - caption: L'adjectif suit le même mouvement
-    ro_columns: [1, 2]
+    target_columns: [1, 2]
     headers: [Genre, Singulier, Pluriel]
     rows:
       - [masculin, un băiat frumos, doi băieți frumoși]
       - [féminin, o casă frumoasă, două case frumoase]
       - ["**neutre**", un scaun frumos (comme le masculin), două scaune frumoase (comme le féminin)]
   - caption: Noms neutres fréquents
-    ro_columns: [0, 1]
+    target_columns: [0, 1]
     headers: [Singulier, Pluriel, Traduction]
     rows:
       - [un scaun, două scaune, chaise]
@@ -69,16 +69,16 @@ typical_errors:
     right: scaunele
     why: "« Les chaises » prend l'article du féminin pluriel : -le."
 examples:
-  - ro: Am un scaun nou.
-    fr: J'ai une chaise neuve.
-  - ro: Avem două scaune frumoase.
-    fr: Nous avons deux belles chaises.
-  - ro: Trenul este mare.
-    fr: Le train est grand.
-  - ro: Orașele sunt frumoase.
-    fr: Les villes sont belles.
-  - ro: Copilul are două mere.
-    fr: L'enfant a deux pommes.
+  - target: Am un scaun nou.
+    translation: J'ai une chaise neuve.
+  - target: Avem două scaune frumoase.
+    translation: Nous avons deux belles chaises.
+  - target: Trenul este mare.
+    translation: Le train est grand.
+  - target: Orașele sunt frumoase.
+    translation: Les villes sont belles.
+  - target: Copilul are două mere.
+    translation: L'enfant a deux pommes.
 pronunciation:
   - grapheme: ou
     simple: "« o » suivi d'un « ou » glissé, comme dans « show » en anglais"

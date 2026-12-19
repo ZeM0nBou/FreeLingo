@@ -19,7 +19,7 @@ explanation: |
   **Après *nu* ou *să***, *îl* et *îi* perdent souvent leur *î* et se collent avec un trait d'union : *nu-l văd* (je ne le vois pas), *vreau să-l văd* (je veux le voir). Les formes complètes *nu îl văd*, *să îl văd* sont justes aussi.
 forms_table:
   caption: Les pronoms compléments
-  ro_columns: [1]
+  target_columns: [1]
   headers: [Français, Roumain]
   rows:
     - [me, mă]
@@ -32,7 +32,7 @@ forms_table:
     - ["les (féminin, neutre)", le]
 more_tables:
   - caption: Au présent
-    ro_columns: [0]
+    target_columns: [0]
     headers: [Roumain, Français]
     rows:
       - ["Mă vezi?", "Tu me vois ?"]
@@ -44,7 +44,7 @@ more_tables:
       - [Îi văd., Je les vois (des garçons).]
       - [Le văd., Je les vois (des filles).]
   - caption: Au passé composé (a vedea, voir)
-    ro_columns: [1]
+    target_columns: [1]
     headers: [Français, Roumain]
     rows:
       - [Tu m'as vu., M-ai văzut.]
@@ -56,7 +56,7 @@ more_tables:
       - [Je les ai vus., I-am văzut.]
       - [Je les ai vues., Le-am văzut.]
   - caption: Avec pe devant une personne
-    ro_columns: [0]
+    target_columns: [0]
     headers: [Roumain, Français]
     rows:
       - [O sun pe mama., J'appelle maman.]
@@ -82,16 +82,16 @@ typical_errors:
     right: "Unde e telefonul? Nu-l găsesc."
     why: "Telefon est neutre, donc masculin au singulier : on le remplace par îl, qui devient -l après nu."
 examples:
-  - ro: Te sun mâine.
-    fr: Je t'appelle demain.
-  - ro: O văd pe Ana în fiecare zi.
-    fr: Je vois Ana tous les jours.
-  - ro: Unde e telefonul? Nu-l găsesc.
-    fr: Où est le téléphone ? Je ne le trouve pas.
-  - ro: El ne ajută mult.
-    fr: Il nous aide beaucoup.
-  - ro: L-am văzut ieri.
-    fr: Je l'ai vu hier.
+  - target: Te sun mâine.
+    translation: Je t'appelle demain.
+  - target: O văd pe Ana în fiecare zi.
+    translation: Je vois Ana tous les jours.
+  - target: Unde e telefonul? Nu-l găsesc.
+    translation: Où est le téléphone ? Je ne le trouve pas.
+  - target: El ne ajută mult.
+    translation: Il nous aide beaucoup.
+  - target: L-am văzut ieri.
+    translation: Je l'ai vu hier.
 pronunciation:
   - grapheme: mă, vă
     simple: "le ă comme le e de « petit » : « me », « ve »"

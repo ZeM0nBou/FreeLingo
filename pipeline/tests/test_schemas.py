@@ -74,8 +74,10 @@ def bundle(rule, words, exercises, glossary=()):
             valid_only.append(ex)
     return {
         "format": "freelingo-content",
-        "schema_version": 1,
+        "schema_version": 2,
         "language": "ro",
+        "course": {"language": "ro", "source_language": "fr", "name": "Roumain", "speech_lang": "ro-RO",
+                   "keyboard": ["ă", "â", "î", "ș", "ț"]},
         "content_version": "test",
         "generated_at": "2026-12-18T10:00:00Z",
         "rules": [rule],
@@ -255,11 +257,37 @@ def test_more_tables_need_rows(rule):
     assert errors("rule", rule)
 
 
-def test_ro_columns_accepted(rule):
-    rule["forms_table"]["ro_columns"] = [0, 2]
+def test_target_columns_accepted(rule):
+    rule["forms_table"]["target_columns"] = [0, 2]
     assert errors("rule", rule) == []
 
 
-def test_ro_columns_must_be_indexes(rule):
-    rule["forms_table"]["ro_columns"] = ["a"]
+def test_target_columns_must_be_indexes(rule):
+    rule["forms_table"]["target_columns"] = ["a"]
     assert errors("rule", rule)
+
+
+# --- Cours (langue.yaml) et liste des cours ---------------------------------
+
+
+def test_le_cours_de_roumain_est_valide():
+    import yaml
+
+    course = yaml.safe_load((Path(__file__).resolve().parents[2] / "content" / "ro" / "langue.yaml").read_text(encoding="utf-8"))
+    assert errors("course", course) == []
+
+
+def test_cours_sans_langue_source_refuse():
+    assert errors("course", {"language": "es", "name": "Espagnol", "speech_lang": "es-ES"})
+
+
+def test_ancien_nom_de_champ_ro_refuse(exercises):
+    ex = copy.deepcopy(exercises[0])
+    ex["ro"] = ex.pop("target")
+    assert errors("exercise", ex)
+
+
+def test_bundle_sans_cours_refuse(rule, words, exercises):
+    b = bundle(rule, words, exercises)
+    b.pop("course")
+    assert errors("content-bundle", b)

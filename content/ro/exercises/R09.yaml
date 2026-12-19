@@ -2,10 +2,10 @@
 - id: E00342
   rule_id: R09
   word_ids: [W0159, W0167, W0116]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Te sun mâine.
-  fr: Je t'appelle demain.
+  target: Te sun mâine.
+  translation: Je t'appelle demain.
   accepted_answers: [Te sun mâine., Mâine te sun., Eu te sun mâine., O să te sun mâine., Mâine o să te sun., Eu o să te sun mâine.]
   explanation: 'Le pronom te se place devant le verbe : te sun.'
   status: valide
@@ -17,10 +17,10 @@
 - id: E00343
   rule_id: R09
   word_ids: [W0159, W0081]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Te iubesc.
-  fr: Je t'aime.
+  target: Te iubesc.
+  translation: Je t'aime.
   accepted_answers: [Te iubesc., Eu te iubesc.]
   explanation: Te (te) se place devant le verbe, comme en français.
   status: valide
@@ -32,10 +32,10 @@
 - id: E00344
   rule_id: R09
   word_ids: [W0022, W0161, W0069, W0021, W0009]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: O văd pe mama.
-  fr: Je vois maman.
+  target: O văd pe mama.
+  translation: Je vois maman.
   accepted_answers: [O văd pe mama., Eu o văd pe mama.]
   explanation: 'Devant une personne précise, on met pe et on reprend le pronom : o văd pe mama.'
   status: valide
@@ -47,10 +47,10 @@
 - id: E00345
   rule_id: R09
   word_ids: [W0109, W0160, W0168]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Nu-l găsesc.
-  fr: Je ne le trouve pas.
+  target: Nu-l găsesc.
+  translation: Je ne le trouve pas.
   accepted_answers: [Nu-l găsesc., Nu îl găsesc., Eu nu-l găsesc., Eu nu îl găsesc.]
   explanation: 'Îl (le) devient -l après nu : nu-l găsesc. Nu îl găsesc est juste aussi.'
   status: valide
@@ -62,10 +62,10 @@
 - id: E00346
   rule_id: R09
   word_ids: [W0160, W0010, W0069, W0146]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: L-am văzut ieri.
-  fr: Je l'ai vu hier.
+  target: L-am văzut ieri.
+  translation: Je l'ai vu hier.
   accepted_answers: [L-am văzut ieri., Ieri l-am văzut., Eu l-am văzut ieri.]
   explanation: 'Au passé composé, îl devient l- et se colle à l''auxiliaire : l-am văzut.'
   status: valide
@@ -77,10 +77,10 @@
 - id: E00347
   rule_id: R09
   word_ids: [W0010, W0069, W0022, W0161, W0146]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Am văzut-o ieri.
-  fr: Je l'ai vue hier.
+  target: Am văzut-o ieri.
+  translation: Je l'ai vue hier.
   accepted_answers: [Am văzut-o ieri., Ieri am văzut-o., Eu am văzut-o ieri.]
   explanation: 'Au passé composé, o (la) se place après le participe : am văzut-o.'
   status: valide
@@ -92,10 +92,10 @@
 - id: E00348
   rule_id: R09
   word_ids: [W0102, W0162, W0086, W0121]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: El ne ajută mult.
-  fr: Il nous aide beaucoup.
+  target: El ne ajută mult.
+  translation: Il nous aide beaucoup.
   accepted_answers: [El ne ajută mult., Ne ajută mult.]
   explanation: 'Ne (nous) se place devant le verbe : ne ajută.'
   status: valide
@@ -108,10 +108,10 @@
 - id: E00349
   rule_id: R09
   word_ids: [W0163, W0087, W0013]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Vă aștept acasă.
-  fr: Je vous attends à la maison.
+  target: Vă aștept acasă.
+  translation: Je vous attends à la maison.
   accepted_answers: [Vă aștept acasă., Eu vă aștept acasă.]
   explanation: Vă (vous) se place devant le verbe.
   status: valide
@@ -124,10 +124,10 @@
 - id: E00350
   rule_id: R09
   word_ids: [W0073, W0129, W0159, W0069]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Vreau să te văd.
-  fr: Je veux te voir.
+  target: Vreau să te văd.
+  translation: Je veux te voir.
   accepted_answers: [Vreau să te văd., Eu vreau să te văd.]
   explanation: 'Avec să, le pronom se place entre să et le verbe : să te văd.'
   status: valide
@@ -139,10 +139,10 @@
 - id: E00351
   rule_id: R09
   word_ids: [W0164, W0081, W0021, W0032, W0133]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Îi iubesc pe copiii mei.
-  fr: J'aime mes enfants.
+  target: Îi iubesc pe copiii mei.
+  translation: J'aime mes enfants.
   accepted_answers: [Îi iubesc pe copiii mei., Eu îi iubesc pe copiii mei.]
   explanation: 'Devant des personnes précises : pe + reprise du pronom îi (masculin pluriel).'
   status: valide
@@ -154,10 +154,10 @@
 - id: E00352
   rule_id: R09
   word_ids: [W0009, W0162, W0087]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Mama ne așteaptă.
-  fr: Maman nous attend.
+  target: Mama ne așteaptă.
+  translation: Maman nous attend.
   accepted_answers: [Mama ne așteaptă., Ne așteaptă mama.]
   explanation: 'Ne (nous) se place devant le verbe : ne așteaptă.'
   status: valide
@@ -169,10 +169,10 @@
 - id: E00353
   rule_id: R09
   word_ids: [W0165, W0169, W0021, W0031, W0134]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: Le cunosc pe surorile tale.
-  fr: Je connais tes sœurs.
+  target: Le cunosc pe surorile tale.
+  translation: Je connais tes sœurs.
   accepted_answers: [Le cunosc pe surorile tale., Eu le cunosc pe surorile tale.]
   explanation: 'Devant des personnes précises : pe + reprise du pronom le (féminin pluriel).'
   status: valide
@@ -184,10 +184,10 @@
 - id: E00354
   rule_id: R09
   word_ids: [W0158, W0010, W0167]
-  type: traduction_fr_ro
+  type: traduction_source_cible
   instruction: Traduis en roumain.
-  ro: M-ai sunat?
-  fr: Tu m'as appelé ?
+  target: M-ai sunat?
+  translation: Tu m'as appelé ?
   accepted_answers: ['M-ai sunat?', 'Tu m-ai sunat?']
   explanation: 'Au passé composé, mă devient m- devant ai : m-ai sunat.'
   status: valide
@@ -199,10 +199,10 @@
 - id: E00355
   rule_id: R09
   word_ids: [W0022, W0161, W0169]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: O cunosc.
-  fr: Je la connais.
+  target: O cunosc.
+  translation: Je la connais.
   accepted_answers: [Je la connais., Ils la connaissent., Elles la connaissent.]
   explanation: 'O : la (féminin), devant le verbe.'
   status: valide
@@ -214,10 +214,10 @@
 - id: E00356
   rule_id: R09
   word_ids: [W0160, W0087, W0021, W0014]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Îl aștept pe tata.
-  fr: J'attends papa.
+  target: Îl aștept pe tata.
+  translation: J'attends papa.
   accepted_answers: [J'attends papa., J'attends mon père.]
   explanation: 'Pe + reprise du pronom îl : on attend une personne précise.'
   status: valide
@@ -229,10 +229,10 @@
 - id: E00357
   rule_id: R09
   word_ids: [W0159, W0010, W0167, W0146]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Te-am sunat ieri.
-  fr: Je t'ai appelé hier.
+  target: Te-am sunat ieri.
+  translation: Je t'ai appelé hier.
   accepted_answers: [Je t'ai appelé hier., Je t'ai appelée hier., 'Hier, je t''ai appelé.', 'Hier, je t''ai appelée.', Je t'ai téléphoné hier., Nous t'avons appelé hier., Nous t'avons appelée hier., 'Hier,
       je t''ai téléphoné.', Nous t'avons téléphoné hier., 'Hier, nous t''avons appelé.', 'Hier, nous t''avons appelée.']
   explanation: 'Te-am : te + am, collés au passé composé.'
@@ -245,10 +245,10 @@
 - id: E00358
   rule_id: R09
   word_ids: [W0109, W0165, W0168]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Nu le găsesc.
-  fr: Je ne les trouve pas.
+  target: Nu le găsesc.
+  translation: Je ne les trouve pas.
   accepted_answers: [Je ne les trouve pas., Ils ne les trouvent pas., Elles ne les trouvent pas.]
   explanation: 'Le : les (féminin ou neutre pluriel).'
   status: valide
@@ -260,10 +260,10 @@
 - id: E00359
   rule_id: R09
   word_ids: [W0162, W0010, W0086, W0121]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Ne-a ajutat mult.
-  fr: Il nous a beaucoup aidés.
+  target: Ne-a ajutat mult.
+  translation: Il nous a beaucoup aidés.
   accepted_answers: [Il nous a beaucoup aidés., Elle nous a beaucoup aidés., Il nous a beaucoup aidé., Elle nous a beaucoup aidé., Il nous a beaucoup aidées., Elle nous a beaucoup aidées., Ça nous a beaucoup
       aidés., Cela nous a beaucoup aidés.]
   explanation: 'Ne-a : ne + a, collés au passé composé.'
@@ -276,10 +276,10 @@
 - id: E00360
   rule_id: R09
   word_ids: [W0073, W0129, W0160, W0069]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Vreau să-l văd.
-  fr: Je veux le voir.
+  target: Vreau să-l văd.
+  translation: Je veux le voir.
   accepted_answers: [Je veux le voir.]
   explanation: 'Să-l : îl devient -l après să.'
   status: valide
@@ -291,10 +291,10 @@
 - id: E00361
   rule_id: R09
   word_ids: [W0158, W0081]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: Mă iubești?
-  fr: Tu m'aimes ?
+  target: Mă iubești?
+  translation: Tu m'aimes ?
   accepted_answers: ['Tu m''aimes ?', 'Est-ce que tu m''aimes ?', 'M''aimes-tu ?']
   explanation: Mă (me) se place devant le verbe.
   status: valide
@@ -306,10 +306,10 @@
 - id: E00362
   rule_id: R09
   word_ids: [W0164, W0010, W0069, W0013]
-  type: traduction_ro_fr
+  type: traduction_cible_source
   instruction: Traduis en français.
-  ro: I-am văzut acasă.
-  fr: Je les ai vus à la maison.
+  target: I-am văzut acasă.
+  translation: Je les ai vus à la maison.
   accepted_answers: [Je les ai vus à la maison., Nous les avons vus à la maison., Je les ai vus chez moi., Nous les avons vus chez nous., Je les ai vus chez eux., Nous les avons vus chez eux.]
   explanation: 'I-am : îi devient i- au passé composé (les, masculin pluriel).'
   status: valide
@@ -323,8 +323,8 @@
   word_ids: [W0022, W0161, W0167, W0021, W0028, W0116]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « J'appelle grand-mère demain ».
-  ro: O sun pe bunica mâine.
-  fr: J'appelle grand-mère demain.
+  target: O sun pe bunica mâine.
+  translation: J'appelle grand-mère demain.
   tokens: [O, sun, pe, bunica, mâine]
   accepted_answers: [O sun pe bunica mâine., Mâine o sun pe bunica., O sun mâine pe bunica., Pe bunica o sun mâine.]
   explanation: 'O … pe bunica : devant une personne précise, pe et reprise du pronom.'
@@ -339,8 +339,8 @@
   word_ids: [W0159, W0087, W0013]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « Nous t'attendons à la maison ».
-  ro: Te așteptăm acasă.
-  fr: Nous t'attendons à la maison.
+  target: Te așteptăm acasă.
+  translation: Nous t'attendons à la maison.
   tokens: [Te, așteptăm, acasă]
   accepted_answers: [Te așteptăm acasă.]
   explanation: Te se place devant le verbe.
@@ -355,8 +355,8 @@
   word_ids: [W0109, W0159, W0069]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « Je ne te vois pas ».
-  ro: Nu te văd.
-  fr: Je ne te vois pas.
+  target: Nu te văd.
+  translation: Je ne te vois pas.
   tokens: [Nu, te, văd]
   accepted_answers: [Nu te văd.]
   explanation: 'La négation nu vient avant le pronom : nu te văd.'
@@ -371,8 +371,8 @@
   word_ids: [W0160, W0010, W0069, W0021, W0023, W0133]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « As-tu vu mon frère ? ».
-  ro: L-ai văzut pe fratele meu?
-  fr: As-tu vu mon frère ?
+  target: L-ai văzut pe fratele meu?
+  translation: As-tu vu mon frère ?
   tokens: [L-ai, văzut, pe, fratele, meu]
   accepted_answers: ['L-ai văzut pe fratele meu?', 'Pe fratele meu l-ai văzut?']
   explanation: 'L-ai : îl + ai au passé composé, avec pe devant la personne.'
@@ -387,8 +387,8 @@
   word_ids: [W0032, W0162, W0086, W0121]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « Les enfants nous aident beaucoup ».
-  ro: Copiii ne ajută mult.
-  fr: Les enfants nous aident beaucoup.
+  target: Copiii ne ajută mult.
+  translation: Les enfants nous aident beaucoup.
   tokens: [Copiii, ne, ajută, mult]
   accepted_answers: [Copiii ne ajută mult., Ne ajută mult copiii., Ne ajută copiii mult.]
   explanation: Ne se place devant le verbe.
@@ -404,8 +404,8 @@
   word_ids: [W0073, W0129, W0163, W0069, W0116]
   type: remise_en_ordre
   instruction: Remets les mots dans l'ordre pour dire « Je veux vous voir demain ».
-  ro: Vreau să vă văd mâine.
-  fr: Je veux vous voir demain.
+  target: Vreau să vă văd mâine.
+  translation: Je veux vous voir demain.
   tokens: [Vreau, să, vă, văd, mâine]
   accepted_answers: [Vreau să vă văd mâine., Mâine vreau să vă văd.]
   explanation: Avec să, le pronom se place entre să et le verbe.
@@ -421,8 +421,8 @@
   word_ids: [W0123, W0011, W0056, W0109, W0160, W0168]
   type: phrase_a_trou
   instruction: Complète avec le bon pronom.
-  ro: Unde e telefonul? Nu îl găsesc.
-  fr: Où est le téléphone ? Je ne le trouve pas.
+  target: Unde e telefonul? Nu îl găsesc.
+  translation: Où est le téléphone ? Je ne le trouve pas.
   prompt: Unde e telefonul? Nu ___ găsesc.
   accepted_answers: [îl]
   explanation: 'Telefon est neutre, donc masculin au singulier : îl. On dit aussi nu-l găsesc.'
@@ -437,8 +437,8 @@
   word_ids: [W0010, W0126, W0057, W0165, W0070]
   type: phrase_a_trou
   instruction: Complète avec le bon pronom.
-  ro: Am două mere. Le mănânc.
-  fr: J'ai deux pommes. Je les mange.
+  target: Am două mere. Le mănânc.
+  translation: J'ai deux pommes. Je les mange.
   prompt: Am două mere. ___ mănânc.
   accepted_answers: [Le]
   explanation: 'Măr (pomme) est neutre : au pluriel, féminin, donc le.'
@@ -453,8 +453,8 @@
   word_ids: [W0159, W0081, W0009]
   type: phrase_a_trou
   instruction: Complète avec le bon pronom.
-  ro: Te iubesc, mamă!
-  fr: Je t'aime, maman !
+  target: Te iubesc, mamă!
+  translation: Je t'aime, maman !
   prompt: ___ iubesc, mamă!
   accepted_answers: [Te]
   explanation: Te (te) devant le verbe.
@@ -469,8 +469,8 @@
   word_ids: [W0160, W0087, W0021, W0023, W0133]
   type: phrase_a_trou
   instruction: Complète avec le bon pronom.
-  ro: Îl aștept pe fratele meu.
-  fr: J'attends mon frère.
+  target: Îl aștept pe fratele meu.
+  translation: J'attends mon frère.
   prompt: ___ aștept pe fratele meu.
   accepted_answers: [Îl]
   explanation: 'Devant une personne précise (masculin) : îl … pe fratele meu.'
@@ -485,8 +485,8 @@
   word_ids: [W0009, W0010, W0069, W0022, W0161, W0146]
   type: phrase_a_trou
   instruction: Complète avec le bon pronom.
-  ro: Mama? Am văzut-o ieri.
-  fr: Maman ? Je l'ai vue hier.
+  target: Mama? Am văzut-o ieri.
+  translation: Maman ? Je l'ai vue hier.
   prompt: Mama? Am văzut-___ ieri.
   accepted_answers: [o]
   explanation: 'Au passé composé, o (la) se place après le participe : am văzut-o.'
@@ -501,8 +501,8 @@
   word_ids: [W0027, W0162, W0087]
   type: phrase_a_trou
   instruction: Complète avec le bon pronom.
-  ro: Bunicii ne așteaptă.
-  fr: Nos grands-parents nous attendent.
+  target: Bunicii ne așteaptă.
+  translation: Nos grands-parents nous attendent.
   prompt: Bunicii ___ așteaptă.
   accepted_answers: [ne]
   explanation: 'Ne : nous, devant le verbe.'
@@ -517,8 +517,8 @@
   word_ids: [W0123, W0011, W0004, W0109, W0022, W0161, W0168]
   type: choix_multiple
   instruction: Choisis le bon pronom.
-  ro: Unde e cartea? Nu o găsesc.
-  fr: Où est le livre ? Je ne le trouve pas.
+  target: Unde e cartea? Nu o găsesc.
+  translation: Où est le livre ? Je ne le trouve pas.
   prompt: Unde e cartea? Nu ___ găsesc.
   choices: [îl, o, îi, le]
   accepted_answers: [o]
@@ -534,8 +534,8 @@
   word_ids: [W0123, W0011, W0005, W0109, W0160, W0069]
   type: choix_multiple
   instruction: Choisis le bon pronom.
-  ro: Unde e câinele? Nu îl văd.
-  fr: Où est le chien ? Je ne le vois pas.
+  target: Unde e câinele? Nu îl văd.
+  translation: Où est le chien ? Je ne le vois pas.
   prompt: Unde e câinele? Nu ___ văd.
   choices: [îi, o, îl, le]
   accepted_answers: [îl]
@@ -551,8 +551,8 @@
   word_ids: [W0022, W0161, W0167, W0021, W0031, W0133]
   type: choix_multiple
   instruction: Choisis le bon pronom.
-  ro: O sun pe sora mea.
-  fr: J'appelle ma sœur.
+  target: O sun pe sora mea.
+  translation: J'appelle ma sœur.
   prompt: ___ sun pe sora mea.
   choices: [Îi, Le, O, Îl]
   accepted_answers: [O]
@@ -568,8 +568,8 @@
   word_ids: [W0010, W0069, W0022, W0161, W0146]
   type: choix_multiple
   instruction: Choisis la bonne phrase.
-  ro: Am văzut-o ieri.
-  fr: Je l'ai vue hier.
+  target: Am văzut-o ieri.
+  translation: Je l'ai vue hier.
   prompt: ___ ieri.
   choices: [O am văzut, Am o văzut, Am văzut-o]
   accepted_answers: [Am văzut-o]
@@ -585,8 +585,8 @@
   word_ids: [W0032, W0164, W0081, W0121]
   type: choix_multiple
   instruction: Choisis le bon pronom.
-  ro: Copiii? Îi iubesc mult.
-  fr: Les enfants ? Je les aime beaucoup.
+  target: Copiii? Îi iubesc mult.
+  translation: Les enfants ? Je les aime beaucoup.
   prompt: Copiii? ___ iubesc mult.
   choices: [Îl, Le, O, Îi]
   accepted_answers: [Îi]
@@ -602,8 +602,8 @@
   word_ids: [W0012, W0165, W0169]
   type: choix_multiple
   instruction: Choisis le bon pronom.
-  ro: Fetele? Le cunosc.
-  fr: Les filles ? Je les connais.
+  target: Fetele? Le cunosc.
+  translation: Les filles ? Je les connais.
   prompt: Fetele? ___ cunosc.
   choices: [Îi, O, Îl, Le]
   accepted_answers: [Le]
@@ -619,8 +619,8 @@
   word_ids: [W0022, W0161, W0069]
   type: transformation
   instruction: Remplace le complément par un pronom.
-  ro: O văd.
-  fr: Je la vois.
+  target: O văd.
+  translation: Je la vois.
   prompt: Văd casa.
   accepted_answers: [O văd.]
   explanation: 'Casa est féminin singulier : o, devant le verbe.'
@@ -635,8 +635,8 @@
   word_ids: [W0022, W0161, W0003]
   type: transformation
   instruction: Remplace le complément par un pronom.
-  ro: O citesc.
-  fr: Je le lis.
+  target: O citesc.
+  translation: Je le lis.
   prompt: Citesc cartea.
   accepted_answers: [O citesc.]
   explanation: 'Carte est féminin en roumain : o.'
@@ -651,8 +651,8 @@
   word_ids: [W0160, W0010, W0069]
   type: transformation
   instruction: Remplace le complément par un pronom.
-  ro: L-am văzut.
-  fr: Je l'ai vu.
+  target: L-am văzut.
+  translation: Je l'ai vu.
   prompt: Am văzut filmul.
   accepted_answers: [L-am văzut.]
   explanation: 'Film est neutre, masculin au singulier : îl, qui devient l- devant am.'
@@ -667,8 +667,8 @@
   word_ids: [W0022, W0161, W0084]
   type: transformation
   instruction: Remplace le complément par un pronom.
-  ro: O cumpăr.
-  fr: Je l'achète.
+  target: O cumpăr.
+  translation: Je l'achète.
   prompt: Cumpăr pâinea.
   accepted_answers: [O cumpăr.]
   explanation: 'Pâine est féminin : o.'

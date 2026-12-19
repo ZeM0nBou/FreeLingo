@@ -26,7 +26,7 @@ explanation: |
   Le présent roumain traduit aussi « être en train de » : *Citesc.* (Je lis, je suis en train de lire.)
 forms_table:
   caption: Les deux verbes irréguliers les plus utiles
-  ro_columns: [0, 1, 2]
+  target_columns: [0, 1, 2]
   headers: [Personne, a fi (être), a avea (avoir)]
   rows:
     - [eu (je), sunt, am]
@@ -37,7 +37,7 @@ forms_table:
     - ["ei, ele (ils, elles)", sunt, au]
 more_tables:
   - caption: Verbes en -a (avec ou sans -ez)
-    ro_columns: [0, 1, 2]
+    target_columns: [0, 1, 2]
     headers: [Personne, a lucra (travailler), a cânta (chanter)]
     rows:
       - [eu, lucr**ez**, cânt]
@@ -47,7 +47,7 @@ more_tables:
       - [voi, lucrați, cântați]
       - ["ei, ele", lucr**ează**, cântă]
   - caption: Verbes en -i (avec ou sans -esc)
-    ro_columns: [0, 1, 2]
+    target_columns: [0, 1, 2]
     headers: [Personne, a citi (lire), a dormi (dormir)]
     rows:
       - [eu, cit**esc**, dorm]
@@ -57,7 +57,7 @@ more_tables:
       - [voi, citiți, dormiți]
       - ["ei, ele", cit**esc**, dorm]
   - caption: Verbes en -e et en -ea
-    ro_columns: [0, 1, 2]
+    target_columns: [0, 1, 2]
     headers: [Personne, a merge (aller), a vedea (voir)]
     rows:
       - [eu, merg, văd]
@@ -87,18 +87,18 @@ typical_errors:
     right: Dorm.
     why: "A dormi ne prend pas -esc : je dors se dit dorm. L'infinitif ne permet pas de le deviner : d'où l'intérêt d'apprendre chaque verbe avec sa forme « je »."
 examples:
-  - ro: Eu sunt acasă.
-    fr: Moi, je suis à la maison.
+  - target: Eu sunt acasă.
+    translation: Moi, je suis à la maison.
     note: "Avec eu, on insiste sur la personne : « moi, je… »."
-  - ro: Am o carte.
-    fr: J'ai un livre.
+  - target: Am o carte.
+    translation: J'ai un livre.
     note: "Le pronom eu est omis : am suffit pour dire « j'ai »."
-  - ro: Tu citești, eu dorm.
-    fr: Toi, tu lis ; moi, je dors.
-  - ro: Lucrăm azi.
-    fr: Nous travaillons aujourd'hui.
-  - ro: Nu merg acasă.
-    fr: Je ne vais pas à la maison.
+  - target: Tu citești, eu dorm.
+    translation: Toi, tu lis ; moi, je dors.
+  - target: Lucrăm azi.
+    translation: Nous travaillons aujourd'hui.
+  - target: Nu merg acasă.
+    translation: Je ne vais pas à la maison.
 pronunciation:
   - grapheme: u
     simple: comme « ou » dans « loup »

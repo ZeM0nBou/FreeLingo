@@ -1,6 +1,7 @@
 <script lang="ts">
-  /** Accueil : profil, révisions du jour, liste des règles avec la maîtrise de chacune. */
-  import type { Rule } from '../lib/content/types';
+  /** Accueil : cours, profil, révisions du jour, liste des règles avec la maîtrise de chacune. */
+  import type { CoursesIndex, Rule } from '../lib/content/types';
+  import { course } from '../lib/course.svelte';
   import type { RuleMastery } from '../lib/progress';
   import type { RuleStats } from '../lib/stats';
   import RuleProgress from './RuleProgress.svelte';
@@ -20,6 +21,8 @@
     onStats,
     onProfiles,
     onBackup,
+    courses = [],
+    onCourse = () => {},
   }: {
     rules: Rule[];
     mastery: Map<string, RuleMastery>;
@@ -34,6 +37,9 @@
     onStats: () => void;
     onProfiles: () => void;
     onBackup: () => void;
+    /** Cours publiés ; le choix n'apparaît que s'il y en a plusieurs. */
+    courses?: CoursesIndex['courses'];
+    onCourse?: (language: string) => void;
   } = $props();
 
   const known = $derived(new Set(rules.map((r) => r.id)));
@@ -58,7 +64,7 @@
 </script>
 
 <div class="haut">
-  <h1 class="titre">Grammaire roumaine</h1>
+  <h1 class="titre">Grammaire · {course.name}</h1>
   <nav class="icones" aria-label="Menu">
     <button type="button" class="icone" onclick={onStats} aria-label="Statistiques" title="Statistiques">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
@@ -72,6 +78,21 @@
   </nav>
 </div>
 <p class="muted profil-actuel">Profil : {profileName}</p>
+
+{#if courses.length > 1}
+  <div class="filtres" role="group" aria-label="Langue apprise">
+    <span class="muted">Langue :</span>
+    {#each courses as c (c.language)}
+      <button
+        type="button"
+        class="filtre"
+        class:actif={c.language === course.language}
+        aria-pressed={c.language === course.language}
+        onclick={() => c.language !== course.language && onCourse(c.language)}>{c.name}</button
+      >
+    {/each}
+  </div>
+{/if}
 
 {#if showReminder}
   <p class="rappel">
