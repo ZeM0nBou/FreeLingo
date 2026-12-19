@@ -68,3 +68,13 @@ def test_variantes_derivees():
     assert a.derived_variants("Casa este mare.") == ["Casa este mare.", "Casa e mare."]
     assert a.derived_variants("Eu lucrez.") == ["Eu lucrez.", "Lucrez."]
     assert a.derived_variants("Mama nu este acasă.") == ["Mama nu este acasă.", "Mama nu e acasă."]
+
+
+def test_formes_contractees_et_pleines():
+    import add_exercises as ae
+    assert "Nu am văzut filmul." in ae.derived_variants("N-am văzut filmul.")
+    assert "N-am văzut filmul." in ae.derived_variants("Nu am văzut filmul.")
+    assert "Nu îl găsesc." in ae.derived_variants("Nu-l găsesc.")
+    assert "Vreau să-l văd." in ae.derived_variants("Vreau să îl văd.")
+    # « nu » suivi d'un autre mot ne change pas
+    assert ae.derived_variants("Nu merg.") == ["Nu merg."]

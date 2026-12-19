@@ -189,6 +189,13 @@ Un nom est disponible dès R01 sous sa forme simple ; l'article défini n'est pe
 
 Dans l'appli, les phrases à trou et les choix multiples affichent leur sens en français : sans lui, *Vreau să ___* accepterait plusieurs personnes.
 
+### Leçons R06 à R09 dans le pipeline
+- Mots à trait d'union (*n-am*, *l-am*, *văzut-o*, *nu-l*, *să-l*) : le dictionnaire rospell contrôle le mot entier, puis chaque partie est rattachée à son mot de base. Les formes élidées sont des formes du vocabulaire (`elid` : *n* pour *nu*, *l* pour *îl*, *m*, *v*, *i*).
+- Nouvelles clés de formes : `part` (participe, R07), `aux.3sg` / `aux.1pl` / `aux.2pl` (*a*, *am*, *ați*, R07), `fut.*` (*voi, vei, va…*, formes de *a vrea*, R08), `acc` et `elid` pour les pronoms compléments (R09), `gen` pour *lui* et *lor*.
+- Détecteurs : possessif après un nom à l'article défini (R06), auxiliaire + participe (R07), *o să* + verbe ou *voi…* + infinitif (R08), pronom complément devant le verbe ou *o* après le participe (R09).
+- Contrôles ajoutés : possessif mal placé (*mea mama*, *mamă mea*), *o* avant l'auxiliaire (*o am văzut*), *casa ei* n'est pas un sujet, *voi merge* (futur) n'est pas « vous ». Les accords ne tiennent compte que des mots déjà enseignés, et chaque phrase d'un exercice est contrôlée à part.
+- `add_exercises.py` ajoute d'office les formes pleines et contractées (*n-am* / *nu am*, *nu-l* / *nu îl*, *să-l* / *să îl*).
+
 ### Ce que vérifie `validate.py`
 Structure (schémas, ids, registre, ș/ț), vocabulaire autorisé et disponible à la règle, cohérence de l'exercice (trou, étiquettes, bon choix unique), règle visée présente, accords simples (*un*/*o* et genre, adjectif et nom, sujet et verbe, verbe après *să*), doublons, `diacritics_strict`, lexique, contre-traduction. Les accords sont contrôlés par des règles simples : ils repèrent les erreurs grossières, pas toutes les fautes. La relecture (sous-agent puis humaine) reste nécessaire.
 

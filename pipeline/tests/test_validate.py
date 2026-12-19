@@ -383,3 +383,105 @@ def test_adjectif_apres_pronom():
 
 def test_adjectif_apres_coordination_non_verifie():
     assert check("Câinele și casa sunt obosiți.") == []
+
+
+# --------------------------------------------------------------------------- leçons R06 à R09
+
+def real_vocab():
+    content = v.load_content(ROOT / "content")
+    return v.Vocabulary(content["words"], {r["id"]: r["order"] for r in content["rules"]})
+
+
+def check_real(sentence, order=9):
+    rep = v.ExerciseReport("x")
+    v.check_agreement(sentence, real_vocab(), rep, order)
+    return [i.message for i in rep.issues]
+
+
+def detect(rule_id, sentence, order=9):
+    vocab = real_vocab()
+    toks = v.subtokens(sentence)
+    return v.detect_rule(rule_id, [vocab.analyses(t, order) or vocab.analyses(t) for t in toks], toks)
+
+
+def test_mots_a_trait_d_union_coupes():
+    assert v.subtokens("N-am văzut-o.") == ["n", "am", "văzut", "o"]
+    assert v.tokens("N-am văzut-o.") == ["n-am", "văzut-o"]
+
+
+def test_possessifs_justes():
+    for s in ("Mama mea este acasă.", "Copiii mei dorm.", "Telefoanele mele sunt noi.", "Casa ei este mare.",
+              "Prietenii noștri vin mâine.", "Unde sunt cheile tale?"):
+        assert check_real(s) == [], s
+        assert detect("R06", s), s
+
+
+def test_possessifs_faux():
+    assert any("meu" in m and "accord" in m for m in check_real("Mama meu este acasă."))
+    assert any("possessif" in m for m in check_real("Mea mama este acasă."))
+    assert any("possessif" in m for m in check_real("Mamă mea este acasă."))
+    assert any("mei" in m or "meu" in m for m in check_real("Copiii meu dorm."))
+
+
+def test_casa_ei_n_est_pas_un_sujet():
+    # « ei » après un nom défini est un possessif : pas d'accord sujet-verbe ni d'adjectif au pluriel
+    assert check_real("Casa ei este mare.") == []
+    assert check_real("Ei sunt acasă.") == []
+
+
+def test_passe_compose_juste():
+    for s in ("Ieri am lucrat mult.", "Ea a venit acasă.", "Noi am mâncat.", "Voi ați fost la bunici?",
+              "N-am văzut filmul.", "Copiii au mâncat tot."):
+        assert check_real(s) == [], s
+        assert detect("R07", s), s
+
+
+def test_passe_compose_faux():
+    assert not detect("R07", "Sunt mers acasă.")
+    assert not detect("R07", "El are lucrat.")
+    assert not detect("R07", "Noi avem mâncat.")
+    assert any("conjugaison" in m for m in check_real("Ea am venit."))
+
+
+def test_futur_juste():
+    for s in ("Mâine o să plouă.", "Copiii o să doarmă la bunica.", "Vom vorbi mâine.", "Voi merge mâine.",
+              "El va veni diseară."):
+        assert check_real(s) == [], s
+        assert detect("R08", s), s
+
+
+def test_futur_faux():
+    assert any("subjonctif" in m for m in check_real("El o să merge."))
+    assert any("subjonctif" in m for m in check_real("O să sunt acasă."))
+    assert not detect("R08", "Voi să merg.")
+
+
+def test_pronoms_complements_justes():
+    for s in ("Te sun mâine.", "O văd pe mama.", "Nu-l găsesc.", "L-am văzut ieri.", "Am văzut-o ieri.",
+              "Vreau să te văd.", "Vreau să-l văd.", "El ne ajută mult."):
+        assert check_real(s) == [], s
+        assert detect("R09", s), s
+
+
+def test_pronoms_complements_faux():
+    assert not detect("R09", "Iubesc te.")
+    assert any("après le participe" in m for m in check_real("O am văzut."))
+    # « o » article ou futur n'est pas un pronom complément
+    assert not detect("R09", "Am o casă.")
+    assert not detect("R09", "O să plouă.")
+
+
+def test_forme_elidee_pas_avant_sa_regle():
+    vocab = real_vocab()
+    assert not vocab.analyses("l", 8) and vocab.analyses("l", 9)
+    assert not vocab.analyses("văzut", 6) and vocab.analyses("văzut", 7)
+
+
+def test_phrases_separees_controlees_a_part():
+    assert check_real("Mama? Am văzut-o ieri.") == []
+    assert any("conjugaison" in m for m in check_real("Mama am venit."))
+
+
+def test_trou_controle_dans_sa_phrase():
+    ex = {"type": "phrase_a_trou", "ro": "Sora ta este acasă.", "prompt": "Sora ___ este acasă.", "accepted_answers": ["ta"]}
+    assert v.romanian_sentences(ex) == ["Sora ta este acasă.", "Sora ta este acasă."]

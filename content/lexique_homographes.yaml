@@ -33,3 +33,9 @@
 - {forme: dormiți, mot: dormi, table: dormit, raison: "vous dormez ; aussi pluriel du participe dormit"}
 - {forme: lucrați, mot: lucra, table: lucrat, raison: "vous travaillez ; aussi pluriel du participe lucrat"}
 - {forme: munciți, mot: munci, table: muncit, raison: "vous travaillez ; aussi pluriel du participe muncit"}
+- {forme: chei, mot: cheie, table: chel, raison: "des clés, pluriel de cheie ; aussi pluriel de chel (chauve)"}
+- {forme: soții, mot: soț, table: soție, raison: "les maris (soți + -i) ; aussi pluriel de soție (épouses)"}
+- {forme: luați, mot: lua, table: luat, raison: "vous prenez ; aussi pluriel du participe luat"}
+- {forme: vizitați, mot: vizita, table: vizitat, raison: "vous visitez ; aussi pluriel du participe vizitat"}
+- {forme: jucați, mot: juca, table: jucat, raison: "vous jouez ; aussi pluriel du participe jucat"}
+- {forme: sunați, mot: suna, table: sunat, raison: "vous appelez ; aussi pluriel du participe sunat"}

@@ -54,7 +54,14 @@ PRONOUNS = {
 }
 # Formes qui supposent une règle déjà vue, même si le mot est connu avant :
 # l'article défini (R02), le pluriel (R03 : un scaun, două scaune), le subjonctif (R05).
-FORM_MIN_RULE = (("sg.def", "R02"), ("pl.", "R03"), ("m.pl", "R03"), ("f.pl", "R03"), ("subj.", "R05"))
+FORM_MIN_RULE = (("sg.def", "R02"), ("pl.", "R03"), ("m.pl", "R03"), ("f.pl", "R03"), ("subj.", "R05"),
+                 ("part", "R07"), ("aux.", "R07"), ("elid", "R07"), ("fut.", "R08"))
+# Possessifs (R06) : adjectifs placés après un nom à l'article défini.
+POSSESSIVE_LEMMAS = {"meu", "tău", "nostru", "vostru"}
+# « lui, ei, lor » après un nom à l'article défini : possessifs de la 3e personne (casa ei), pas des sujets.
+GENITIVE_PRONOUNS = {"lui", "ei", "lor"}
+# Pronoms compléments (R09), formes pleines et élidées (l-am, nu-l, m-ai…).
+CLITICS = {"mă", "m", "te", "îl", "l", "o", "ne", "vă", "v", "îi", "i", "le"}
 # Genre et nombre attendus d'un adjectif après un pronom sujet (None : les deux genres possibles).
 PRONOUN_AGREEMENT = {"el": {"m.sg"}, "ea": {"f.sg"}, "ei": {"m.pl"}, "ele": {"f.pl"},
                      "eu": {"m.sg", "f.sg"}, "tu": {"m.sg", "f.sg"}, "noi": {"m.pl", "f.pl"}, "voi": {"m.pl", "f.pl"}}
@@ -84,6 +91,11 @@ def tokens(sentence: str) -> list[str]:
     return out
 
 
+def subtokens(sentence: str) -> list[str]:
+    """Comme tokens(), mais les mots à trait d'union sont coupés : « n-am » → n, am ; « văzut-o » → văzut, o."""
+    return [p for t in tokens(sentence) for p in t.split("-") if p]
+
+
 def canonical(sentence: str) -> str:
     return " ".join(tokens(sentence))
 
@@ -107,7 +119,7 @@ class Analysis:
 
     @property
     def person(self) -> str | None:
-        m = re.match(r"(?:pres|subj)\.(\d(?:sg|pl))", self.key)
+        m = re.match(r"(?:pres|subj|aux|fut)\.(\d(?:sg|pl))", self.key)
         return m.group(1) if m else None
 
 
@@ -121,6 +133,7 @@ def form_tokens(form: str, category: str) -> list[str]:
 class Vocabulary:
     def __init__(self, words: list[dict], rule_order: dict[str, int]):
         self.words = {w["id"]: w for w in words}
+        _LEMMAS.update({w["id"]: w["lemma"] for w in words})
         self.rule_order = rule_order
         self.index: dict[str, list[Analysis]] = defaultdict(list)
         for w in words:
@@ -182,14 +195,19 @@ def romanian_sentences(ex: dict) -> list[str]:
     """Phrases roumaines à contrôler : la phrase de référence et les réponses roumaines acceptées."""
     out = [ex["ro"]]
     if ex["type"] in RO_ANSWER_TYPES:
-        out += ex["accepted_answers"]
+        prompt = ex.get("prompt") or ""
+        if ex["type"] in ("phrase_a_trou", "choix_multiple") and "___" in prompt:
+            # un trou se contrôle dans sa phrase : « meu » seul n'a pas de nom devant lui
+            out += [prompt.replace("___", a, 1) for a in ex["accepted_answers"]]
+        else:
+            out += ex["accepted_answers"]
     return out
 
 
 def check_vocabulary(ex: dict, vocab: Vocabulary, order: int, rep: ExerciseReport):
     seen = set()
     for sentence in romanian_sentences(ex):
-        for t in tokens(sentence):
+        for t in subtokens(sentence):
             if t in seen:
                 continue
             seen.add(t)
@@ -248,6 +266,21 @@ def detect_rule(rule_id: str, sentence_analyses: list[list[Analysis]], toks: lis
         return any(a.category == "nom" and a.gender == "n" for a in flat)
     if rule_id == "R04":
         return any(a.category == "nom" and a.key.startswith("pl.") for a in flat)
+    if rule_id == "R06":
+        return any(possessive_at(k, toks, sentence_analyses) for k in range(len(toks)))
+    if rule_id == "R07":
+        return any(participle_with_aux(k, sentence_analyses) for k in range(len(toks)))
+    if rule_id == "R08":
+        for k, t in enumerate(toks):
+            if t == "o" and k + 2 < len(toks) and toks[k + 1] == "să":
+                if any(a.category == "verbe" for a in sentence_analyses[k + 2]):
+                    return True
+            if any(a.key.startswith("fut.") for a in sentence_analyses[k]) and k + 1 < len(toks):
+                if any(a.key == "inf" for a in sentence_analyses[k + 1]):
+                    return True
+        return False
+    if rule_id == "R09":
+        return any(clitic_at(k, toks, sentence_analyses) for k in range(len(toks)))
     if rule_id == "R05":
         for i, t in enumerate(toks[:-1]):
             if t == "să":
@@ -256,6 +289,46 @@ def detect_rule(rule_id: str, sentence_analyses: list[list[Analysis]], toks: lis
                     return True
         return False
     return None
+
+
+def is_verb(group: list[Analysis]) -> bool:
+    return any(a.category == "verbe" for a in group)
+
+
+def is_aux(group: list[Analysis]) -> bool:
+    """Auxiliaire du passé composé : am, ai, a, am, ați, au (et non are, avem, aveți)."""
+    return any(a.word_id == "W0010" and (a.key.startswith("aux.") or a.key in ("pres.1sg", "pres.2sg", "pres.3pl"))
+               for a in group)
+
+
+def participle_with_aux(k: int, groups: list[list[Analysis]]) -> bool:
+    """Participe précédé de l'auxiliaire (am mâncat, l-am văzut, n-am văzut)."""
+    return any(a.key == "part" for a in groups[k]) and k > 0 and is_aux(groups[k - 1])
+
+
+def possessive_at(k: int, toks: list[str], groups: list[list[Analysis]]) -> bool:
+    """Possessif placé après un nom à l'article défini (mama mea, casa ei)."""
+    if k == 0 or not any(a.category == "nom" and a.key.endswith(".def") for a in groups[k - 1]):
+        return False
+    if toks[k] in GENITIVE_PRONOUNS:
+        return True
+    return any(a.category == "adjectif" and form_lemma(a) in POSSESSIVE_LEMMAS for a in groups[k])
+
+
+_LEMMAS: dict[str, str] = {}
+
+
+def form_lemma(a: Analysis) -> str:
+    return _LEMMAS.get(a.word_id, "")
+
+
+def clitic_at(k: int, toks: list[str], groups: list[list[Analysis]]) -> bool:
+    """Pronom complément devant un verbe (te văd, l-am văzut, să-l văd) ou « o » après le participe (văzut-o)."""
+    if toks[k] not in CLITICS or not any(a.category == "pronom" for a in groups[k]):
+        return False
+    if k + 1 < len(toks) and is_verb(groups[k + 1]) and toks[k + 1] != "să":
+        return True
+    return toks[k] == "o" and k > 0 and any(a.key == "part" for a in groups[k - 1])
 
 
 def subjunctive_ok(group: list[Analysis], vocab: Vocabulary) -> bool:
@@ -275,9 +348,21 @@ ADJ_KEY = {("m", "sg"): "m.sg", ("n", "sg"): "m.sg", ("f", "sg"): "f.sg",
            ("m", "pl"): "m.pl", ("n", "pl"): "f.pl", ("f", "pl"): "f.pl"}
 
 
-def check_agreement(sentence: str, vocab: Vocabulary, rep: ExerciseReport):
-    toks = tokens(sentence)
-    groups = [vocab.analyses(t) for t in toks]
+def check_agreement(sentence: str, vocab: Vocabulary, rep: ExerciseReport, order: int | None = None):
+    """Accords simples. Seuls comptent les mots et formes déjà enseignés à cette règle (order).
+
+    Chaque phrase est contrôlée à part : dans « Mama? Am văzut-o. », mama n'est pas le sujet de am."""
+    parts = [p for p in re.split(r"(?<=[.?!…])\s+", sentence) if p.strip()]
+    if len(parts) > 1:
+        for p in parts:
+            check_agreement(p, vocab, rep, order)
+        return
+    toks = subtokens(sentence)
+    groups = [vocab.analyses(t, order) or vocab.analyses(t) for t in toks]
+    # « lui, ei, lor » juste après un nom défini : possessifs, pas des pronoms sujets
+    genitive = {k for k, t in enumerate(toks)
+                if t in GENITIVE_PRONOUNS and k > 0 and any(a.category == "nom" and a.key.endswith(".def") for a in groups[k - 1])}
+    subject = {k for k, t in enumerate(toks) if t in PRONOUNS and k not in genitive}
     nouns = [[a for a in g if a.category == "nom"] for g in groups]
     verbs = [[a for a in g if a.category == "verbe"] for g in groups]
 
@@ -298,7 +383,11 @@ def check_agreement(sentence: str, vocab: Vocabulary, rep: ExerciseReport):
         # adjectif : s'accorde avec le dernier nom (ou pronom sujet) qui précède
         adjs = [a for a in groups[i] if a.category == "adjectif"]
         if adjs and not nouns[i] and t not in PRONOUNS:
-            j = next((k for k in range(i - 1, -1, -1) if nouns[k] or toks[k] in PRONOUNS), None)
+            # possessif : après un nom à l'article défini
+            if any(form_lemma(a) in POSSESSIVE_LEMMAS for a in adjs):
+                if i == 0 or not any(a.category == "nom" and a.key.endswith(".def") for a in groups[i - 1]):
+                    rep.add("erreur", f"possessif : « {t} » se place après un nom à l'article défini (mama mea)")
+            j = next((k for k in range(i - 1, -1, -1) if nouns[k] or k in subject), None)
             if j is not None and "și" not in toks[max(0, j - 3):i]:  # « X și Y » : accord avec les deux, non vérifié
                 if nouns[j]:
                     wanted = {ADJ_KEY.get((a.gender, a.number)) for a in nouns[j]}
@@ -313,7 +402,10 @@ def check_agreement(sentence: str, vocab: Vocabulary, rep: ExerciseReport):
             if not persons:
                 continue
             prev_tok = toks[i - 1]
-            if prev_tok in PRONOUNS:
+            # futur soutenu : « voi merge » (j'irai), l'infinitif ne s'accorde pas avec « voi »
+            if any(a.key == "inf" for a in verbs[i]) and any(a.key.startswith("fut.") for a in groups[i - 1]):
+                continue
+            if i - 1 in subject:
                 if not persons & PRONOUNS[prev_tok]:
                     rep.add("erreur", f"conjugaison : « {prev_tok} {t} » (le verbe ne va pas avec le pronom)")
             elif nouns[i - 1] and (i == 1 or toks[i - 2] in ("un", "o")):
@@ -323,9 +415,15 @@ def check_agreement(sentence: str, vocab: Vocabulary, rep: ExerciseReport):
                 if not persons & expected:
                     rep.add("erreur", f"conjugaison : « {toks[i - 1]} {t} » (un nom sujet demande la 3e personne)")
 
-        # să + verbe
+        # « o » complément avant l'auxiliaire : « o am văzut » → « am văzut-o »
+        if t == "o" and i + 2 < len(toks) and is_aux(groups[i + 1]) and any(a.key == "part" for a in groups[i + 2]):
+            rep.add("erreur", "pronom : au passé composé, « o » se place après le participe (am văzut-o)")
+
+        # să + verbe (les pronoms compléments peuvent s'intercaler : să-l văd, să nu te văd)
         if t == "să" and i + 1 < len(toks):
-            j = i + 2 if toks[i + 1] == "nu" and i + 2 < len(toks) else i + 1
+            j = i + 1
+            while j < len(toks) - 1 and (toks[j] in ("nu", "n") or toks[j] in CLITICS):
+                j += 1
             if verbs[j] and not subjunctive_ok(groups[j], vocab):
                 rep.add("erreur", f"conjugaison : après « să », « {toks[j]} » doit être au subjonctif")
 
@@ -346,7 +444,7 @@ def needs_strict(ex: dict, vocab: Vocabulary) -> bool:
                 if vocab.form_order(key) <= order:
                     forms.update(form_tokens(f, w["category"]))
     for ans in ex["accepted_answers"]:
-        for t in tokens(ans):
+        for t in subtokens(ans):
             # seul l'oubli d'un signe pose problème (casă tapé « casa ») : un signe en trop est déjà refusé
             if t == strip_diacritics(t):
                 continue
@@ -363,9 +461,9 @@ def check_exercise(ex: dict, vocab: Vocabulary, rule_ids: set[str]) -> ExerciseR
     check_vocabulary(ex, vocab, order, rep)
     check_consistency(ex, rep)
     for s in romanian_sentences(ex):
-        check_agreement(s, vocab, rep)
-    toks = tokens(ex["ro"])
-    found = detect_rule(ex["rule_id"], [vocab.analyses(t) for t in toks], toks)
+        check_agreement(s, vocab, rep, order)
+    toks = subtokens(ex["ro"])
+    found = detect_rule(ex["rule_id"], [vocab.analyses(t, order) or vocab.analyses(t) for t in toks], toks)
     if found is False:
         rep.add("erreur", f"la règle visée ({ex['rule_id']}) n'apparaît pas dans « {ex['ro']} »")
     elif found is None:
@@ -417,11 +515,13 @@ def check_lexicon(exercises: list[dict], vocab: Vocabulary, lexicon, reports: di
     for ex in exercises:
         rep = reports[ex["id"]]
         notes = []
-        for t in sorted({t for s in romanian_sentences(ex) for t in tokens(s)}):
-            c = lexicon.check(t)
-            if not c.exists:
+        whole = sorted({t for s in romanian_sentences(ex) for t in tokens(s)})
+        for t in whole:
+            if not lexicon.check(t).exists:
                 notes.append(f"« {t} » absent du dictionnaire rospell")
-                continue
+        # rattachement au mot de base, mot par mot (les parties de « l-am văzut-o » sont vérifiées une à une)
+        for t in sorted({p for w in whole if lexicon.check(w).exists for p in w.split("-") if p}):
+            c = lexicon.check(t)
             for a in vocab.analyses(t):
                 if a.category not in LEMMA_CHECKED:
                     continue

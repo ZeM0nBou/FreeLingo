@@ -1,0 +1,675 @@
+# Exercices de la règle R08.
+- id: E00300
+  rule_id: R08
+  word_ids: [W0116, W0022, W0129, W0154]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Mâine o să plouă.
+  fr: Demain, il va pleuvoir.
+  accepted_answers: [Mâine o să plouă., O să plouă mâine., Mâine va ploua., Va ploua mâine.]
+  explanation: 'À l''oral : o să + subjonctif (plouă). Dans un registre soutenu : va ploua.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+    notes:
+    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
+  diacritics_strict: true
+- id: E00301
+  rule_id: R08
+  word_ids: [W0022, W0129, W0076, W0114, W0166, W0155]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: O să vin la tine diseară.
+  fr: Je viendrai chez toi ce soir.
+  accepted_answers: [O să vin la tine diseară., Diseară o să vin la tine., Voi veni la tine diseară., Veni la tine diseară., Diseară voi veni la tine., Eu o să vin la tine diseară., Eu voi veni la tine
+      diseară.]
+  explanation: 'O să + vin : pour eu, la forme après să est celle du présent.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00302
+  rule_id: R08
+  word_ids: [W0032, W0022, W0129, W0006, W0114, W0028]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Copiii o să doarmă la bunica.
+  fr: Les enfants vont dormir chez grand-mère.
+  accepted_answers: [Copiii o să doarmă la bunica., Copiii vor dormi la bunica.]
+  explanation: '3e personne : o să doarmă (subjonctif de a dormi). Soutenu : vor dormi.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00303
+  rule_id: R08
+  word_ids: [W0073, W0079, W0116]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Vom vorbi mâine.
+  fr: Nous parlerons demain.
+  accepted_answers: [Vom vorbi mâine., O să vorbim mâine., Mâine o să vorbim., Mâine vom vorbi., Noi vom vorbi mâine., Noi o să vorbim mâine.]
+  explanation: 'Soutenu : vom + infinitif sans a. À l''oral : o să vorbim.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00304
+  rule_id: R08
+  word_ids: [W0109, W0022, W0129, W0011, W0157]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: N-o să fie greu.
+  fr: Ce ne sera pas difficile.
+  accepted_answers: [N-o să fie greu., Nu o să fie greu., Nu va fi greu.]
+  explanation: 'O să fie : a fi prend sa forme de subjonctif (fie). La négation se place devant : nu o să, souvent n-o să.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00305
+  rule_id: R08
+  word_ids: [W0009, W0022, W0129, W0080, W0045]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Mama o să gătească o supă.
+  fr: Maman va cuisiner une soupe.
+  accepted_answers: [Mama o să gătească o supă., Mama va găti o supă., Mama o să facă o supă., Mama va face o supă.]
+  explanation: 'O să gătească : subjonctif de a găti à la 3e personne.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+    notes:
+    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
+  diacritics_strict: true
+- id: E00306
+  rule_id: R08
+  word_ids: [W0022, W0129, W0011, W0139, W0013, W0116]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: O să fiu acasă mâine.
+  fr: Je serai à la maison demain.
+  accepted_answers: [O să fiu acasă mâine., Mâine o să fiu acasă., Voi fi acasă mâine., Fi acasă mâine., Mâine voi fi acasă., Eu o să fiu acasă mâine., Eu voi fi acasă mâine.]
+  explanation: Après o să, a fi devient fiu (je).
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00307
+  rule_id: R08
+  word_ids: [W0124, W0022, W0129, W0075, W0116]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Ce o să faci mâine?
+  fr: Qu'est-ce que tu vas faire demain ?
+  accepted_answers: ['Ce o să faci mâine?', 'Ce vei face mâine?', 'Mâine ce o să faci?', 'Tu ce o să faci mâine?']
+  explanation: 'O să faci : pour tu, même forme qu''au présent.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00308
+  rule_id: R08
+  word_ids: [W0106, W0022, W0129, W0076, W0156]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Ei o să vină poimâine.
+  fr: Ils viendront après-demain.
+  accepted_answers: [Ei o să vină poimâine., O să vină poimâine., Ei vor veni poimâine., Vor veni poimâine., Poimâine o să vină., Poimâine vor veni.]
+  explanation: '3e personne : o să vină (subjonctif de a veni).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00309
+  rule_id: R08
+  word_ids: [W0022, W0129, W0010, W0049, W0018]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: O să avem o mașină nouă.
+  fr: Nous aurons une voiture neuve.
+  accepted_answers: [O să avem o mașină nouă., Vom avea o mașină nouă., Noi o să avem o mașină nouă., Noi vom avea o mașină nouă.]
+  explanation: 'Après o să, a avea avec noi : avem.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+    notes:
+    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
+  diacritics_strict: true
+- id: E00310
+  rule_id: R08
+  word_ids: [W0027, W0022, W0129, W0076, W0155]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Bunicii o să vină diseară.
+  fr: Les grands-parents vont venir ce soir.
+  accepted_answers: [Bunicii o să vină diseară., Bunicii vor veni diseară., Diseară o să vină bunicii., Diseară vin bunicii.]
+  explanation: 'O să vină : même forme au singulier et au pluriel à la 3e personne.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00311
+  rule_id: R08
+  word_ids: [W0022, W0129, W0015, W0013]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: O să lucrez acasă.
+  fr: Je vais travailler à la maison.
+  accepted_answers: [O să lucrez acasă., Voi lucra acasă., Lucra acasă., Eu o să lucrez acasă., Eu voi lucra acasă., O să muncesc acasă., Voi munci acasă., Munci acasă.]
+  explanation: 'O să lucrez : pour eu, même forme qu''au présent.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00312
+  rule_id: R08
+  word_ids: [W0116, W0073, W0011, W0089]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Mâine va fi frumos.
+  fr: Demain, il fera beau.
+  accepted_answers: ['Demain, il fera beau.', Il fera beau demain., 'Demain, il va faire beau.', Il va faire beau demain.]
+  explanation: 'Va fi : futur soutenu de a fi (va + infinitif sans a).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00313
+  rule_id: R08
+  word_ids: [W0022, W0129, W0003, W0004, W0155]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: O să citesc cartea diseară.
+  fr: Je vais lire le livre ce soir.
+  accepted_answers: [Je vais lire le livre ce soir., Je lirai le livre ce soir., 'Ce soir, je vais lire le livre.', 'Ce soir, je lirai le livre.']
+  explanation: 'O să citesc : futur oral, je (eu).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00314
+  rule_id: R08
+  word_ids: [W0073, W0083, W0116]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Vor pleca mâine.
+  fr: Ils partiront demain.
+  accepted_answers: [Ils partiront demain., Elles partiront demain., Ils vont partir demain., Elles vont partir demain.]
+  explanation: 'Vor pleca : futur soutenu, 3e personne du pluriel.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00315
+  rule_id: R08
+  word_ids: [W0109, W0022, W0129, W0154, W0115]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Nu o să plouă azi.
+  fr: Il ne pleuvra pas aujourd'hui.
+  accepted_answers: [Il ne pleuvra pas aujourd'hui., Il ne va pas pleuvoir aujourd'hui.]
+  explanation: La négation nu se place devant o să.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00316
+  rule_id: R08
+  word_ids: [W0032, W0022, W0129, W0068, W0114, W0042]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Copilul o să meargă la școală.
+  fr: L'enfant ira à l'école.
+  accepted_answers: [L'enfant ira à l'école., L'enfant va aller à l'école.]
+  explanation: 'O să meargă : 3e personne, subjonctif de a merge.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00317
+  rule_id: R08
+  word_ids: [W0073, W0076, W0114, W0018, W0104]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Vei veni la noi?
+  fr: Tu viendras chez nous ?
+  accepted_answers: ['Tu viendras chez nous ?', 'Tu vas venir chez nous ?', 'Viendras-tu chez nous ?']
+  explanation: 'Vei veni : futur soutenu, 2e personne du singulier.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00318
+  rule_id: R08
+  word_ids: [W0022, W0129, W0011, W0013, W0155]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: O să fim acasă diseară.
+  fr: Nous serons à la maison ce soir.
+  accepted_answers: [Nous serons à la maison ce soir., 'Ce soir, nous serons à la maison.', Nous allons être à la maison ce soir.]
+  explanation: 'O să fim : a fi au subjonctif, nous.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00319
+  rule_id: R08
+  word_ids: [W0031, W0133, W0022, W0129, W0084, W0024]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Sora mea o să cumpere pâine.
+  fr: Ma sœur va acheter du pain.
+  accepted_answers: [Ma sœur va acheter du pain., Ma sœur achètera du pain.]
+  explanation: 'O să cumpere : 3e personne, subjonctif de a cumpăra.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00320
+  rule_id: R08
+  word_ids: [W0116, W0022, W0129, W0068, W0114, W0027, W0028]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Demain, nous irons chez les grands-parents ».
+  ro: Mâine o să mergem la bunici.
+  fr: Demain, nous irons chez les grands-parents.
+  tokens: [Mâine, o, să, mergem, la, bunici]
+  accepted_answers: [Mâine o să mergem la bunici., O să mergem mâine la bunici.]
+  explanation: 'O să mergem : o ne change pas, le verbe prend la forme après să.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00321
+  rule_id: R08
+  word_ids: [W0014, W0022, W0129, W0076, W0155]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Papa va venir ce soir ».
+  ro: Tata o să vină diseară.
+  fr: Papa va venir ce soir.
+  tokens: [Tata, o, să, vină, diseară]
+  accepted_answers: [Tata o să vină diseară.]
+  explanation: 'O să vină : 3e personne de a veni.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00322
+  rule_id: R08
+  word_ids: [W0073, W0070, W0013]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Nous mangerons à la maison ».
+  ro: Vom mânca acasă.
+  fr: Nous mangerons à la maison.
+  tokens: [Vom, mânca, acasă]
+  accepted_answers: [Vom mânca acasă.]
+  explanation: 'Vom + infinitif sans a : vom mânca.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00323
+  rule_id: R08
+  word_ids: [W0103, W0022, W0129, W0011, W0094]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Elle sera heureuse ».
+  ro: Ea o să fie fericită.
+  fr: Elle sera heureuse.
+  tokens: [Ea, o, să, fie, fericită]
+  accepted_answers: [Ea o să fie fericită.]
+  explanation: 'O să fie : a fi au subjonctif.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00324
+  rule_id: R08
+  word_ids: [W0109, W0022, W0129, W0154, W0116]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Il ne pleuvra pas demain ».
+  ro: Nu o să plouă mâine.
+  fr: Il ne pleuvra pas demain.
+  tokens: [Nu, o, să, plouă, mâine]
+  accepted_answers: [Nu o să plouă mâine., Mâine nu o să plouă.]
+  explanation: La négation nu se place devant o să.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+    notes:
+    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
+  diacritics_strict: true
+- id: E00325
+  rule_id: R08
+  word_ids: [W0032, W0073, W0085, W0121]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Les enfants apprendront beaucoup ».
+  ro: Copiii vor învăța mult.
+  fr: Les enfants apprendront beaucoup.
+  tokens: [Copiii, vor, învăța, mult]
+  accepted_answers: [Copiii vor învăța mult.]
+  explanation: 'Vor + infinitif sans a : vor învăța.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+    notes:
+    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
+  diacritics_strict: true
+- id: E00326
+  rule_id: R08
+  word_ids: [W0102, W0022, W0129, W0068, W0013]
+  type: phrase_a_trou
+  instruction: Complète avec a merge (aller).
+  ro: El o să meargă acasă.
+  fr: Il va aller à la maison.
+  prompt: El o să ___ acasă.
+  accepted_answers: [meargă]
+  explanation: 'Après o să, à la 3e personne : meargă (et non merge).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00327
+  rule_id: R08
+  word_ids: [W0022, W0129, W0011, W0139, W0013, W0155]
+  type: phrase_a_trou
+  instruction: Complète avec a fi (être).
+  ro: O să fiu acasă diseară.
+  fr: Je serai à la maison ce soir.
+  prompt: O să ___ acasă diseară.
+  accepted_answers: [fiu]
+  explanation: Après o să, a fi devient fiu pour « je ».
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00328
+  rule_id: R08
+  word_ids: [W0018, W0104, W0073, W0079, W0116]
+  type: phrase_a_trou
+  instruction: Complète avec l'auxiliaire du futur.
+  ro: Noi vom vorbi mâine.
+  fr: Nous parlerons demain.
+  prompt: Noi ___ vorbi mâine.
+  accepted_answers: [vom]
+  explanation: 'Pour « nous » : vom + infinitif.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00329
+  rule_id: R08
+  word_ids: [W0106, W0073, W0076, W0156]
+  type: phrase_a_trou
+  instruction: Complète avec l'auxiliaire du futur.
+  ro: Ei vor veni poimâine.
+  fr: Ils viendront après-demain.
+  prompt: Ei ___ veni poimâine.
+  accepted_answers: [vor]
+  explanation: 'Pour « ils » : vor + infinitif.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00330
+  rule_id: R08
+  word_ids: [W0009, W0022, W0129, W0080, W0045]
+  type: phrase_a_trou
+  instruction: Complète avec a găti (cuisiner).
+  ro: Mama o să gătească o supă.
+  fr: Maman va cuisiner une soupe.
+  prompt: Mama o să ___ o supă.
+  accepted_answers: [gătească]
+  explanation: 'Après o să, à la 3e personne : gătească.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00331
+  rule_id: R08
+  word_ids: [W0101, W0073, W0076, W0114, W0018, W0104]
+  type: phrase_a_trou
+  instruction: Complète avec l'auxiliaire du futur.
+  ro: Tu vei veni la noi?
+  fr: Tu viendras chez nous ?
+  prompt: Tu ___ veni la noi?
+  accepted_answers: [vei]
+  explanation: 'Pour « tu » : vei + infinitif.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00332
+  rule_id: R08
+  word_ids: [W0102, W0022, W0129, W0068, W0114, W0042]
+  type: choix_multiple
+  instruction: Choisis la bonne forme.
+  ro: El o să meargă la școală.
+  fr: Il ira à l'école.
+  prompt: El o să ___ la școală.
+  choices: [meargă, merg, mergem, merge]
+  accepted_answers: [meargă]
+  explanation: 'Après o să, à la 3e personne : meargă, la forme du subjonctif.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00333
+  rule_id: R08
+  word_ids: [W0022, W0129, W0011, W0094]
+  type: choix_multiple
+  instruction: Choisis la bonne forme de a fi.
+  ro: O să fim fericiți.
+  fr: Nous serons heureux.
+  prompt: O să ___ fericiți.
+  choices: [fim, suntem, sunt, fi]
+  accepted_answers: [fim]
+  explanation: 'Après o să, a fi prend sa forme de subjonctif : fim (nous).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00334
+  rule_id: R08
+  word_ids: [W0116, W0073, W0154]
+  type: choix_multiple
+  instruction: Choisis l'auxiliaire du futur.
+  ro: Mâine va ploua.
+  fr: Demain, il pleuvra.
+  prompt: Mâine ___ ploua.
+  choices: [vei, vor, va, vom]
+  accepted_answers: [va]
+  explanation: '3e personne du singulier : va + infinitif.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00335
+  rule_id: R08
+  word_ids: [W0106, W0073, W0076, W0116]
+  type: choix_multiple
+  instruction: Choisis l'auxiliaire du futur.
+  ro: Ei vor veni mâine.
+  fr: Ils viendront demain.
+  prompt: Ei ___ veni mâine.
+  choices: [vor, vom, vei, va]
+  accepted_answers: [vor]
+  explanation: '3e personne du pluriel : vor.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00336
+  rule_id: R08
+  word_ids: [W0032, W0022, W0129, W0006, W0013]
+  type: choix_multiple
+  instruction: Choisis la bonne forme.
+  ro: Copiii o să doarmă acasă.
+  fr: Les enfants vont dormir à la maison.
+  prompt: Copiii o să ___ acasă.
+  choices: [dormi, dorm, doarme, doarmă]
+  accepted_answers: [doarmă]
+  explanation: 'Après o să, à la 3e personne : doarmă.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00337
+  rule_id: R08
+  word_ids: [W0109, W0022, W0129, W0011, W0157]
+  type: choix_multiple
+  instruction: Choisis la bonne forme de a fi.
+  ro: Nu o să fie greu.
+  fr: Ce ne sera pas difficile.
+  prompt: Nu o să ___ greu.
+  choices: [e, este, fie, fi]
+  accepted_answers: [fie]
+  explanation: Après o să, a fi devient fie à la 3e personne.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00338
+  rule_id: R08
+  word_ids: [W0100, W0022, W0129, W0068, W0013]
+  type: transformation
+  instruction: Mets au futur avec o să.
+  ro: Eu o să merg acasă.
+  fr: Je vais aller à la maison.
+  prompt: Eu merg acasă.
+  accepted_answers: [Eu o să merg acasă., O să merg acasă.]
+  explanation: 'O să + la forme après să : pour eu, comme au présent.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00339
+  rule_id: R08
+  word_ids: [W0102, W0022, W0129, W0003, W0004]
+  type: transformation
+  instruction: Mets au futur avec o să.
+  ro: El o să citească o carte.
+  fr: Il va lire un livre.
+  prompt: El citește o carte.
+  accepted_answers: [El o să citească o carte., O să citească o carte.]
+  explanation: À la 3e personne, citește devient citească après să.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00340
+  rule_id: R08
+  word_ids: [W0018, W0104, W0022, W0129, W0011, W0013]
+  type: transformation
+  instruction: Mets au futur avec o să.
+  ro: Noi o să fim acasă.
+  fr: Nous serons à la maison.
+  prompt: Noi suntem acasă.
+  accepted_answers: [Noi o să fim acasă., O să fim acasă.]
+  explanation: 'A fi après să : fim (et non suntem).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00341
+  rule_id: R08
+  word_ids: [W0103, W0073, W0076, W0116]
+  type: transformation
+  instruction: Mets au futur soutenu (voi, vei, va…).
+  ro: Ea va veni mâine.
+  fr: Elle viendra demain.
+  prompt: Ea vine mâine.
+  accepted_answers: [Ea va veni mâine., Va veni mâine.]
+  explanation: 'Va + infinitif sans a : va veni.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait

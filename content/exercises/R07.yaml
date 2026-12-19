@@ -1,0 +1,693 @@
+# Exercices de la règle R07.
+- id: E00256
+  rule_id: R07
+  word_ids: [W0146, W0010, W0015, W0121]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Ieri am lucrat mult.
+  fr: Hier, j'ai beaucoup travaillé.
+  accepted_answers: [Ieri am lucrat mult., Am lucrat mult ieri., Ieri am muncit mult., Am muncit mult ieri., Eu am lucrat mult ieri., Ieri eu am lucrat mult.]
+  explanation: 'Passé composé : l''auxiliaire am, puis le participe lucrat (a lucra → lucrat).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00257
+  rule_id: R07
+  word_ids: [W0103, W0010, W0076, W0013]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Ea a venit acasă.
+  fr: Elle est venue à la maison.
+  accepted_answers: [Ea a venit acasă., A venit acasă.]
+  explanation: 'Toujours avec a avea : ea a venit (et non « este venită »). Le participe venit ne s''accorde pas.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00258
+  rule_id: R07
+  word_ids: [W0018, W0104, W0010, W0070, W0114, W0028]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Noi am mâncat la bunica.
+  fr: Nous avons mangé chez grand-mère.
+  accepted_answers: [Noi am mâncat la bunica., Am mâncat la bunica.]
+  explanation: Pour « nous », l'auxiliaire est am (et non avem). A mânca → mâncat.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00259
+  rule_id: R07
+  word_ids: [W0032, W0010, W0006, W0122]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Copiii au dormit bine.
+  fr: Les enfants ont bien dormi.
+  accepted_answers: [Copiii au dormit bine.]
+  explanation: Avec un nom pluriel, l'auxiliaire est au. A dormi → dormit.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00260
+  rule_id: R07
+  word_ids: [W0010, W0011, W0114, W0027, W0028]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Ați fost la bunici?
+  fr: Vous êtes allés chez les grands-parents ?
+  accepted_answers: ['Ați fost la bunici?', 'Voi ați fost la bunici?', 'Ați mers la bunici?', 'Voi ați mers la bunici?']
+  explanation: Pour « vous », l'auxiliaire est ați. A fi → fost ; « a fi la » se dit souvent pour « être allé chez ».
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00261
+  rule_id: R07
+  word_ids: [W0010, W0069, W0145]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Am văzut filmul.
+  fr: J'ai vu le film.
+  accepted_answers: [Am văzut filmul., Eu am văzut filmul.]
+  explanation: 'A vedea a un participe irrégulier : văzut.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00262
+  rule_id: R07
+  word_ids: [W0109, W0010, W0071, W0007]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Nu am băut cafea.
+  fr: Je n'ai pas bu de café.
+  accepted_answers: [Nu am băut cafea., N-am băut cafea., Eu nu am băut cafea., Eu n-am băut cafea.]
+  explanation: 'La négation se place devant l''auxiliaire : nu am, souvent contracté en n-am. A bea → băut.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00263
+  rule_id: R07
+  word_ids: [W0014, W0010, W0084, W0024]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Tata a cumpărat pâine.
+  fr: Papa a acheté du pain.
+  accepted_answers: [Tata a cumpărat pâine., Tatăl meu a cumpărat pâine.]
+  explanation: Avec un nom singulier, l'auxiliaire est a (et non are). A cumpăra → cumpărat.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00264
+  rule_id: R07
+  word_ids: [W0028, W0010, W0080, W0022, W0045]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Bunica a gătit o supă.
+  fr: Grand-mère a cuisiné une soupe.
+  accepted_answers: [Bunica a gătit o supă., Bunica a făcut o supă.]
+  explanation: Auxiliaire a, puis le participe gătit (a găti → gătit).
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+    notes:
+    - 'Contrôle : diacritics_strict devrait valoir true (une réponse sans signes se confond avec une autre forme)'
+  diacritics_strict: true
+- id: E00265
+  rule_id: R07
+  word_ids: [W0106, W0010, W0083, W0146]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Ei au plecat ieri.
+  fr: Ils sont partis hier.
+  accepted_answers: [Ei au plecat ieri., Au plecat ieri., Ieri au plecat., Ieri ei au plecat.]
+  explanation: '« Partir » prend « être » en français, mais le roumain utilise toujours a avea : au plecat.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00266
+  rule_id: R07
+  word_ids: [W0023, W0133, W0010, W0003, W0004]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Fratele meu a citit cartea.
+  fr: Mon frère a lu le livre.
+  accepted_answers: [Fratele meu a citit cartea.]
+  explanation: A citi → citit. Avec un nom singulier, l'auxiliaire est a.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00267
+  rule_id: R07
+  word_ids: [W0124, W0010, W0075, W0146]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Ce ați făcut ieri?
+  fr: Qu'est-ce que vous avez fait hier ?
+  accepted_answers: ['Ce ați făcut ieri?', 'Voi ce ați făcut ieri?', 'Ieri ce ați făcut?', 'Ce ați făcut voi ieri?']
+  explanation: 'A face → făcut (participe irrégulier). Pour « vous » : ați.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00268
+  rule_id: R07
+  word_ids: [W0124, W0010, W0151, W0009]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Ce a spus mama?
+  fr: Qu'est-ce que maman a dit ?
+  accepted_answers: ['Ce a spus mama?']
+  explanation: 'A spune → spus. 3e personne : a.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00269
+  rule_id: R07
+  word_ids: [W0010, W0150, W0053]
+  type: traduction_fr_ro
+  instruction: Traduis en roumain.
+  ro: Am luat trenul.
+  fr: J'ai pris le train.
+  accepted_answers: [Am luat trenul., Eu am luat trenul.]
+  explanation: A lua → luat.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00270
+  rule_id: R07
+  word_ids: [W0010, W0011, W0013, W0146]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Am fost acasă ieri.
+  fr: J'étais à la maison hier.
+  accepted_answers: [J'étais à la maison hier., J'ai été à la maison hier., 'Hier, j''étais à la maison.', 'Hier, j''ai été à la maison.', Nous étions à la maison hier., Nous avons été à la maison hier.,
+    'Hier, nous étions à la maison.']
+  explanation: 'Am fost : a fi au passé composé. Am sert pour « je » et pour « nous ». Le roumain l''emploie aussi là où le français met souvent l''imparfait.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00271
+  rule_id: R07
+  word_ids: [W0032, W0010, W0070, W0149]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Copiii au mâncat tot.
+  fr: Les enfants ont tout mangé.
+  accepted_answers: [Les enfants ont tout mangé.]
+  explanation: 'Au mâncat : auxiliaire au (3e personne du pluriel) + participe mâncat.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00272
+  rule_id: R07
+  word_ids: [W0009, W0010, W0076, W0146]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Mama a venit ieri.
+  fr: Maman est venue hier.
+  accepted_answers: [Maman est venue hier., Ma mère est venue hier., 'Hier, maman est venue.', 'Hier, ma mère est venue.']
+  explanation: 'A venit : le participe ne s''accorde pas, même pour une femme.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00273
+  rule_id: R07
+  word_ids: [W0109, W0010, W0069, W0145]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: N-am văzut filmul.
+  fr: Je n'ai pas vu le film.
+  accepted_answers: [Je n'ai pas vu le film., Nous n'avons pas vu le film.]
+  explanation: N-am est la forme contractée de nu am. Am vaut pour « je » ou « nous ».
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00274
+  rule_id: R07
+  word_ids: [W0010, W0079, W0112, W0027]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Ați vorbit cu bunicul?
+  fr: Vous avez parlé avec grand-père ?
+  accepted_answers: ['Vous avez parlé avec grand-père ?', 'Vous avez parlé avec le grand-père ?', 'Avez-vous parlé avec grand-père ?', 'Vous avez parlé à grand-père ?']
+  explanation: 'Ați vorbit : auxiliaire ați (vous) + participe vorbit.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00275
+  rule_id: R07
+  word_ids: [W0102, W0010, W0015, W0013]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: El a lucrat acasă.
+  fr: Il a travaillé à la maison.
+  accepted_answers: [Il a travaillé à la maison., Il a travaillé chez lui.]
+  explanation: 'A lucrat : auxiliaire a (et non are) + participe lucrat.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00276
+  rule_id: R07
+  word_ids: [W0010, W0084, W0022, W0049, W0018]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Am cumpărat o mașină nouă.
+  fr: J'ai acheté une voiture neuve.
+  accepted_answers: [J'ai acheté une voiture neuve., J'ai acheté une nouvelle voiture., Nous avons acheté une voiture neuve., Nous avons acheté une nouvelle voiture.]
+  explanation: 'Am cumpărat : am vaut pour « je » ou « nous ».'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00277
+  rule_id: R07
+  word_ids: [W0033, W0135, W0010, W0083, W0147]
+  type: traduction_ro_fr
+  instruction: Traduis en français.
+  ro: Prietenii noștri au plecat deja.
+  fr: Nos amis sont déjà partis.
+  accepted_answers: [Nos amis sont déjà partis.]
+  explanation: 'Au plecat : toujours a avea en roumain, là où le français dit « sont partis ».'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00278
+  rule_id: R07
+  word_ids: [W0146, W0010, W0152, W0054]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Hier, j'ai visité la ville ».
+  ro: Ieri am vizitat orașul.
+  fr: Hier, j'ai visité la ville.
+  tokens: [Ieri, am, vizitat, orașul]
+  accepted_answers: [Ieri am vizitat orașul.]
+  explanation: 'Am vizitat : auxiliaire puis participe. Ieri peut aussi se placer à la fin.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00279
+  rule_id: R07
+  word_ids: [W0027, W0010, W0003, W0004]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Grand-père a lu le livre ».
+  ro: Bunicul a citit cartea.
+  fr: Grand-père a lu le livre.
+  tokens: [Bunicul, a, citit, cartea]
+  accepted_answers: [Bunicul a citit cartea.]
+  explanation: 'A citit : auxiliaire a, puis le participe.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00280
+  rule_id: R07
+  word_ids: [W0109, W0010, W0070, W0148]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Je n'ai pas encore mangé ».
+  ro: Nu am mâncat încă.
+  fr: Je n'ai pas encore mangé.
+  tokens: [Nu, am, mâncat, încă]
+  accepted_answers: [Nu am mâncat încă., Încă nu am mâncat.]
+  explanation: La négation nu se place devant l'auxiliaire.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00281
+  rule_id: R07
+  word_ids: [W0023, W0133, W0010, W0076, W0013]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Mon frère est venu à la maison ».
+  ro: Fratele meu a venit acasă.
+  fr: Mon frère est venu à la maison.
+  tokens: [Fratele, meu, a, venit, acasă]
+  accepted_answers: [Fratele meu a venit acasă.]
+  explanation: 'A venit : a avea, même pour « venir ».'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00282
+  rule_id: R07
+  word_ids: [W0105, W0010, W0011, W0114, W0027, W0028]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Vous êtes allés chez les grands-parents ? ».
+  ro: Voi ați fost la bunici?
+  fr: Vous êtes allés chez les grands-parents ?
+  tokens: [Voi, ați, fost, la, bunici]
+  accepted_answers: ['Voi ați fost la bunici?']
+  explanation: 'Ați fost : auxiliaire ați (vous) + participe fost.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00283
+  rule_id: R07
+  word_ids: [W0103, W0010, W0071, W0022, W0007]
+  type: remise_en_ordre
+  instruction: Remets les mots dans l'ordre pour dire « Elle a bu un café ».
+  ro: Ea a băut o cafea.
+  fr: Elle a bu un café.
+  tokens: [Ea, a, băut, o, cafea]
+  accepted_answers: [Ea a băut o cafea.]
+  explanation: A bea → băut.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00284
+  rule_id: R07
+  word_ids: [W0018, W0104, W0010, W0070, W0147]
+  type: phrase_a_trou
+  instruction: Complète avec l'auxiliaire.
+  ro: Noi am mâncat deja.
+  fr: Nous avons déjà mangé.
+  prompt: Noi ___ mâncat deja.
+  accepted_answers: [am]
+  explanation: Pour « nous », l'auxiliaire est am (et non avem).
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00285
+  rule_id: R07
+  word_ids: [W0102, W0010, W0076, W0146]
+  type: phrase_a_trou
+  instruction: Complète avec l'auxiliaire.
+  ro: El a venit ieri.
+  fr: Il est venu hier.
+  prompt: El ___ venit ieri.
+  accepted_answers: [a]
+  explanation: '3e personne du singulier : a (et non are).'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00286
+  rule_id: R07
+  word_ids: [W0105, W0010, W0069, W0145]
+  type: phrase_a_trou
+  instruction: Complète avec l'auxiliaire.
+  ro: Voi ați văzut filmul?
+  fr: Vous avez vu le film ?
+  prompt: Voi ___ văzut filmul?
+  accepted_answers: [ați]
+  explanation: Pour « vous », l'auxiliaire est ați (et non aveți).
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00287
+  rule_id: R07
+  word_ids: [W0010, W0071, W0022, W0007]
+  type: phrase_a_trou
+  instruction: Complète avec le participe de a bea (boire).
+  ro: Am băut o cafea.
+  fr: J'ai bu un café.
+  prompt: Am ___ o cafea.
+  accepted_answers: [băut]
+  explanation: A bea → băut.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00288
+  rule_id: R07
+  word_ids: [W0124, W0010, W0075, W0146]
+  type: phrase_a_trou
+  instruction: Complète avec le participe de a face (faire).
+  ro: Ce ai făcut ieri?
+  fr: Qu'est-ce que tu as fait hier ?
+  prompt: Ce ai ___ ieri?
+  accepted_answers: [făcut]
+  explanation: A face → făcut.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00289
+  rule_id: R07
+  word_ids: [W0032, W0010, W0076, W0013]
+  type: phrase_a_trou
+  instruction: Complète avec le participe de a veni (venir).
+  ro: Copiii au venit acasă.
+  fr: Les enfants sont venus à la maison.
+  prompt: Copiii au ___ acasă.
+  accepted_answers: [venit]
+  explanation: A veni → venit ; le participe ne prend pas de marque du pluriel.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00290
+  rule_id: R07
+  word_ids: [W0102, W0010, W0080]
+  type: choix_multiple
+  instruction: Choisis l'auxiliaire.
+  ro: El a gătit.
+  fr: Il a cuisiné.
+  prompt: El ___ gătit.
+  choices: [au, a, are, este]
+  accepted_answers: [a]
+  explanation: '3e personne du singulier : a. Are est le présent (« elle a »), pas l''auxiliaire.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00291
+  rule_id: R07
+  word_ids: [W0018, W0104, W0010, W0011, W0013]
+  type: choix_multiple
+  instruction: Choisis l'auxiliaire.
+  ro: Noi am fost acasă.
+  fr: Nous étions à la maison.
+  prompt: Noi ___ fost acasă.
+  choices: [au, am, avem, suntem]
+  accepted_answers: [am]
+  explanation: Pour « nous », l'auxiliaire est am. On ne l'emploie jamais avec a fi comme auxiliaire.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00292
+  rule_id: R07
+  word_ids: [W0010, W0069, W0145]
+  type: choix_multiple
+  instruction: Choisis le participe.
+  ro: Am văzut filmul.
+  fr: J'ai vu le film.
+  prompt: Am ___ filmul.
+  choices: [vedea, văd, vede, văzut]
+  accepted_answers: [văzut]
+  explanation: 'A vedea a un participe irrégulier : văzut.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00293
+  rule_id: R07
+  word_ids: [W0103, W0010, W0083, W0146]
+  type: choix_multiple
+  instruction: Choisis la bonne forme.
+  ro: Ea a plecat ieri.
+  fr: Elle est partie hier.
+  prompt: Ea a ___ ieri.
+  choices: [pleca, plecată, plecat, pleacă]
+  accepted_answers: [plecat]
+  explanation: 'Le participe ne s''accorde jamais : plecat, même pour ea.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00294
+  rule_id: R07
+  word_ids: [W0106, W0010, W0068, W0114, W0042]
+  type: choix_multiple
+  instruction: Choisis l'auxiliaire.
+  ro: Ei au mers la școală.
+  fr: Ils sont allés à l'école.
+  prompt: Ei ___ mers la școală.
+  choices: [are, sunt, a, au]
+  accepted_answers: [au]
+  explanation: '3e personne du pluriel : au. Pas de « être » au passé composé roumain.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00295
+  rule_id: R07
+  word_ids: [W0010, W0011, W0013, W0146]
+  type: choix_multiple
+  instruction: Choisis la bonne forme de a fi.
+  ro: Am fost acasă ieri.
+  fr: J'étais à la maison hier.
+  prompt: Am ___ acasă ieri.
+  choices: [fi, este, sunt, fost]
+  accepted_answers: [fost]
+  explanation: Le participe de a fi est fost.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00296
+  rule_id: R07
+  word_ids: [W0100, W0010, W0070]
+  type: transformation
+  instruction: Mets au passé composé.
+  ro: Eu am mâncat.
+  fr: J'ai mangé.
+  prompt: Eu mănânc.
+  accepted_answers: [Eu am mâncat., Am mâncat.]
+  explanation: Auxiliaire am + participe mâncat.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00297
+  rule_id: R07
+  word_ids: [W0103, W0010, W0076, W0013]
+  type: transformation
+  instruction: Mets au passé composé.
+  ro: Ea a venit acasă.
+  fr: Elle est venue à la maison.
+  prompt: Ea vine acasă.
+  accepted_answers: [Ea a venit acasă., A venit acasă.]
+  explanation: Auxiliaire a + participe venit, qui ne s'accorde pas.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00298
+  rule_id: R07
+  word_ids: [W0018, W0104, W0010, W0069, W0145]
+  type: transformation
+  instruction: Mets au passé composé.
+  ro: Noi am văzut filmul.
+  fr: Nous avons vu le film.
+  prompt: Noi vedem filmul.
+  accepted_answers: [Noi am văzut filmul., Am văzut filmul.]
+  explanation: 'Pour « nous » : am ; a vedea → văzut.'
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait
+- id: E00299
+  rule_id: R07
+  word_ids: [W0106, W0010, W0071, W0007]
+  type: transformation
+  instruction: Mets au passé composé.
+  ro: Ei au băut cafea.
+  fr: Ils ont bu du café.
+  prompt: Ei beau cafea.
+  accepted_answers: [Ei au băut cafea., Au băut cafea.]
+  explanation: Auxiliaire au + participe băut.
+  status: a_relire
+  review:
+    lexicon: ok
+    back_translation: non_fait
+    reviewer: non_fait
+    human: non_fait

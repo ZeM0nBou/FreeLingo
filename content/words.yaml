@@ -3,19 +3,19 @@
 # (article défini : R02, pluriel : R03, subjonctif : R05), voir FORM_MIN_RULE dans pipeline/validate.py.
 - {id: W0001, lemma: băiat, translations: [garçon], category: nom, gender: m, available_from_rule: R01, forms: {sg.indef: băiat, sg.def: băiatul, pl.indef: băieți, pl.def: băieții}}
 - {id: W0002, lemma: casă, translations: [maison], category: nom, gender: f, available_from_rule: R01, forms: {sg.indef: casă, sg.def: casa, pl.indef: case, pl.def: casele}}
-- {id: W0003, lemma: a citi, translations: [lire], category: verbe, available_from_rule: R01, forms: {inf: a citi, pres.1sg: citesc, pres.2sg: citești, pres.3sg: citește, pres.1pl: citim, pres.2pl: citiți, pres.3pl: citesc, subj.3: citească}}
+- {id: W0003, lemma: a citi, translations: [lire], category: verbe, available_from_rule: R01, forms: {inf: a citi, pres.1sg: citesc, pres.2sg: citești, pres.3sg: citește, pres.1pl: citim, pres.2pl: citiți, pres.3pl: citesc, subj.3: citească, part: citit}}
 - {id: W0004, lemma: carte, translations: [livre], category: nom, gender: f, available_from_rule: R01, forms: {sg.indef: carte, sg.def: cartea, pl.indef: cărți, pl.def: cărțile}}
 - {id: W0005, lemma: câine, translations: [chien], category: nom, gender: m, available_from_rule: R01, forms: {sg.indef: câine, sg.def: câinele, pl.indef: câini, pl.def: câinii}}
-- {id: W0006, lemma: a dormi, translations: [dormir], category: verbe, available_from_rule: R01, forms: {inf: a dormi, pres.1sg: dorm, pres.2sg: dormi, pres.3sg: doarme, pres.1pl: dormim, pres.2pl: dormiți, pres.3pl: dorm, subj.3: doarmă}}
+- {id: W0006, lemma: a dormi, translations: [dormir], category: verbe, available_from_rule: R01, forms: {inf: a dormi, pres.1sg: dorm, pres.2sg: dormi, pres.3sg: doarme, pres.1pl: dormim, pres.2pl: dormiți, pres.3pl: dorm, subj.3: doarmă, part: dormit}}
 - {id: W0007, lemma: cafea, translations: [café], category: nom, gender: f, available_from_rule: R01, forms: {sg.indef: cafea, sg.def: cafeaua, pl.indef: cafele, pl.def: cafelele}}
 - {id: W0008, lemma: scaun, translations: [chaise], category: nom, gender: n, available_from_rule: R01, forms: {sg.indef: scaun, sg.def: scaunul, pl.indef: scaune, pl.def: scaunele}}
 - {id: W0009, lemma: mamă, translations: [mère, maman], category: nom, gender: f, available_from_rule: R01, forms: {sg.indef: mamă, sg.def: mama, pl.indef: mame, pl.def: mamele}}
-- {id: W0010, lemma: a avea, translations: [avoir], category: verbe, available_from_rule: R01, forms: {inf: a avea, pres.1sg: am, pres.2sg: ai, pres.3sg: are, pres.1pl: avem, pres.2pl: aveți, pres.3pl: au, subj.3: aibă}}
-- {id: W0011, lemma: a fi, translations: [être], category: verbe, available_from_rule: R01, forms: {inf: a fi, pres.1sg: sunt, pres.2sg: ești, pres.3sg: este, pres.3sg.alt: e, pres.1pl: suntem, pres.2pl: sunteți, pres.3pl: sunt, subj.1sg: fiu, subj.2sg: fii, subj.3: fie, subj.1pl: fim, subj.2pl: fiți}}
+- {id: W0010, lemma: a avea, translations: [avoir], category: verbe, available_from_rule: R01, forms: {inf: a avea, pres.1sg: am, pres.2sg: ai, pres.3sg: are, pres.1pl: avem, pres.2pl: aveți, pres.3pl: au, subj.3: aibă, part: avut, aux.3sg: a, aux.1pl: am, aux.2pl: ați}}
+- {id: W0011, lemma: a fi, translations: [être], category: verbe, available_from_rule: R01, forms: {inf: a fi, pres.1sg: sunt, pres.2sg: ești, pres.3sg: este, pres.3sg.alt: e, pres.1pl: suntem, pres.2pl: sunteți, pres.3pl: sunt, subj.1sg: fiu, subj.2sg: fii, subj.3: fie, subj.1pl: fim, subj.2pl: fiți, part: fost}}
 - {id: W0012, lemma: fată, translations: [fille, jeune fille], category: nom, gender: f, available_from_rule: R01, forms: {sg.indef: fată, sg.def: fata, pl.indef: fete, pl.def: fetele}}
 - {id: W0013, lemma: acasă, translations: [à la maison, chez soi], category: adverbe, available_from_rule: R01, forms: {}}
 - {id: W0014, lemma: tată, translations: [père, papa], category: nom, gender: m, available_from_rule: R01, forms: {sg.indef: tată, sg.def: tatăl, sg.def.alt: tata, pl.indef: tați, pl.def: tații}}
-- {id: W0015, lemma: a lucra, translations: [travailler], category: verbe, available_from_rule: R01, forms: {inf: a lucra, pres.1sg: lucrez, pres.2sg: lucrezi, pres.3sg: lucrează, pres.1pl: lucrăm, pres.2pl: lucrați, pres.3pl: lucrează, subj.3: lucreze}}
+- {id: W0015, lemma: a lucra, translations: [travailler], category: verbe, available_from_rule: R01, forms: {inf: a lucra, pres.1sg: lucrez, pres.2sg: lucrezi, pres.3sg: lucrează, pres.1pl: lucrăm, pres.2pl: lucrați, pres.3pl: lucrează, subj.3: lucreze, part: lucrat}}
 - {id: W0016, lemma: familie, translations: [famille], category: nom, gender: f, available_from_rule: R01, forms: {sg.indef: familie, sg.def: familia, pl.indef: familii, pl.def: familiile}}
 - {id: W0017, lemma: mare, translations: [grand], category: adjectif, available_from_rule: R01, forms: {m.sg: mare, f.sg: mare, m.pl: mari, f.pl: mari}}
 - {id: W0018, lemma: nou, translations: [nouveau, neuf], category: adjectif, available_from_rule: R01, forms: {m.sg: nou, f.sg: nouă, m.pl: "noi", f.pl: "noi"}}
@@ -25,7 +25,7 @@
 - {id: W0022, lemma: un, translations: [un, une], category: determinant, available_from_rule: R01, forms: {m.sg: un, f.sg: o}}
 - {id: W0023, lemma: frate, translations: [frère], category: nom, gender: m, available_from_rule: R01, forms: {sg.indef: frate, sg.def: fratele, pl.indef: frați, pl.def: frații}}
 - {id: W0024, lemma: pâine, translations: [pain], category: nom, gender: f, available_from_rule: R01, forms: {sg.indef: pâine, sg.def: pâinea, pl.indef: pâini, pl.def: pâinile}}
-- {id: W0025, lemma: a munci, translations: [travailler], category: verbe, available_from_rule: R01, forms: {inf: a munci, pres.1sg: muncesc, pres.2sg: muncești, pres.3sg: muncește, pres.1pl: muncim, pres.2pl: munciți, pres.3pl: muncesc, subj.3: muncească}}
+- {id: W0025, lemma: a munci, translations: [travailler], category: verbe, available_from_rule: R01, forms: {inf: a munci, pres.1sg: muncesc, pres.2sg: muncești, pres.3sg: muncește, pres.1pl: muncim, pres.2pl: munciți, pres.3pl: muncesc, subj.3: muncească, part: muncit}}
 - {id: W0026, lemma: numeros, translations: [nombreux], category: adjectif, available_from_rule: R01, forms: {m.sg: numeros, f.sg: numeroasă, m.pl: numeroși, f.pl: numeroase}}
 - {id: W0027, lemma: bunic, translations: [grand-père, papi], category: nom, gender: m, available_from_rule: R01, forms: {sg.indef: bunic, sg.def: bunicul, pl.indef: bunici, pl.def: bunicii}}
 - {id: W0028, lemma: bunică, translations: [grand-mère, mamie], category: nom, gender: f, available_from_rule: R01, forms: {sg.indef: bunică, sg.def: bunica, pl.indef: bunici, pl.def: bunicile}}
@@ -68,26 +68,26 @@
 - {id: W0065, lemma: apartament, translations: [appartement], category: nom, gender: n, available_from_rule: R01, forms: {sg.indef: apartament, sg.def: apartamentul, pl.indef: apartamente, pl.def: apartamentele}}
 - {id: W0066, lemma: cadou, translations: [cadeau], category: nom, gender: n, available_from_rule: R01, forms: {sg.indef: cadou, sg.def: cadoul, pl.indef: cadouri, pl.def: cadourile}}
 - {id: W0067, lemma: ceai, translations: [thé], category: nom, gender: n, available_from_rule: R01, forms: {sg.indef: ceai, sg.def: ceaiul, pl.indef: ceaiuri, pl.def: ceaiurile}}
-- {id: W0068, lemma: a merge, translations: [aller], category: verbe, available_from_rule: R01, forms: {inf: a merge, pres.1sg: merg, pres.2sg: mergi, pres.3sg: merge, pres.1pl: mergem, pres.2pl: mergeți, pres.3pl: merg, subj.3: meargă}}
-- {id: W0069, lemma: a vedea, translations: [voir], category: verbe, available_from_rule: R01, forms: {inf: a vedea, pres.1sg: văd, pres.2sg: vezi, pres.3sg: vede, pres.1pl: vedem, pres.2pl: vedeți, pres.3pl: văd, subj.3: vadă}}
-- {id: W0070, lemma: a mânca, translations: [manger], category: verbe, available_from_rule: R01, forms: {inf: a mânca, pres.1sg: mănânc, pres.2sg: mănânci, pres.3sg: mănâncă, pres.1pl: mâncăm, pres.2pl: mâncați, pres.3pl: mănâncă, subj.3: mănânce}}
-- {id: W0071, lemma: a bea, translations: [boire], category: verbe, available_from_rule: R01, forms: {inf: a bea, pres.1sg: beau, pres.2sg: bei, pres.3sg: bea, pres.1pl: bem, pres.2pl: beți, pres.3pl: beau, subj.3: bea}}
-- {id: W0072, lemma: a cânta, translations: [chanter], category: verbe, available_from_rule: R01, forms: {inf: a cânta, pres.1sg: cânt, pres.2sg: cânți, pres.3sg: cântă, pres.1pl: cântăm, pres.2pl: cântați, pres.3pl: cântă, subj.3: cânte}}
-- {id: W0073, lemma: a vrea, translations: [vouloir], category: verbe, available_from_rule: R01, forms: {inf: a vrea, pres.1sg: vreau, pres.2sg: vrei, pres.3sg: vrea, pres.1pl: vrem, pres.2pl: vreți, pres.3pl: vor}}
-- {id: W0074, lemma: a putea, translations: [pouvoir], category: verbe, available_from_rule: R01, forms: {inf: a putea, pres.1sg: pot, pres.2sg: poți, pres.3sg: poate, pres.1pl: putem, pres.2pl: puteți, pres.3pl: pot, subj.3: poată}}
-- {id: W0075, lemma: a face, translations: [faire], category: verbe, available_from_rule: R01, forms: {inf: a face, pres.1sg: fac, pres.2sg: faci, pres.3sg: face, pres.1pl: facem, pres.2pl: faceți, pres.3pl: fac, subj.3: facă}}
-- {id: W0076, lemma: a veni, translations: [venir], category: verbe, available_from_rule: R01, forms: {inf: a veni, pres.1sg: vin, pres.2sg: vii, pres.3sg: vine, pres.1pl: venim, pres.2pl: veniți, pres.3pl: vin, subj.3: vină}}
-- {id: W0077, lemma: a scrie, translations: [écrire], category: verbe, available_from_rule: R01, forms: {inf: a scrie, pres.1sg: scriu, pres.2sg: scrii, pres.3sg: scrie, pres.1pl: scriem, pres.2pl: scrieți, pres.3pl: scriu, subj.3: scrie}}
-- {id: W0078, lemma: a ști, translations: [savoir], category: verbe, available_from_rule: R01, forms: {inf: a ști, pres.1sg: știu, pres.2sg: știi, pres.3sg: știe, pres.1pl: știm, pres.2pl: știți, pres.3pl: știu, subj.3: știe}}
-- {id: W0079, lemma: a vorbi, translations: [parler], category: verbe, available_from_rule: R01, forms: {inf: a vorbi, pres.1sg: vorbesc, pres.2sg: vorbești, pres.3sg: vorbește, pres.1pl: vorbim, pres.2pl: vorbiți, pres.3pl: vorbesc, subj.3: vorbească}}
-- {id: W0080, lemma: a găti, translations: [cuisiner, faire la cuisine], category: verbe, available_from_rule: R01, forms: {inf: a găti, pres.1sg: gătesc, pres.2sg: gătești, pres.3sg: gătește, pres.1pl: gătim, pres.2pl: gătiți, pres.3pl: gătesc, subj.3: gătească}}
-- {id: W0081, lemma: a iubi, translations: [aimer], category: verbe, available_from_rule: R01, forms: {inf: a iubi, pres.1sg: iubesc, pres.2sg: iubești, pres.3sg: iubește, pres.1pl: iubim, pres.2pl: iubiți, pres.3pl: iubesc, subj.3: iubească}}
-- {id: W0082, lemma: a locui, translations: [habiter, vivre], category: verbe, available_from_rule: R01, forms: {inf: a locui, pres.1sg: locuiesc, pres.2sg: locuiești, pres.3sg: locuiește, pres.1pl: locuim, pres.2pl: locuiți, pres.3pl: locuiesc, subj.3: locuiască}}
-- {id: W0083, lemma: a pleca, translations: [partir], category: verbe, available_from_rule: R01, forms: {inf: a pleca, pres.1sg: plec, pres.2sg: pleci, pres.3sg: pleacă, pres.1pl: plecăm, pres.2pl: plecați, pres.3pl: pleacă, subj.3: plece}}
-- {id: W0084, lemma: a cumpăra, translations: [acheter], category: verbe, available_from_rule: R01, forms: {inf: a cumpăra, pres.1sg: cumpăr, pres.2sg: cumperi, pres.3sg: cumpără, pres.1pl: cumpărăm, pres.2pl: cumpărați, pres.3pl: cumpără, subj.3: cumpere}}
-- {id: W0085, lemma: a învăța, translations: [apprendre], category: verbe, available_from_rule: R01, forms: {inf: a învăța, pres.1sg: învăț, pres.2sg: înveți, pres.3sg: învață, pres.1pl: învățăm, pres.2pl: învățați, pres.3pl: învață, subj.3: învețe}}
-- {id: W0086, lemma: a ajuta, translations: [aider], category: verbe, available_from_rule: R01, forms: {inf: a ajuta, pres.1sg: ajut, pres.2sg: ajuți, pres.3sg: ajută, pres.1pl: ajutăm, pres.2pl: ajutați, pres.3pl: ajută, subj.3: ajute}}
-- {id: W0087, lemma: a aștepta, translations: [attendre], category: verbe, available_from_rule: R01, forms: {inf: a aștepta, pres.1sg: aștept, pres.2sg: aștepți, pres.3sg: așteaptă, pres.1pl: așteptăm, pres.2pl: așteptați, pres.3pl: așteaptă, subj.3: aștepte}}
+- {id: W0068, lemma: a merge, translations: [aller], category: verbe, available_from_rule: R01, forms: {inf: a merge, pres.1sg: merg, pres.2sg: mergi, pres.3sg: merge, pres.1pl: mergem, pres.2pl: mergeți, pres.3pl: merg, subj.3: meargă, part: mers}}
+- {id: W0069, lemma: a vedea, translations: [voir], category: verbe, available_from_rule: R01, forms: {inf: a vedea, pres.1sg: văd, pres.2sg: vezi, pres.3sg: vede, pres.1pl: vedem, pres.2pl: vedeți, pres.3pl: văd, subj.3: vadă, part: văzut}}
+- {id: W0070, lemma: a mânca, translations: [manger], category: verbe, available_from_rule: R01, forms: {inf: a mânca, pres.1sg: mănânc, pres.2sg: mănânci, pres.3sg: mănâncă, pres.1pl: mâncăm, pres.2pl: mâncați, pres.3pl: mănâncă, subj.3: mănânce, part: mâncat}}
+- {id: W0071, lemma: a bea, translations: [boire], category: verbe, available_from_rule: R01, forms: {inf: a bea, pres.1sg: beau, pres.2sg: bei, pres.3sg: bea, pres.1pl: bem, pres.2pl: beți, pres.3pl: beau, subj.3: bea, part: băut}}
+- {id: W0072, lemma: a cânta, translations: [chanter], category: verbe, available_from_rule: R01, forms: {inf: a cânta, pres.1sg: cânt, pres.2sg: cânți, pres.3sg: cântă, pres.1pl: cântăm, pres.2pl: cântați, pres.3pl: cântă, subj.3: cânte, part: cântat}}
+- {id: W0073, lemma: a vrea, translations: [vouloir], category: verbe, available_from_rule: R01, forms: {inf: a vrea, pres.1sg: vreau, pres.2sg: vrei, pres.3sg: vrea, pres.1pl: vrem, pres.2pl: vreți, pres.3pl: vor, part: vrut, fut.1sg: voi, fut.2sg: vei, fut.3sg: va, fut.1pl: vom, fut.2pl: veți, fut.3pl: vor}}
+- {id: W0074, lemma: a putea, translations: [pouvoir], category: verbe, available_from_rule: R01, forms: {inf: a putea, pres.1sg: pot, pres.2sg: poți, pres.3sg: poate, pres.1pl: putem, pres.2pl: puteți, pres.3pl: pot, subj.3: poată, part: putut}}
+- {id: W0075, lemma: a face, translations: [faire], category: verbe, available_from_rule: R01, forms: {inf: a face, pres.1sg: fac, pres.2sg: faci, pres.3sg: face, pres.1pl: facem, pres.2pl: faceți, pres.3pl: fac, subj.3: facă, part: făcut}}
+- {id: W0076, lemma: a veni, translations: [venir], category: verbe, available_from_rule: R01, forms: {inf: a veni, pres.1sg: vin, pres.2sg: vii, pres.3sg: vine, pres.1pl: venim, pres.2pl: veniți, pres.3pl: vin, subj.3: vină, part: venit}}
+- {id: W0077, lemma: a scrie, translations: [écrire], category: verbe, available_from_rule: R01, forms: {inf: a scrie, pres.1sg: scriu, pres.2sg: scrii, pres.3sg: scrie, pres.1pl: scriem, pres.2pl: scrieți, pres.3pl: scriu, subj.3: scrie, part: scris}}
+- {id: W0078, lemma: a ști, translations: [savoir], category: verbe, available_from_rule: R01, forms: {inf: a ști, pres.1sg: știu, pres.2sg: știi, pres.3sg: știe, pres.1pl: știm, pres.2pl: știți, pres.3pl: știu, subj.3: știe, part: știut}}
+- {id: W0079, lemma: a vorbi, translations: [parler], category: verbe, available_from_rule: R01, forms: {inf: a vorbi, pres.1sg: vorbesc, pres.2sg: vorbești, pres.3sg: vorbește, pres.1pl: vorbim, pres.2pl: vorbiți, pres.3pl: vorbesc, subj.3: vorbească, part: vorbit}}
+- {id: W0080, lemma: a găti, translations: [cuisiner, faire la cuisine], category: verbe, available_from_rule: R01, forms: {inf: a găti, pres.1sg: gătesc, pres.2sg: gătești, pres.3sg: gătește, pres.1pl: gătim, pres.2pl: gătiți, pres.3pl: gătesc, subj.3: gătească, part: gătit}}
+- {id: W0081, lemma: a iubi, translations: [aimer], category: verbe, available_from_rule: R01, forms: {inf: a iubi, pres.1sg: iubesc, pres.2sg: iubești, pres.3sg: iubește, pres.1pl: iubim, pres.2pl: iubiți, pres.3pl: iubesc, subj.3: iubească, part: iubit}}
+- {id: W0082, lemma: a locui, translations: [habiter, vivre], category: verbe, available_from_rule: R01, forms: {inf: a locui, pres.1sg: locuiesc, pres.2sg: locuiești, pres.3sg: locuiește, pres.1pl: locuim, pres.2pl: locuiți, pres.3pl: locuiesc, subj.3: locuiască, part: locuit}}
+- {id: W0083, lemma: a pleca, translations: [partir], category: verbe, available_from_rule: R01, forms: {inf: a pleca, pres.1sg: plec, pres.2sg: pleci, pres.3sg: pleacă, pres.1pl: plecăm, pres.2pl: plecați, pres.3pl: pleacă, subj.3: plece, part: plecat}}
+- {id: W0084, lemma: a cumpăra, translations: [acheter], category: verbe, available_from_rule: R01, forms: {inf: a cumpăra, pres.1sg: cumpăr, pres.2sg: cumperi, pres.3sg: cumpără, pres.1pl: cumpărăm, pres.2pl: cumpărați, pres.3pl: cumpără, subj.3: cumpere, part: cumpărat}}
+- {id: W0085, lemma: a învăța, translations: [apprendre], category: verbe, available_from_rule: R01, forms: {inf: a învăța, pres.1sg: învăț, pres.2sg: înveți, pres.3sg: învață, pres.1pl: învățăm, pres.2pl: învățați, pres.3pl: învață, subj.3: învețe, part: învățat}}
+- {id: W0086, lemma: a ajuta, translations: [aider], category: verbe, available_from_rule: R01, forms: {inf: a ajuta, pres.1sg: ajut, pres.2sg: ajuți, pres.3sg: ajută, pres.1pl: ajutăm, pres.2pl: ajutați, pres.3pl: ajută, subj.3: ajute, part: ajutat}}
+- {id: W0087, lemma: a aștepta, translations: [attendre], category: verbe, available_from_rule: R01, forms: {inf: a aștepta, pres.1sg: aștept, pres.2sg: aștepți, pres.3sg: așteaptă, pres.1pl: așteptăm, pres.2pl: așteptați, pres.3pl: așteaptă, subj.3: aștepte, part: așteptat}}
 - {id: W0088, lemma: mic, translations: [petit], category: adjectif, available_from_rule: R01, forms: {m.sg: mic, f.sg: mică, m.pl: mici, f.pl: mici}}
 - {id: W0089, lemma: frumos, translations: [beau, joli], category: adjectif, available_from_rule: R01, forms: {m.sg: frumos, f.sg: frumoasă, m.pl: frumoși, f.pl: frumoase}}
 - {id: W0090, lemma: bun, translations: [bon, gentil], category: adjectif, available_from_rule: R01, forms: {m.sg: bun, f.sg: bună, m.pl: buni, f.pl: bune}}
@@ -109,7 +109,7 @@
 - {id: W0106, lemma: ei, translations: [ils, eux], category: pronom, available_from_rule: R01, forms: {}}
 - {id: W0107, lemma: ele, translations: [elles], category: pronom, available_from_rule: R01, forms: {}}
 - {id: W0108, lemma: dumneavoastră, translations: ["vous (politesse)"], category: pronom, available_from_rule: R01, forms: {}}
-- {id: W0109, lemma: "nu", translations: ["ne… pas", non], category: adverbe, available_from_rule: R01, forms: {}}
+- {id: W0109, lemma: "nu", translations: ["ne… pas", non], category: adverbe, available_from_rule: R01, forms: {elid: "n"}}
 - {id: W0110, lemma: și, translations: [et, aussi], category: conjonction, available_from_rule: R01, forms: {}}
 - {id: W0111, lemma: dar, translations: [mais], category: conjonction, available_from_rule: R01, forms: {}}
 - {id: W0112, lemma: cu, translations: [avec], category: preposition, available_from_rule: R01, forms: {}}
@@ -133,3 +133,40 @@
 - {id: W0130, lemma: trebuie, translations: [il faut], category: expression, available_from_rule: R05, forms: {}}
 - {id: W0131, lemma: mai, translations: [plus], category: adverbe, available_from_rule: R01, forms: {}}
 - {id: W0132, lemma: astăzi, translations: ["aujourd'hui"], category: adverbe, available_from_rule: R01, forms: {}}
+- {id: W0133, lemma: meu, translations: [mon, ma, mes], category: adjectif, available_from_rule: R06, forms: {m.sg: meu, f.sg: mea, m.pl: mei, f.pl: mele}, notes: possessif}
+- {id: W0134, lemma: tău, translations: [ton, ta, tes], category: adjectif, available_from_rule: R06, forms: {m.sg: tău, f.sg: ta, m.pl: tăi, f.pl: tale}, notes: possessif}
+- {id: W0135, lemma: nostru, translations: [notre, nos], category: adjectif, available_from_rule: R06, forms: {m.sg: nostru, f.sg: noastră, m.pl: noștri, f.pl: noastre}, notes: possessif}
+- {id: W0136, lemma: vostru, translations: [votre, vos], category: adjectif, available_from_rule: R06, forms: {m.sg: vostru, f.sg: voastră, m.pl: voștri, f.pl: voastre}, notes: possessif}
+- {id: W0137, lemma: lui, translations: ["son, sa, ses (à lui)", "de lui"], category: pronom, available_from_rule: R06, forms: {gen: lui}, notes: "possessif de la 3e personne (masculin), invariable"}
+- {id: W0138, lemma: lor, translations: ["leur, leurs", "d'eux, d'elles"], category: pronom, available_from_rule: R06, forms: {gen: lor}, notes: "possessif de la 3e personne du pluriel, invariable"}
+- {id: W0139, lemma: fiu, translations: [fils], category: nom, gender: m, available_from_rule: R06, forms: {sg.indef: fiu, sg.def: fiul, pl.indef: fii, pl.def: fiii}}
+- {id: W0140, lemma: fiică, translations: [fille], category: nom, gender: f, available_from_rule: R06, forms: {sg.indef: fiică, sg.def: fiica, pl.indef: fiice, pl.def: fiicele}, notes: "fille (enfant de), à distinguer de fată (jeune fille)"}
+- {id: W0141, lemma: părinte, translations: [parent], category: nom, gender: m, available_from_rule: R06, forms: {sg.indef: părinte, sg.def: părintele, pl.indef: părinți, pl.def: părinții}}
+- {id: W0142, lemma: cheie, translations: [clé], category: nom, gender: f, available_from_rule: R06, forms: {sg.indef: cheie, sg.def: cheia, pl.indef: chei, pl.def: cheile}}
+- {id: W0143, lemma: soț, translations: [mari], category: nom, gender: m, available_from_rule: R06, forms: {sg.indef: soț, sg.def: soțul, pl.indef: soți, pl.def: soții}}
+- {id: W0144, lemma: soție, translations: [femme, épouse], category: nom, gender: f, available_from_rule: R06, forms: {sg.indef: soție, sg.def: soția, pl.indef: soții, pl.def: soțiile}}
+- {id: W0145, lemma: film, translations: [film], category: nom, gender: n, available_from_rule: R07, forms: {sg.indef: film, sg.def: filmul, pl.indef: filme, pl.def: filmele}}
+- {id: W0146, lemma: ieri, translations: [hier], category: adverbe, available_from_rule: R07, forms: {}}
+- {id: W0147, lemma: deja, translations: [déjà], category: adverbe, available_from_rule: R07, forms: {}}
+- {id: W0148, lemma: încă, translations: [encore], category: adverbe, available_from_rule: R07, forms: {}}
+- {id: W0149, lemma: tot, translations: [tout], category: pronom, available_from_rule: R07, forms: {}}
+- {id: W0150, lemma: a lua, translations: [prendre], category: verbe, available_from_rule: R07, forms: {inf: a lua, pres.1sg: iau, pres.2sg: iei, pres.3sg: ia, pres.1pl: luăm, pres.2pl: luați, pres.3pl: iau, subj.3: ia, part: luat}}
+- {id: W0151, lemma: a spune, translations: [dire], category: verbe, available_from_rule: R07, forms: {inf: a spune, pres.1sg: spun, pres.2sg: spui, pres.3sg: spune, pres.1pl: spunem, pres.2pl: spuneți, pres.3pl: spun, subj.3: spună, part: spus}}
+- {id: W0152, lemma: a vizita, translations: [visiter, rendre visite à], category: verbe, available_from_rule: R07, forms: {inf: a vizita, pres.1sg: vizitez, pres.2sg: vizitezi, pres.3sg: vizitează, pres.1pl: vizităm, pres.2pl: vizitați, pres.3pl: vizitează, subj.3: viziteze, part: vizitat}}
+- {id: W0153, lemma: a juca, translations: [jouer], category: verbe, available_from_rule: R07, forms: {inf: a juca, pres.1sg: joc, pres.2sg: joci, pres.3sg: joacă, pres.1pl: jucăm, pres.2pl: jucați, pres.3pl: joacă, subj.3: joace, part: jucat}}
+- {id: W0154, lemma: a ploua, translations: [pleuvoir], category: verbe, available_from_rule: R08, forms: {inf: a ploua, pres.3sg: plouă, subj.3: plouă, part: plouat}}
+- {id: W0155, lemma: diseară, translations: [ce soir], category: adverbe, available_from_rule: R08, forms: {}}
+- {id: W0156, lemma: poimâine, translations: [après-demain], category: adverbe, available_from_rule: R08, forms: {}}
+- {id: W0157, lemma: greu, translations: [difficile, lourd], category: adjectif, available_from_rule: R08, forms: {m.sg: greu, f.sg: grea, m.pl: grei, f.pl: grele}}
+- {id: W0158, lemma: mă, translations: [me], category: pronom, available_from_rule: R09, forms: {acc: mă, elid: m}, notes: pronom complément}
+- {id: W0159, lemma: te, translations: [te], category: pronom, available_from_rule: R09, forms: {acc: te}, notes: pronom complément}
+- {id: W0160, lemma: îl, translations: [le], category: pronom, available_from_rule: R09, forms: {acc: îl, elid: l}, notes: "pronom complément, masculin ou neutre"}
+- {id: W0161, lemma: o, translations: [la], category: pronom, available_from_rule: R09, forms: {acc: o}, notes: pronom complément féminin (homographe de l'article o)}
+- {id: W0162, lemma: ne, translations: [nous], category: pronom, available_from_rule: R09, forms: {acc: ne}, notes: pronom complément}
+- {id: W0163, lemma: vă, translations: [vous], category: pronom, available_from_rule: R09, forms: {acc: vă, elid: v}, notes: pronom complément}
+- {id: W0164, lemma: îi, translations: [les], category: pronom, available_from_rule: R09, forms: {acc: îi, elid: i}, notes: "pronom complément, masculin pluriel"}
+- {id: W0165, lemma: le, translations: [les], category: pronom, available_from_rule: R09, forms: {acc: le}, notes: "pronom complément, féminin ou neutre pluriel"}
+- {id: W0166, lemma: tine, translations: [toi], category: pronom, available_from_rule: R08, forms: {}, notes: "forme d'insistance (la tine : chez toi ; pe tine)"}
+- {id: W0167, lemma: a suna, translations: [appeler, téléphoner], category: verbe, available_from_rule: R09, forms: {inf: a suna, pres.1sg: sun, pres.2sg: suni, pres.3sg: sună, pres.1pl: sunăm, pres.2pl: sunați, pres.3pl: sună, subj.3: sune, part: sunat}}
+- {id: W0168, lemma: a găsi, translations: [trouver], category: verbe, available_from_rule: R09, forms: {inf: a găsi, pres.1sg: găsesc, pres.2sg: găsești, pres.3sg: găsește, pres.1pl: găsim, pres.2pl: găsiți, pres.3pl: găsesc, subj.3: găsească, part: găsit}}
+- {id: W0169, lemma: a cunoaște, translations: [connaître], category: verbe, available_from_rule: R09, forms: {inf: a cunoaște, pres.1sg: cunosc, pres.2sg: cunoști, pres.3sg: cunoaște, pres.1pl: cunoaștem, pres.2pl: cunoașteți, pres.3pl: cunosc, subj.3: cunoască, part: cunoscut}}

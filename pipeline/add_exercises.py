@@ -52,7 +52,7 @@ class DraftError(Exception):
 
 def word_ids(sentence: str, vocab: v.Vocabulary, order: int) -> list[str]:
     out = []
-    for t in v.tokens(sentence):
+    for t in v.subtokens(sentence):
         for a in vocab.analyses(t, order):
             if a.word_id not in out:
                 out.append(a.word_id)
@@ -72,6 +72,31 @@ def derived_variants(ro: str) -> list[str]:
     for s in list(out):
         if re.search(r"\b[Ee]ste\b", s):
             out.append(re.sub(r"\b([Ee])ste\b", r"\1", s))
+    # formes contractées et formes pleines, toutes deux justes : n-am / nu am, nu-l / nu îl, să-l / să îl…
+    for s in list(out):
+        for alt in contraction_variants(s):
+            if alt not in out:
+                out.append(alt)
+    return out
+
+
+CONTRACTIONS = [
+    (r"\b([Nn])-(am|ai|a|ați|au|o)\b", r"\1u \2"),
+    (r"\b([Nn])u (am|ai|a|ați|au|o)\b", r"\1-\2"),
+    (r"\b([Nn]u|[Ss]ă)-l\b", r"\1 îl"),
+    (r"\b([Nn]u|[Ss]ă) îl\b", r"\1-l"),
+    (r"\b([Nn]u|[Ss]ă)-i\b", r"\1 îi"),
+    (r"\b([Nn]u|[Ss]ă) îi\b", r"\1-i"),
+]
+
+
+def contraction_variants(ro: str) -> list[str]:
+    """Une variante par contraction possible (à l'oral comme à l'écrit, les deux formes sont correctes)."""
+    out = []
+    for pattern, repl in CONTRACTIONS:
+        alt = re.sub(pattern, repl, ro)
+        if alt != ro:
+            out.append(alt)
     return out
 
 
