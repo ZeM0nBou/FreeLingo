@@ -121,6 +121,12 @@ Les clés sont en minuscules et séparées par des points :
 - **Niveau d'une règle** : `level` (A1, A2…). Si les prérequis ne sont pas acquis, l'appli l'indique sans bloquer.
 - **Progression globale** : pour chaque niveau, le nombre de règles acquises sur le nombre de règles de ce niveau dans le programme. C'est une mesure de la grammaire couverte, pas un niveau officiel, et l'écran le dit.
 
+### Accueil : leçons, filtres et menu
+- Dans l'interface, les règles s'appellent des **leçons**. Elles sont toujours triées par niveau (A1, A2…), puis dans l'ordre du programme (`lib/lessons.ts`).
+- Filtres par niveau en haut de l'accueil (plusieurs choix possibles ; aucun choix = toutes les leçons). Le choix est mémorisé dans `localStorage` (`freelingo-niveaux`).
+- Statistiques, Sauvegarde et Profils sont des icônes en haut de l'accueil.
+- Une séance quittée avant la première réponse ne laisse aucune trace : seules les réponses sont enregistrées.
+
 ### Séances
 - Une séance dure environ 5 minutes, soit 8 exercices, mélange de nouveautés et de révisions. À la fin, l'appli propose « Encore une ».
 - Une révision sert un autre exercice de la même règle que celui qui est dû, de préférence d'un autre type.

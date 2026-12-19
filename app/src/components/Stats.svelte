@@ -23,17 +23,17 @@
     <div class="niveau">
       <span class="badge">{l.level}</span>
       <div class="jauge" aria-hidden="true"><div style:width="{(l.acquired / Math.max(l.total, 1)) * 100}%"></div></div>
-      <span>{l.acquired} / {l.total} règle{l.total > 1 ? 's' : ''}</span>
+      <span>{l.acquired} / {l.total} leçon{l.total > 1 ? 's' : ''}</span>
     </div>
   {/each}
   <p class="muted petit">
-    C'est la part des règles de grammaire de l'appli que tu as acquises à chaque niveau du cadre européen (A1, A2…). Ce
+    C'est la part des leçons de grammaire de l'appli que tu as acquises à chaque niveau du cadre européen (A1, A2…). Ce
     n'est pas une certification : un niveau complet demande aussi du vocabulaire, de l'écoute et de la conversation.
   </p>
 </section>
 
 <section class="carte">
-  <h2>Réussite par règle</h2>
+  <h2>Réussite par leçon</h2>
   {#each rules as s (s.rule.id)}
     <div class="regle">
       <p class="titre-regle"><span class="badge">{s.rule.level}</span> {s.rule.title}</p>

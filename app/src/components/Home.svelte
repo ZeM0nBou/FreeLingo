@@ -4,6 +4,7 @@
   import type { RuleMastery } from '../lib/progress';
   import type { RuleStats } from '../lib/stats';
   import RuleProgress from './RuleProgress.svelte';
+  import { filterLessons, lessonLevels, loadLevelFilter, saveLevelFilter } from '../lib/lessons';
 
   let {
     rules,
@@ -36,6 +37,17 @@
   } = $props();
 
   const known = $derived(new Set(rules.map((r) => r.id)));
+  const levels = $derived(lessonLevels(rules));
+  let chosen = $state(loadLevelFilter());
+  const shown = $derived(filterLessons(rules, new Set([...chosen].filter((l) => levels.includes(l)))));
+
+  function toggle(level: string) {
+    const next = new Set(chosen);
+    if (next.has(level)) next.delete(level);
+    else next.add(level);
+    chosen = next;
+    saveLevelFilter(next);
+  }
 
   /** Prérequis présents dans le contenu et pas encore acquis (les règles absentes sont ignorées). */
   function missing(rule: Rule): Rule[] {
@@ -47,8 +59,19 @@
 
 <div class="haut">
   <h1 class="titre">Grammaire roumaine</h1>
-  <button type="button" class="discret profil" onclick={onProfiles} aria-label="Changer de profil">👤 {profileName}</button>
+  <nav class="icones" aria-label="Menu">
+    <button type="button" class="icone" onclick={onStats} aria-label="Statistiques" title="Statistiques">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
+    </button>
+    <button type="button" class="icone" onclick={onBackup} aria-label="Sauvegarde" title="Sauvegarde">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5zM8 3v6h8V3M8 21v-7h8v7" /></svg>
+    </button>
+    <button type="button" class="icone" onclick={onProfiles} aria-label="Changer de profil" title="Profils">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5" /></svg>
+    </button>
+  </nav>
 </div>
+<p class="muted profil-actuel">Profil : {profileName}</p>
 
 {#if showReminder}
   <p class="rappel">
@@ -65,7 +88,16 @@
   </section>
 {/if}
 
-{#each rules as rule (rule.id)}
+{#if levels.length > 1}
+  <div class="filtres" role="group" aria-label="Niveaux affichés">
+    <span class="muted">Niveaux :</span>
+    {#each levels as level (level)}
+      <button type="button" class="filtre" class:actif={chosen.has(level)} aria-pressed={chosen.has(level)} onclick={() => toggle(level)}>{level}</button>
+    {/each}
+  </div>
+{/if}
+
+{#each shown as rule (rule.id)}
   {@const m = mastery.get(rule.id)}
   {@const manque = missing(rule)}
   {@const n = exerciseCounts.get(rule.id) ?? 0}
@@ -97,20 +129,20 @@
   </section>
 {/each}
 
-<nav class="pile outils">
-  <button type="button" class="secondaire" onclick={onStats}>Statistiques</button>
-  <button type="button" class="secondaire" onclick={onBackup}>Sauvegarde</button>
-  <button type="button" class="secondaire" onclick={onProfiles}>Profils</button>
-</nav>
 
 <style>
   .haut { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .titre { color: var(--bleu); }
-  .profil { white-space: nowrap; }
+  .icones { display: flex; gap: 6px; }
+  .icone { width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 1px solid var(--bord); background: #fff; color: var(--bleu); display: inline-flex; align-items: center; justify-content: center; }
+  .icone svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .profil-actuel { margin: -4px 0 10px; font-size: 0.9rem; }
+  .filtres { display: flex; align-items: center; gap: 8px; margin: 4px 0 12px; flex-wrap: wrap; }
+  .filtre { width: auto; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--bleu); background: #fff; color: var(--bleu); font-weight: 700; }
+  .filtre.actif { background: var(--bleu); color: #fff; }
   .rappel { background: var(--jaune-clair); border-radius: 10px; padding: 8px 10px; font-size: 0.95rem; }
   .revisions { border-color: var(--bleu); background: var(--bleu-clair); }
   .rafraichir, .due { font-size: 0.85rem; font-weight: 700; color: var(--bleu); margin-left: 8px; }
-  .outils { margin-top: 16px; }
   .entete { margin: 0 0 6px; }
   .acquise { font-size: 0.85rem; font-weight: 700; color: var(--vert); }
   .niveau { background: var(--jaune-clair); border-radius: 10px; padding: 8px 10px; font-size: 0.95rem; }

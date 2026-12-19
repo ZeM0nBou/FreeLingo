@@ -16,7 +16,7 @@
     build,
     rules,
     singleRule,
-    emptyMessage = "Pas encore d'exercice validé pour cette règle.",
+    emptyMessage = "Pas encore d'exercice validé pour cette leçon.",
     words,
     language,
     store,

@@ -14,6 +14,7 @@
   import { applyUpdate, install, promptInstall, pwa, startPwa } from './lib/pwa.svelte';
   import { ruleMastery, type RuleMastery } from './lib/progress';
   import { dueCards } from './lib/srs/srs';
+  import { sortLessons } from './lib/lessons';
   import { lastSeenMap, levelStats, ruleStats, type RuleStats } from './lib/stats';
   import { DexieProgressStore, requestPersistentStorage } from './lib/storage/dexieStore';
   import type { AnswerRecord, Profile, ProgressExport, StoredCard } from './lib/storage/types';
@@ -43,7 +44,7 @@
   /** Heure de référence pour les révisions, rafraîchie à chaque changement d'écran. */
   let now = $state(new Date());
 
-  const rules = $derived(content ? [...content.rules].sort((a, b) => a.order - b.order) : []);
+  const rules = $derived(content ? sortLessons(content.rules) : []);
   const rulesById = $derived(new Map<string, Rule>(rules.map((r) => [r.id, r])));
   const mastery = $derived(new Map<string, RuleMastery>(rules.map((r) => [r.id, ruleMastery(r.id, answers)])));
   const stats = $derived(new Map<string, RuleStats>(rules.map((r) => [r.id, ruleStats(r, answers, cards, now)])));
@@ -193,7 +194,7 @@
     {#if (exerciseCounts.get(currentRule.id) ?? 0) > 0}
       <button type="button" class="principal" onclick={() => go({ name: 'seance', ruleId: currentRule.id })}>Passer aux exercices</button>
     {:else}
-      <p class="muted">Les exercices de cette règle arrivent bientôt.</p>
+      <p class="muted">Les exercices de cette leçon arrivent bientôt.</p>
     {/if}
   </div>
   <button type="button" class="secondaire accueil" onclick={() => go({ name: 'accueil' })}>Retour à l'accueil</button>
@@ -204,7 +205,7 @@
         build={currentRule ? buildFor(currentRule.id) : buildReviews}
         rules={rulesById}
         singleRule={currentRule ?? undefined}
-        emptyMessage={currentRule ? "Pas encore d'exercice validé pour cette règle." : "Rien à réviser pour l'instant : reviens plus tard !"}
+        emptyMessage={currentRule ? "Pas encore d'exercice validé pour cette leçon." : "Rien à réviser pour l'instant : reviens plus tard !"}
         words={content.words}
         language={content.language}
         {store}
